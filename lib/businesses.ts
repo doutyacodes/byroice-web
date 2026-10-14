@@ -35,6 +35,14 @@ export const CATEGORY_FILTERS: Array<"All" | BusinessCategory> = [
 
 export const BUSINESSES: Business[] = [
   {
+    id: "zuppgate",
+    name: "Zuppgate",
+    category: "Technology",
+    description: "",
+    logo: "/assets/logos/zuppgate.png",
+    url: "https://knockster-website.vercel.app/",
+  },
+  {
     id: "keekkoo",
     name: "Keekkoo",
     category: "Media",
