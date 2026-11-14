@@ -2,9 +2,23 @@
 
 import { motion } from "framer-motion";
 
-export default function ServicesCTA() {
+interface ServicesCTAProps {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  buttonLabel?: string;
+  buttonHref?: string;
+}
+
+export default function ServicesCTA({
+  eyebrow = "From Concept to Commercial Success",
+  title = "What can we accomplish together?",
+  description = "Whether you’re starting something new, developing an opportunity, transforming an existing business or seeking professional management, tell us what you’re working with. We’ll explore how ByRoice can help.",
+  buttonLabel = "Discuss a Project",
+  buttonHref = "#",
+}: ServicesCTAProps) {
   return (
-    <section id="cta" className="relative px-6 py-24 sm:px-10 sm:py-32 lg:px-24 lg:py-36">
+    <section id="cta" className="relative scroll-mt-28 lg:scroll-mt-32 px-6 py-24 sm:px-10 sm:py-32 lg:px-24 lg:py-36">
       <div className="mx-auto max-w-[1600px]">
         <div className="relative overflow-hidden rounded-[40px] border border-white/10 bg-white/[0.03] px-6 py-16 text-center backdrop-blur-sm sm:px-12 sm:py-20 lg:py-24">
           <div
@@ -20,23 +34,23 @@ export default function ServicesCTA() {
             className="relative"
           >
             <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#FFE100]/80">
-              From concept to company—for our clients and ourselves.
+              {eyebrow}
             </span>
             <h2 className="mx-auto mt-5 max-w-2xl text-3xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-5xl">
-              What should we build together?
+              {title}
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base text-white/60 sm:text-lg">
-              Tell us where you are starting—from a problem, opportunity or early idea to an existing business ready for transformation or a valuable legacy waiting to return.
+              {description}
             </p>
 
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <motion.a
-                href="#"
+                href={buttonHref}
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.98 }}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FFE100] px-8 py-4 text-base font-semibold text-black shadow-lg shadow-[#FFE100]/10 transition-shadow hover:shadow-xl hover:shadow-[#FFE100]/20 sm:w-auto"
               >
-                Discuss a Project
+                {buttonLabel}
               </motion.a>
             </div>
           </motion.div>

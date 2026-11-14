@@ -2,26 +2,37 @@
 
 import { motion } from "framer-motion";
 
-const WAYS = [
+interface Way {
+  title: string;
+  description: string;
+}
+
+const WAYS: Way[] = [
   {
-    title: "A Defined Project",
-    description: "A focused assignment with a clear outcome: research, strategy, a concept, prototype, MVP, pilot, redesigned product or foundation for a new business.",
+    title: "A Defined Assignment",
+    description: "Engage ByRoice for a specific requirement—from research, feasibility and strategy to product development, project execution, commercialisation or business transformation.",
   },
   {
-    title: "An Embedded Creation Unit",
-    description: "ByRoice works alongside your leadership as an external innovation, R&D and business-building team for a sustained period.",
+    title: "An Embedded Team",
+    description: "ByRoice works alongside your existing teams or operates as an external unit, providing strategic, technical, creative or operational capabilities for a defined period.",
   },
   {
-    title: "A Venture Partnership",
-    description: "We co-create a new business with an entrepreneur, company, family office, institution or strategic partner.",
+    title: "A Development Partnership",
+    description: "We work with entrepreneurs, businesses, investors and institutions to create ventures, develop commercial projects, establish joint ventures or assemble strategic consortiums.",
   },
   {
-    title: "A Revival Mandate",
-    description: "We investigate, reposition and rebuild a dormant business, heritage brand, discontinued product or body of intellectual property.",
+    title: "A Management Mandate",
+    description: "Entrust ByRoice with defined business functions, commercial assets or entire operations, including performance improvement, transformation and ongoing management.",
   }
 ];
 
-export default function WaysToWork() {
+export default function WaysToWork({
+  title = "Ways to work with ByRoice",
+  ways = WAYS,
+}: {
+  title?: string;
+  ways?: Way[];
+}) {
   return (
     <section className="px-6 py-24 sm:px-10 sm:py-28 lg:px-24 lg:py-32">
       <div className="mx-auto max-w-[1600px]">
@@ -33,12 +44,12 @@ export default function WaysToWork() {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl"
           >
-            Ways to work with ByRoice
+            {title}
           </motion.h2>
         </div>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {WAYS.map((way, index) => (
+          {ways.map((way, index) => (
             <motion.div
               key={way.title}
               initial={{ opacity: 0, y: 20 }}

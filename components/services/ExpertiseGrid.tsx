@@ -3,109 +3,128 @@
 import { motion } from "framer-motion";
 import type { ComponentType, SVGProps } from "react";
 import {
-  Lightbulb,
-  Map,
   SearchCheck,
-  PenTool,
+  Map,
   FlaskConical,
   Building2,
+  TrendingUp,
+  Settings2,
 } from "lucide-react";
 
-interface Pillar {
+export interface Pillar {
   title: string;
   description: string;
   bullets: string[];
-  icon: ComponentType<SVGProps<SVGSVGElement>>;
+  /** Without an icon, the card's number takes the icon's place. */
+  icon?: ComponentType<SVGProps<SVGSVGElement>>;
 }
 
 const PILLARS: Pillar[] = [
   {
-    title: "Opportunity Discovery",
-    description: "We study the problems, assets, constraints, capabilities and ambitions already present—and identify what they could become.",
+    title: "Opportunity Discovery & Feasibility",
+    description:
+      "We identify opportunities, assess commercial potential and determine what is worth developing, improving or transforming.",
     bullets: [
-      "Opportunity mapping and problem discovery",
-      "Asset, capability and intellectual-property exploration",
-      "New business, product and service concepts",
-      "Category creation and future-direction development"
-    ],
-    icon: Lightbulb,
-  },
-  {
-    title: "Research and Validation",
-    description: "We replace attractive assumptions with evidence before expensive commitments are made.",
-    bullets: [
-      "Market, user, competitor and cultural research",
-      "Technology and feasibility studies",
-      "Concept evaluation and risk identification",
-      "Pilot design, testing and validation"
+      "Opportunity identification and market research",
+      "Asset, business and product assessment",
+      "Technical, commercial and financial feasibility",
+      "Concept validation and risk assessment",
     ],
     icon: SearchCheck,
   },
   {
-    title: "Strategy and Venture Architecture",
-    description: "We determine how the idea creates value, whom it serves and how its commercial and operational components fit together.",
+    title: "Strategy & Business Architecture",
+    description:
+      "We develop the strategies, business models and operating structures needed to establish, expand or transform businesses.",
     bullets: [
-      "Business models and commercial architecture",
-      "Product, service and platform strategy",
-      "Positioning, differentiation and market-entry direction",
-      "Venture structure, roadmap and ecosystem design"
+      "Business models, strategy and financial planning",
+      "Organisational and operational architecture",
+      "Product, brand and market positioning",
+      "Growth, expansion and transformation strategies",
     ],
     icon: Map,
   },
   {
-    title: "Design",
-    description: "We give the idea a form people can understand, use, experience and believe in.",
+    title: "Design, R&D & Development",
+    description:
+      "We turn ideas and opportunities into tangible products, services, systems and commercially viable solutions.",
     bullets: [
-      "Product and industrial design",
-      "Digital interfaces and service design",
-      "Brand identity and communication systems",
-      "Experience, packaging and system design"
-    ],
-    icon: PenTool,
-  },
-  {
-    title: "R&D and Prototyping",
-    description: "We experiment, engineer and build to answer questions that cannot be resolved through recommendations or presentations alone.",
-    bullets: [
-      "Proofs of concept and experimental builds",
-      "Physical, digital and hybrid prototypes",
-      "Technical exploration and mechanism development",
-      "MVPs, demonstrators and pilot systems"
+      "Product, service and experience design",
+      "Research, engineering and prototyping",
+      "Software, AI and technology development",
+      "Brand identity, packaging and product development",
     ],
     icon: FlaskConical,
   },
   {
-    title: "Venture Development",
-    description: "Where the assignment extends beyond the product, we develop the foundations of the business around it.",
+    title: "Business & Project Establishment",
+    description:
+      "We coordinate the resources, specialists and execution required to turn approved concepts into operating businesses and commercial projects.",
     bullets: [
-      "Venture identity and operating foundations",
-      "Initial team and partner architecture",
-      "Launch preparation and early execution",
-      "Handover, partnership, spin-out or continued development"
+      "Business establishment and launch",
+      "Project development and execution coordination",
+      "Partner, vendor and consortium development",
+      "Team building and operational readiness",
     ],
     icon: Building2,
   },
+  {
+    title: "Commercialisation & Transformation",
+    description:
+      "We develop new revenue opportunities, expand existing businesses and improve the commercial performance of businesses and assets.",
+    bullets: [
+      "Market entry, sales and distribution development",
+      "Revenue generation and business expansion",
+      "Asset commercialisation and repositioning",
+      "Business restructuring, turnaround and revival",
+    ],
+    icon: TrendingUp,
+  },
+  {
+    title: "Operations & Business Management",
+    description:
+      "We undertake defined management responsibilities, working alongside existing teams or managing agreed business functions and operations.",
+    bullets: [
+      "Full or partial business management",
+      "Commercial and asset management",
+      "Operational systems, procurement and vendor oversight",
+      "Performance improvement and ongoing management",
+    ],
+    icon: Settings2,
+  },
 ];
 
-function PillarCard({ item, index }: { item: Pillar; index: number }) {
+export function PillarCard({ item, index }: { item: Pillar; index: number }) {
   const Icon = item.icon;
+  const number = String(index + 1).padStart(2, "0");
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.1 }}
-      className="group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 shadow-lg shadow-black/40 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:border-[#FFE100]/35 hover:shadow-2xl hover:shadow-[#FFE100]/5"
+      transition={{ duration: 0.5, ease: "easeOut", delay: (index % 3) * 0.1 }}
+      className="group relative flex w-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 shadow-lg shadow-black/40 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:border-[#FFE100]/35 hover:shadow-2xl hover:shadow-[#FFE100]/5"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#FFE100]/10 opacity-40 blur-3xl transition-opacity duration-300 group-hover:opacity-80"
       />
 
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#FFE100]/25 bg-[#FFE100]/5 text-[#FFE100]">
-        <Icon className="h-6 w-6" />
-      </div>
+      {Icon ? (
+        <div className="flex items-center justify-between">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#FFE100]/25 bg-[#FFE100]/5 text-[#FFE100]">
+            <Icon className="h-6 w-6" />
+          </div>
+          <span className="font-mono text-sm font-semibold tracking-widest text-[#FFE100]/60">
+            {number}
+          </span>
+        </div>
+      ) : (
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#FFE100]/25 bg-[#FFE100]/5 font-mono text-sm font-semibold tracking-wider text-[#FFE100]">
+          {number}
+        </div>
+      )}
 
       <h3 className="mt-6 text-2xl font-semibold text-white">{item.title}</h3>
       <p className="mt-3 text-[15px] leading-relaxed text-white/70">
@@ -128,19 +147,24 @@ function PillarCard({ item, index }: { item: Pillar; index: number }) {
 
 export default function ExpertiseGrid() {
   return (
-    <section className="px-6 py-24 sm:px-10 sm:py-28 lg:px-24 lg:py-32 bg-white/[0.01]">
+    <section
+      id="what-we-do"
+      className="scroll-mt-28 px-6 py-24 sm:px-10 sm:py-28 lg:scroll-mt-32 lg:px-24 lg:py-32"
+    >
       <div className="mx-auto max-w-[1600px]">
         <div className="text-center">
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
             What we do
           </h2>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <ol className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {PILLARS.map((item, index) => (
-            <PillarCard key={item.title} item={item} index={index} />
+            <li key={item.title} className="flex">
+              <PillarCard item={item} index={index} />
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

@@ -14,19 +14,19 @@ const TRACKS: Track[] = [
   {
     title: "Create something that does not yet exist.",
     description:
-      "Develop a new business, product, service, platform, technology, system, brand, programme or initiative from the ground up.\n\nYou do not need to arrive with a fully formed idea. We can begin with a problem, opportunity, capability, technology, asset or ambition—and determine what should be built.",
+      "Develop a new business, product, service, technology, brand, commercial asset or project from concept to launch.\n\nYou don’t need to arrive with a fully formed idea. We can begin with an opportunity, problem, capability, asset or ambition—and determine what should be developed and how to make it commercially viable.",
     icon: LightbulbIcon,
   },
   {
-    title: "Find what an existing business can become next.",
+    title: "Take an existing business further.",
     description:
-      "Help an organisation move beyond stagnation through a new product, market, business model, identity, operating direction or redesigned customer experience.\n\nTransformation can involve one part of a business or a fundamental rethinking of the business itself.",
+      "Help an established business or asset improve performance, enter new markets, develop new revenue streams, expand operations or adopt a different commercial model.\n\nWe can work alongside existing teams, lead specific transformation initiatives or undertake broader commercial and operational management responsibilities.",
     icon: TransformIcon,
   },
   {
     title: "Bring something valuable back.",
     description:
-      "Investigate, reposition and rebuild a dormant company, heritage brand, discontinued product, neglected asset, abandoned technology or body of intellectual property.\n\nRevival is not merely cosmetic rebranding. We identify what remains valuable and build a commercially and culturally relevant future around it.",
+      "Investigate, reposition and revive dormant businesses, heritage brands, discontinued products, neglected assets, stalled projects or intellectual property.\n\nWe identify what remains commercially valuable and develop a viable path to restoration, relaunch or renewed commercial use—including execution and management where required.",
     icon: PhoenixIcon,
   },
 ];
@@ -64,34 +64,25 @@ function TrackCard({ track, index }: { track: Track; index: number }) {
 
 export default function OurServices() {
   return (
-    <section id="how-we-work" className="px-6 py-24 sm:px-10 sm:py-28 lg:px-24 lg:py-32">
+    <section
+      id="how-we-can-help"
+      className="scroll-mt-28 px-6 py-24 sm:px-10 sm:py-28 lg:scroll-mt-32 lg:px-24 lg:py-32"
+    >
       <div className="mx-auto max-w-[1600px]">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5">
-            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#FFE100]/80">
-              YOUR EXTERNAL CREATION ENGINE
-            </span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Your skunkworks on hire.
-            </h2>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7 lg:mt-10">
-            <p className="text-lg leading-relaxed text-white/70">
-              For organisations without an internal innovation team—and those that need a faster, more independent unit—ByRoice can operate as an external creation, R&D and venture-development team.
-            </p>
-            <p className="mt-4 text-lg leading-relaxed text-white/70">
-              We bring together capabilities normally divided among strategy firms, research teams, design studios, product laboratories, engineering partners and venture builders. The team changes with the mission. The objective remains the same: turn uncertainty into something tangible, testable and capable of moving forward.
-            </p>
-          </div>
-        </div>
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-10%" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl"
+        >
+          How we can help
+        </motion.h2>
 
-        <div className="mt-24">
-          <h3 className="text-2xl font-bold text-white mb-8">How we can help</h3>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {TRACKS.map((track, index) => (
-              <TrackCard key={track.title} track={track} index={index} />
-            ))}
-          </div>
+        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {TRACKS.map((track, index) => (
+            <TrackCard key={track.title} track={track} index={index} />
+          ))}
         </div>
       </div>
     </section>

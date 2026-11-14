@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import PageLink from "@/components/PageLink";
 import { motion } from "framer-motion";
 import { ArrowRightIcon } from "./icons";
 
@@ -30,27 +30,27 @@ export default function ServicesHero() {
           </h1>
 
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#FFE100]/90 sm:text-xl font-medium">
-            ByRoice helps organisations and entrepreneurs create something new, transform what already exists and bring valuable businesses, brands and ideas back into relevance.
+            From the first idea to the full management of a business, asset or project.
           </p>
 
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/70 sm:text-lg">
-            We combine research, strategy, design, R&D, prototyping and venture development to move from uncertainty to a working reality.
+            ByRoice brings together strategy, development, execution and management to create new opportunities, transform existing businesses and unlock commercial value.
           </p>
 
           <motion.div whileHover={{ y: -3 }} whileTap={{ scale: 0.98 }} className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Link
+            <PageLink
               href="#cta"
               className="inline-flex items-center gap-2 rounded-full bg-[#FFE100] px-8 py-4 text-base font-semibold text-black shadow-lg shadow-[#FFE100]/10 transition-shadow hover:shadow-xl hover:shadow-[#FFE100]/20"
             >
               Discuss a Project
-            </Link>
-            <Link
-              href="#how-we-work"
+            </PageLink>
+            <PageLink
+              href="#what-we-do"
               className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-white/10 hover:border-white/30"
             >
               Explore Our Capabilities
               <ArrowRightIcon className="h-4 w-4" />
-            </Link>
+            </PageLink>
           </motion.div>
         </motion.div>
 
