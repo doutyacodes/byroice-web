@@ -5,6 +5,8 @@ import { LightbulbIcon, TransformIcon, PhoenixIcon } from "./icons";
 import type { ComponentType, SVGProps } from "react";
 
 interface Track {
+  /** Anchor the navbar's Services menu links to (e.g. /services#create). */
+  id: string;
   title: string;
   description: string;
   icon: ComponentType<SVGProps<SVGSVGElement>>;
@@ -12,18 +14,21 @@ interface Track {
 
 const TRACKS: Track[] = [
   {
+    id: "create",
     title: "Create something that does not yet exist.",
     description:
       "Develop a new business, product, service, technology, brand, commercial asset or project from concept to launch.\n\nYou don’t need to arrive with a fully formed idea. We can begin with an opportunity, problem, capability, asset or ambition—and determine what should be developed and how to make it commercially viable.",
     icon: LightbulbIcon,
   },
   {
+    id: "transform",
     title: "Take an existing business further.",
     description:
       "Help an established business or asset improve performance, enter new markets, develop new revenue streams, expand operations or adopt a different commercial model.\n\nWe can work alongside existing teams, lead specific transformation initiatives or undertake broader commercial and operational management responsibilities.",
     icon: TransformIcon,
   },
   {
+    id: "revive",
     title: "Bring something valuable back.",
     description:
       "Investigate, reposition and revive dormant businesses, heritage brands, discontinued products, neglected assets, stalled projects or intellectual property.\n\nWe identify what remains commercially valuable and develop a viable path to restoration, relaunch or renewed commercial use—including execution and management where required.",
@@ -35,11 +40,12 @@ function TrackCard({ track, index }: { track: Track; index: number }) {
   const Icon = track.icon;
   return (
     <motion.div
+      id={track.id}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10%" }}
       transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.1 }}
-      className="group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 shadow-lg shadow-black/40 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:border-[#FFE100]/35 hover:shadow-2xl hover:shadow-[#FFE100]/5"
+      className="group relative flex scroll-mt-28 flex-col overflow-hidden rounded-3xl lg:scroll-mt-36 border border-white/10 bg-white/[0.03] p-8 shadow-lg shadow-black/40 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:border-[#FFE100]/35 hover:shadow-2xl hover:shadow-[#FFE100]/5"
     >
       <div
         aria-hidden="true"

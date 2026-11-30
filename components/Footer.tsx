@@ -1,19 +1,12 @@
 import Image from "next/image";
-import Link from "next/link";
-
-const FOOTER_LINKS = [
-  { label: "Services", href: "/services" },
-  { label: "Businesses", href: "/business" },
-  { label: "Careers", href: "#careers" },
-  { label: "Media", href: "#media" },
-  { label: "Company", href: "/company" },
-] as const;
+import PageLink from "@/components/PageLink";
+import { SITE_NAV } from "@/lib/navigation";
 
 export default function Footer() {
   return (
     <footer className="relative z-10 border-t border-white/10 bg-black">
-      <div className="mx-auto flex max-w-[1600px] flex-col gap-10 px-6 py-14 sm:px-10 lg:flex-row lg:items-start lg:justify-between lg:px-24 lg:py-16">
-        <div className="max-w-sm">
+      <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-14 px-6 py-14 sm:px-10 lg:grid-cols-12 lg:gap-10 lg:px-24 lg:py-16">
+        <div className="lg:col-span-4">
           <Image
             src="/assets/logo-white.png"
             alt="ByRoice"
@@ -21,29 +14,12 @@ export default function Footer() {
             height={237}
             className="h-9 w-auto"
           />
-          <p className="mt-4 text-sm leading-relaxed text-white/60">
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
             From Concept to Company. For Our Clients. For Ourselves.
           </p>
-        </div>
-
-        <div className="flex flex-col gap-8 lg:items-end">
-          <nav
-            aria-label="Footer"
-            className="flex flex-wrap gap-x-8 gap-y-3 lg:justify-end"
-          >
-            {FOOTER_LINKS.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="text-sm font-medium text-white/70 transition-colors hover:text-white"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
 
           {/* Links for Kiran Roice and Roice Strategies */}
-          <div className="flex flex-wrap items-center gap-8 sm:gap-10 lg:justify-end">
+          <div className="mt-8 flex flex-wrap items-center gap-8 sm:gap-10">
             <a
               href="https://www.kiranroice.com/"
               target="_blank"
@@ -73,6 +49,49 @@ export default function Footer() {
             </a>
           </div>
         </div>
+
+        {/* Site map: the same structure as the navbar (lib/navigation.ts). */}
+        <nav
+          aria-label="Footer"
+          className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:col-span-8"
+        >
+          {SITE_NAV.map((section) => (
+            <div key={section.label}>
+              <h2 className="text-sm font-semibold text-white">
+                {section.href ? (
+                  <PageLink
+                    href={section.href}
+                    className="transition-colors hover:text-[#FFE100]"
+                  >
+                    {section.label}
+                  </PageLink>
+                ) : (
+                  section.label
+                )}
+              </h2>
+
+              {section.children && (
+                <ul className="mt-4 space-y-3">
+                  {section.children.map((item) => (
+                    <li key={item.label}>
+                      {item.href ? (
+                        <PageLink
+                          href={item.href}
+                          className="text-sm text-white/60 transition-colors hover:text-white"
+                        >
+                          {item.label}
+                        </PageLink>
+                      ) : (
+                        // No page yet: shown, but not clickable.
+                        <span className="text-sm text-white/30">{item.label}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </nav>
       </div>
 
       <div className="border-t border-white/10 px-6 py-6 sm:px-10 lg:px-24">

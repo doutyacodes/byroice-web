@@ -20,7 +20,10 @@ export default function ContactForm() {
   }
 
   return (
-    <section className="relative px-6 py-24 sm:px-10 lg:px-24 bg-white/5">
+    <section
+      id="contact"
+      className="relative scroll-mt-24 px-6 py-24 sm:px-10 lg:scroll-mt-32 lg:px-24 bg-white/5"
+    >
       <div className="mx-auto max-w-3xl">
         <div className="text-center">
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
