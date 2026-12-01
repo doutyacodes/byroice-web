@@ -4,72 +4,126 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, X } from "lucide-react";
 import PageLink from "@/components/PageLink";
 import type { NavItem, NavSection } from "@/lib/navigation";
 
-const DESKTOP_LINK =
-  "text-[15px] font-medium text-white/90 transition-colors hover:text-white";
-const MOBILE_LINK =
-  "block py-3 text-base font-medium text-white/90 transition-colors hover:text-white";
+/** Warm grey used for the open menu panels (the footer uses the same one). */
+const WARM_GREY_GRADIENT =
+  "bg-[linear-gradient(230deg,#CCC7C5_37%,#9C9795)]";
 
-const menuId = (label: string) =>
-  `nav-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+const TOP_LINK =
+  "flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.15em] transition-colors";
 
-/** A dropdown entry: a link when it has a page, muted plain text when it doesn't. */
-function DropdownItem({ item, onNavigate }: { item: NavItem; onNavigate: () => void }) {
+/** Large outlined wordmark used as decoration in the menu panels. */
+function OutlineWordmark({ className = "" }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none select-none font-extrabold uppercase leading-[0.85] tracking-tight text-transparent [-webkit-text-stroke:1.5px_rgba(0,0,0,0.16)] ${className}`}
+    >
+      By
+      <br />
+      Roice
+    </span>
+  );
+}
+
+/** A panel entry: a link when it has a page, muted text when it doesn't. */
+function PanelItem({ item, onNavigate }: { item: NavItem; onNavigate: () => void }) {
   if (!item.href) {
     return (
-      <span className="block cursor-default rounded-xl px-4 py-3 text-sm font-medium text-white/35">
-        {item.label}
-      </span>
+      <span className="block cursor-default text-2xl text-black/30">{item.label}</span>
     );
   }
   return (
     <PageLink
       href={item.href}
       onClick={onNavigate}
-      className="group flex items-center justify-between gap-4 rounded-xl px-4 py-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:bg-white/[0.06] focus-visible:text-white focus-visible:outline-none"
+      className="group inline-flex items-center gap-3 text-2xl text-black transition-opacity hover:opacity-60 focus-visible:opacity-60 focus-visible:outline-none"
     >
       {item.label}
       <ArrowRight
         aria-hidden="true"
-        className="h-4 w-4 shrink-0 -translate-x-1 text-[#FFE100] opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+        className="h-5 w-5 -translate-x-2 opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100"
       />
     </PageLink>
   );
 }
 
-function NavDropdown({
-  section,
-  align,
-}: {
-  section: NavSection;
-  /** The last menu opens to the left so it stays inside the viewport. */
-  align: "center" | "right";
-}) {
-  const [isOpen, setIsOpen] = useState(false);
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
+function MegaPanel({ section, onNavigate }: { section: NavSection; onNavigate: () => void }) {
+  const learnMore = section.overview ?? (section.href ? { label: "Learn More", href: section.href } : null);
+
+  return (
+    <motion.div
+      key={section.label}
+      id={`nav-panel-${section.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+      // Only the content fades here; the header animates the panel's height
+      // and paints the grey surface behind it.
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.15, ease: "easeOut" }}
+    >
+      <div className="mx-auto grid max-w-[1600px] grid-cols-12 gap-8 border-t border-black/10 px-24 pb-16 pt-10">
+        <div className="col-span-5 flex items-end">
+          <OutlineWordmark className="text-[112px] xl:text-[136px]" />
+        </div>
+
+        <div className="col-span-7 flex flex-col">
+          <p className="text-[12px] font-medium uppercase tracking-[0.15em] text-black/70">
+            {section.label}
+          </p>
+          <ul className="mt-6 space-y-4">
+            {section.children?.map((item) => (
+              <li key={item.label}>
+                <PanelItem item={item} onNavigate={onNavigate} />
+              </li>
+            ))}
+          </ul>
+          {learnMore && (
+            <PageLink
+              href={learnMore.href}
+              onClick={onNavigate}
+              className="mt-10 self-end rounded-full border border-black px-5 py-2 text-[12px] text-black transition-colors hover:bg-black hover:text-[#CCC7C5]"
+            >
+              {learnMore.label}
+            </PageLink>
+          )}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+export default function NavbarClient({ sections }: { sections: NavSection[] }) {
+  // Desktop: which section's panel is open (opened by hovering, not clicking).
+  const [openSection, setOpenSection] = useState<string | null>(null);
+  // Mobile: the full-screen menu and which of its submenus is expanded.
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [openMobileSection, setOpenMobileSection] = useState<string | null>(null);
+
+  const headerRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const id = menuId(section.label);
+  const lastPointerType = useRef<string>("mouse");
 
   const cancelClose = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
   };
-  const close = () => setIsOpen(false);
+  const closePanel = () => setOpenSection(null);
+  const closeMobileMenu = () => {
+    setIsMenuOpen(false);
+    setOpenMobileSection(null);
+  };
 
-  // Close on a click outside the menu or on Escape.
+  // Close the desktop panel on Escape or a tap/click outside the header.
   useEffect(() => {
-    if (!isOpen) return;
+    if (!openSection) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (!wrapperRef.current?.contains(event.target as Node)) setIsOpen(false);
+      if (!headerRef.current?.contains(event.target as Node)) setOpenSection(null);
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsOpen(false);
-        buttonRef.current?.focus();
-      }
+      if (event.key === "Escape") setOpenSection(null);
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -77,246 +131,290 @@ function NavDropdown({
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [isOpen]);
+  }, [openSection]);
+
+  // The full-screen mobile menu stops the page behind it from scrolling.
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [isMenuOpen]);
 
   useEffect(() => cancelClose, []);
 
-  return (
-    <div
-      ref={wrapperRef}
-      className="relative"
-      // Hover opens it for mouse users only; touch taps go through onClick,
-      // otherwise a tap would open it on pointerenter and shut it on click.
-      onPointerEnter={(event) => {
-        if (event.pointerType !== "mouse") return;
-        cancelClose();
-        setIsOpen(true);
-      }}
-      onPointerLeave={(event) => {
-        if (event.pointerType !== "mouse") return;
-        closeTimer.current = setTimeout(close, 150);
-      }}
-      onBlur={(event) => {
-        if (!wrapperRef.current?.contains(event.relatedTarget as Node)) close();
-      }}
-    >
-      <button
-        ref={buttonRef}
-        type="button"
-        aria-expanded={isOpen}
-        aria-controls={id}
-        onClick={() => setIsOpen((open) => !open)}
-        className={`flex items-center gap-1.5 ${DESKTOP_LINK}`}
-      >
-        {section.label}
-        <ChevronDown
-          aria-hidden="true"
-          className={`h-4 w-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-        />
-      </button>
-
-      <AnimatePresence>
-        {isOpen && (
-          // The top padding drops the panel just below the header bar (which
-          // extends ~47px below the button on desktop) and keeps that gap part
-          // of the hover area, so the pointer can reach the panel.
-          <div
-            className={`absolute top-full z-50 w-72 pt-14 ${
-              align === "right" ? "right-0" : "left-1/2 -translate-x-1/2"
-            }`}
-          >
-            <motion.div
-              id={id}
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.18, ease: "easeOut" }}
-              className="overflow-hidden rounded-2xl border border-white/10 bg-black/95 p-2 shadow-2xl shadow-black/60 backdrop-blur-md"
-            >
-              <ul>
-                {section.children?.map((item) => (
-                  <li key={item.label}>
-                    <DropdownItem item={item} onNavigate={close} />
-                  </li>
-                ))}
-              </ul>
-              {section.overview && (
-                <div className="mt-1 border-t border-white/10 pt-1">
-                  <PageLink
-                    href={section.overview.href}
-                    onClick={close}
-                    className="block rounded-xl px-4 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#FFE100]/80 transition-colors hover:bg-white/[0.06] hover:text-[#FFE100] focus-visible:bg-white/[0.06] focus-visible:outline-none"
-                  >
-                    {section.overview.label}
-                  </PageLink>
-                </div>
-              )}
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-export default function NavbarClient({ sections }: { sections: NavSection[] }) {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  // Only one mobile submenu is open at a time.
-  const [openMobileSection, setOpenMobileSection] = useState<string | null>(null);
-
-  const closeMobileMenu = () => {
-    setIsMenuOpen(false);
-    setOpenMobileSection(null);
-  };
+  const activeSection = sections.find((s) => s.label === openSection && s.children);
+  const isPanelOpen = Boolean(activeSection);
 
   return (
     <motion.header
+      ref={headerRef}
       initial={{ opacity: 0, y: -16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="sticky top-0 z-50 bg-black"
+      className="sticky top-0 z-50"
+      onPointerLeave={(event) => {
+        if (event.pointerType !== "mouse") return;
+        closeTimer.current = setTimeout(closePanel, 150);
+      }}
+      onPointerEnter={cancelClose}
     >
-      <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-6 sm:px-10 lg:px-24 lg:py-9">
-        <Link href="/" aria-label="ByRoice home" className="shrink-0">
-          <Image
-            src="/assets/logo-white.png"
-            alt="ByRoice"
-            width={669}
-            height={237}
-            priority
-            className="h-9 w-auto sm:h-10 lg:h-11"
-          />
-        </Link>
+      {/* Warm-grey surface behind the bar and the open panel. It fades in
+          while the panel's height grows, so the two read as one sheet, and its
+          rounded corner shows the page behind once the content is pushed down. */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 hidden rounded-br-[100px] shadow-2xl shadow-black/50 transition-opacity duration-300 lg:block ${WARM_GREY_GRADIENT} ${
+          isPanelOpen ? "opacity-100" : "opacity-0"
+        }`}
+      />
 
-        <nav
-          aria-label="Primary"
-          className="hidden items-center gap-8 lg:flex xl:gap-12"
-        >
-          {sections.map((section, index) =>
-            section.children ? (
-              <NavDropdown
-                key={section.label}
-                section={section}
-                align={index === sections.length - 1 ? "right" : "center"}
-              />
-            ) : section.href ? (
-              <Link key={section.label} href={section.href} className={DESKTOP_LINK}>
-                {section.label}
-              </Link>
-            ) : null,
-          )}
-        </nav>
+      {/* Bar: 64px tall, like the reference; black over the page, transparent
+          (showing the grey surface) while a panel is open. */}
+      <div
+        className={`relative transition-colors duration-300 ${
+          isPanelOpen ? "bg-black lg:bg-transparent" : "bg-black"
+        }`}
+      >
+        <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-6 sm:px-10 lg:px-24">
+          {/* Both logos are stacked and crossfade as the panel opens and closes. */}
+          <Link href="/" aria-label="ByRoice home" className="relative block shrink-0" onClick={closePanel}>
+            <Image
+              src="/assets/logo-white.png"
+              alt="ByRoice"
+              width={669}
+              height={237}
+              priority
+              className={`h-8 w-auto transition-opacity duration-300 lg:h-9 ${isPanelOpen ? "opacity-0" : "opacity-100"}`}
+            />
+            <Image
+              src="/assets/logo-black.png"
+              alt=""
+              aria-hidden="true"
+              width={669}
+              height={238}
+              className={`absolute inset-0 h-8 w-auto transition-opacity duration-300 lg:h-9 ${isPanelOpen ? "opacity-100" : "opacity-0"}`}
+            />
+          </Link>
 
-        <button
-          type="button"
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isMenuOpen}
-          aria-controls="mobile-nav"
-          onClick={() => (isMenuOpen ? closeMobileMenu() : setIsMenuOpen(true))}
-          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
-        >
-          <motion.span
-            animate={isMenuOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
-            className="h-0.5 w-6 origin-center bg-white"
-          />
-          <motion.span
-            animate={isMenuOpen ? { opacity: 0 } : { opacity: 1 }}
-            className="h-0.5 w-6 bg-white"
-          />
-          <motion.span
-            animate={isMenuOpen ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }}
-            className="h-0.5 w-6 origin-center bg-white"
-          />
-        </button>
+          <nav aria-label="Primary" className="hidden items-center gap-10 lg:flex xl:gap-14">
+            {sections.map((section) => {
+              const isOpen = openSection === section.label && Boolean(section.children);
+              const color = isPanelOpen
+                ? isOpen
+                  ? "text-black"
+                  : "text-black/60 hover:text-black"
+                : "text-white/80 hover:text-white";
+
+              const openOnHover = (event: React.PointerEvent) => {
+                lastPointerType.current = event.pointerType;
+                if (event.pointerType !== "mouse") return;
+                cancelClose();
+                setOpenSection(section.children ? section.label : null);
+              };
+
+              // Touch screens can't hover: there, the first tap opens the panel.
+              const onClick = (event: React.MouseEvent) => {
+                if (!section.children || lastPointerType.current === "mouse") return;
+                if (!isOpen) {
+                  event.preventDefault();
+                  setOpenSection(section.label);
+                }
+              };
+
+              const content = (
+                <>
+                  {section.label}
+                  {section.children && (
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`h-3.5 w-3.5 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                    />
+                  )}
+                </>
+              );
+
+              const shared = {
+                onPointerEnter: openOnHover,
+                onPointerDown: (event: React.PointerEvent) => {
+                  lastPointerType.current = event.pointerType;
+                },
+                // Keyboard users open a panel by focusing its heading.
+                onFocus: () => setOpenSection(section.children ? section.label : null),
+                "aria-expanded": section.children ? isOpen : undefined,
+                className: `${TOP_LINK} ${color}`,
+              };
+
+              return section.href ? (
+                <Link
+                  key={section.label}
+                  href={section.href}
+                  {...shared}
+                  onClick={(event) => {
+                    onClick(event);
+                    if (!event.defaultPrevented) closePanel();
+                  }}
+                >
+                  {content}
+                </Link>
+              ) : (
+                <button key={section.label} type="button" {...shared} onClick={onClick}>
+                  {content}
+                </button>
+              );
+            })}
+          </nav>
+
+          <button
+            type="button"
+            aria-label="Open menu"
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-nav"
+            onClick={() => setIsMenuOpen(true)}
+            className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
+          >
+            <span className="h-px w-7 bg-white" />
+            <span className="h-px w-7 bg-white" />
+            <span className="h-px w-7 bg-white" />
+          </button>
+        </div>
       </div>
 
+      {/* Desktop panel, opened by hovering a section. It sits in the header's
+          normal flow and animates its height, so it pushes the page content
+          down (as on the reference site) instead of covering it. */}
+      <AnimatePresence initial={false}>
+        {activeSection && (
+          <motion.div
+            key="mega-panel"
+            initial={{ height: 0 }}
+            animate={{ height: "auto" }}
+            exit={{ height: 0 }}
+            transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
+            className="relative hidden overflow-hidden lg:block"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <MegaPanel key={activeSection.label} section={activeSection} onNavigate={closePanel} />
+            </AnimatePresence>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Mobile: full-screen warm-grey menu */}
       <AnimatePresence>
         {isMenuOpen && (
-          <motion.nav
+          <motion.div
             id="mobile-nav"
-            aria-label="Mobile primary"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-            // The header is sticky, so a long menu has to scroll inside itself.
-            className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto lg:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className={`fixed inset-0 z-[60] flex flex-col overflow-y-auto lg:hidden ${WARM_GREY_GRADIENT}`}
           >
-            <ul className="flex flex-col gap-1 px-6 pb-6 sm:px-10">
-              {sections.map((section) => {
-                if (!section.children) {
-                  return section.href ? (
-                    <li key={section.label}>
-                      <Link href={section.href} onClick={closeMobileMenu} className={MOBILE_LINK}>
-                        {section.label}
-                      </Link>
-                    </li>
-                  ) : null;
-                }
+            <div className="flex h-16 shrink-0 items-center justify-between px-6 sm:px-10">
+              <Link href="/" aria-label="ByRoice home" onClick={closeMobileMenu}>
+                <Image
+                  src="/assets/logo-black.png"
+                  alt="ByRoice"
+                  width={669}
+                  height={238}
+                  className="h-8 w-auto"
+                />
+              </Link>
+              <button
+                type="button"
+                aria-label="Close menu"
+                onClick={closeMobileMenu}
+                className="flex h-10 w-10 items-center justify-center text-black"
+              >
+                <X className="h-7 w-7" strokeWidth={1.25} />
+              </button>
+            </div>
 
-                const isOpen = openMobileSection === section.label;
-                const id = `mobile-${menuId(section.label)}`;
-                return (
-                  <li key={section.label}>
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={id}
-                      onClick={() => setOpenMobileSection(isOpen ? null : section.label)}
-                      className={`flex w-full items-center justify-between text-left ${MOBILE_LINK}`}
-                    >
-                      {section.label}
-                      <ChevronDown
-                        aria-hidden="true"
-                        className={`h-5 w-5 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-                      />
-                    </button>
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.ul
-                          id={id}
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.25, ease: "easeOut" }}
-                          className="overflow-hidden border-l border-[#FFE100]/30 pl-4"
-                        >
-                          {section.children.map((item) => (
-                            <li key={item.label}>
-                              {item.href ? (
-                                <PageLink
-                                  href={item.href}
-                                  onClick={closeMobileMenu}
-                                  className="block py-2.5 text-[15px] text-white/75 transition-colors hover:text-white"
-                                >
-                                  {item.label}
-                                </PageLink>
-                              ) : (
-                                <span className="block cursor-default py-2.5 text-[15px] text-white/35">
-                                  {item.label}
-                                </span>
-                              )}
-                            </li>
-                          ))}
-                          {section.overview && (
-                            <li>
-                              <PageLink
-                                href={section.overview.href}
-                                onClick={closeMobileMenu}
-                                className="block py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#FFE100]/80 transition-colors hover:text-[#FFE100]"
+            <nav aria-label="Mobile primary" className="px-6 pt-6 sm:px-10">
+              <ul>
+                {sections.map((section) => {
+                  const isOpen = openMobileSection === section.label;
+                  const rowClass =
+                    "flex w-full items-center justify-between px-4 py-6 text-left text-lg font-bold uppercase tracking-[0.2em] text-black";
+
+                  return (
+                    <li key={section.label} className="border-b border-black/10 last:border-b-0">
+                      {section.children ? (
+                        <>
+                          <button
+                            type="button"
+                            aria-expanded={isOpen}
+                            onClick={() => setOpenMobileSection(isOpen ? null : section.label)}
+                            className={rowClass}
+                          >
+                            {section.label}
+                            <ChevronDown
+                              aria-hidden="true"
+                              className={`h-5 w-5 text-black/50 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                            />
+                          </button>
+                          <AnimatePresence initial={false}>
+                            {isOpen && (
+                              <motion.ul
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: "auto", opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.25, ease: "easeOut" }}
+                                className="overflow-hidden px-4"
                               >
-                                {section.overview.label}
-                              </PageLink>
-                            </li>
-                          )}
-                        </motion.ul>
-                      )}
-                    </AnimatePresence>
-                  </li>
-                );
-              })}
-            </ul>
-          </motion.nav>
+                                {section.children.map((item) => (
+                                  <li key={item.label}>
+                                    {item.href ? (
+                                      <PageLink
+                                        href={item.href}
+                                        onClick={closeMobileMenu}
+                                        className="block py-2.5 text-lg text-black/80 transition-colors hover:text-black"
+                                      >
+                                        {item.label}
+                                      </PageLink>
+                                    ) : (
+                                      <span className="block cursor-default py-2.5 text-lg text-black/30">
+                                        {item.label}
+                                      </span>
+                                    )}
+                                  </li>
+                                ))}
+                                {section.href && (
+                                  <li className="pb-5 pt-3">
+                                    <PageLink
+                                      href={section.href}
+                                      onClick={closeMobileMenu}
+                                      className="inline-block rounded-full border border-black px-5 py-2 text-xs text-black"
+                                    >
+                                      Learn More
+                                    </PageLink>
+                                  </li>
+                                )}
+                              </motion.ul>
+                            )}
+                          </AnimatePresence>
+                        </>
+                      ) : section.href ? (
+                        <Link href={section.href} onClick={closeMobileMenu} className={rowClass}>
+                          {section.label}
+                        </Link>
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            <div className="mt-auto overflow-hidden pt-16">
+              <OutlineWordmark className="-mb-3 block text-[96px] sm:text-[128px]" />
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </motion.header>

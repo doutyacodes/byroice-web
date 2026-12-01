@@ -4,100 +4,63 @@ import { SITE_NAV } from "@/lib/navigation";
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 border-t border-white/10 bg-black">
-      <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-14 px-6 py-14 sm:px-10 lg:grid-cols-12 lg:gap-10 lg:px-24 lg:py-16">
-        <div className="lg:col-span-4">
-          <Image
-            src="/assets/logo-white.png"
-            alt="ByRoice"
-            width={669}
-            height={237}
-            className="h-9 w-auto"
-          />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
-            From Concept to Company. For Our Clients. For Ourselves.
-          </p>
+    <footer className="relative z-10 bg-black pt-10">
+      <div className="rounded-tr-[64px] bg-[linear-gradient(230deg,#CCC7C5_37%,#9C9795)] text-black sm:rounded-tr-[100px]">
+        <div className="mx-auto max-w-[1600px] px-6 pt-16 sm:px-10 lg:px-24 lg:pt-20">
+          {/* Site map: the same structure as the navbar (lib/navigation.ts). */}
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-4">
+            {SITE_NAV.map((section) => (
+              <div key={section.label}>
+                <h2 className="text-base uppercase tracking-wide text-black">
+                  {section.href ? (
+                    <PageLink href={section.href} className="transition-opacity hover:opacity-60">
+                      {section.label}
+                    </PageLink>
+                  ) : (
+                    section.label
+                  )}
+                </h2>
 
-          {/* Links for Kiran Roice and Roice Strategies */}
-          <div className="mt-8 flex flex-wrap items-center gap-8 sm:gap-10">
-            <a
-              href="https://www.kiranroice.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center transition-opacity hover:opacity-100 opacity-75"
-              title="Kiran Roice"
-            >
-              <img
-                src="/assets/logos/kiranroice-logo.png"
-                alt="Kiran Roice"
-                className="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-            </a>
+                {section.children && (
+                  <ul className="mt-5 space-y-2.5">
+                    {section.children.map((item) => (
+                      <li key={item.label}>
+                        {item.href ? (
+                          <PageLink
+                            href={item.href}
+                            className="text-sm text-black/75 transition-colors hover:text-black"
+                          >
+                            {item.label}
+                          </PageLink>
+                        ) : (
+                          // No page yet: shown, but not clickable.
+                          <span className="text-sm text-black/35">{item.label}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </nav>
 
-            <a
-              href="https://www.roicestrategies.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center transition-opacity hover:opacity-100 opacity-75"
-              title="Roice Strategies"
-            >
-              <img
-                src="/assets/logos/roice-strategies-logo.png"
-                alt="Roice Strategies"
-                className="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-            </a>
+          {/* Bottom bar: logo */}
+          <div className="mt-16 border-t border-black/15 py-10">
+            <Image
+              src="/assets/logo-black.png"
+              alt="ByRoice"
+              width={669}
+              height={238}
+              className="h-8 w-auto"
+            />
+          </div>
+
+          {/* Fine print */}
+          <div className="flex flex-col gap-2 pb-8 text-xs text-black/60 sm:flex-row sm:items-center sm:justify-between">
+            <p>From Concept to Company. For Our Clients. For Ourselves.</p>
+            <p>&copy; {new Date().getFullYear()} ByRoice. All rights reserved.</p>
           </div>
         </div>
-
-        {/* Site map: the same structure as the navbar (lib/navigation.ts). */}
-        <nav
-          aria-label="Footer"
-          className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:col-span-8"
-        >
-          {SITE_NAV.map((section) => (
-            <div key={section.label}>
-              <h2 className="text-sm font-semibold text-white">
-                {section.href ? (
-                  <PageLink
-                    href={section.href}
-                    className="transition-colors hover:text-[#FFE100]"
-                  >
-                    {section.label}
-                  </PageLink>
-                ) : (
-                  section.label
-                )}
-              </h2>
-
-              {section.children && (
-                <ul className="mt-4 space-y-3">
-                  {section.children.map((item) => (
-                    <li key={item.label}>
-                      {item.href ? (
-                        <PageLink
-                          href={item.href}
-                          className="text-sm text-white/60 transition-colors hover:text-white"
-                        >
-                          {item.label}
-                        </PageLink>
-                      ) : (
-                        // No page yet: shown, but not clickable.
-                        <span className="text-sm text-white/30">{item.label}</span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
-        </nav>
-      </div>
-
-      <div className="border-t border-white/10 px-6 py-6 sm:px-10 lg:px-24">
-        <p className="text-xs text-white/40">
-          &copy; {new Date().getFullYear()} ByRoice. All rights reserved.
-        </p>
       </div>
     </footer>
   );
