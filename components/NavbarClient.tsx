@@ -171,14 +171,14 @@ export default function NavbarClient({ sections }: { sections: NavSection[] }) {
         }`}
       />
 
-      {/* Bar: 64px tall, like the reference; black over the page, transparent
+      {/* Bar: 80px tall (1.25× the reference’s 64px); black over the page, transparent
           (showing the grey surface) while a panel is open. */}
       <div
         className={`relative transition-colors duration-300 ${
           isPanelOpen ? "bg-black lg:bg-transparent" : "bg-black"
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-6 sm:px-10 lg:px-24">
+        <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-6 sm:px-10 lg:px-24">
           {/* Both logos are stacked and crossfade as the panel opens and closes. */}
           <Link href="/" aria-label="ByRoice home" className="relative block shrink-0" onClick={closePanel}>
             <Image
@@ -316,7 +316,7 @@ export default function NavbarClient({ sections }: { sections: NavSection[] }) {
             transition={{ duration: 0.25, ease: "easeOut" }}
             className={`fixed inset-0 z-[60] flex flex-col overflow-y-auto lg:hidden ${WARM_GREY_GRADIENT}`}
           >
-            <div className="flex h-16 shrink-0 items-center justify-between px-6 sm:px-10">
+            <div className="flex h-20 shrink-0 items-center justify-between px-6 sm:px-10">
               <Link href="/" aria-label="ByRoice home" onClick={closeMobileMenu}>
                 <Image
                   src="/assets/logo-black.png"
