@@ -39,6 +39,7 @@ const ALL_SECTIONS: NavSection[] = [
       { label: "Real Estate Solutions", href: "/solutions/real-estate" },
       { label: "Capital Solutions", href: "/solutions/capital" },
       { label: "Software & AI Solutions", href: "/solutions/software-ai" },
+      { label: "GCC Solutions", href: "/solutions/gcc" },
     ],
   },
   {

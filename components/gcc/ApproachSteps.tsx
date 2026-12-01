@@ -1,0 +1,68 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/**
+ * A vertical timeline of steps. A yellow line fills down the rail as the list
+ * scrolls through the viewport, and each step's numeral lights up on arrival.
+ */
+export default function ApproachSteps({
+  steps,
+}: {
+  steps: { title: string; description: string }[];
+}) {
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.75", "end 0.55"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
+
+  return (
+    <ol ref={ref} className="relative">
+      {/* Rail and its scroll-driven fill */}
+      <span aria-hidden="true" className="absolute bottom-0 left-7 top-0 w-px bg-black/15 lg:left-12" />
+      <motion.span
+        aria-hidden="true"
+        style={{ scaleY: progress }}
+        className="absolute bottom-0 left-7 top-0 w-px origin-top bg-black lg:left-12"
+      />
+
+      {steps.map((step, index) => (
+        <motion.li
+          key={step.title}
+          initial="idle"
+          whileInView="active"
+          viewport={{ once: true, margin: "-35% 0px -35% 0px" }}
+          className="relative grid grid-cols-[56px_1fr] gap-6 pb-16 last:pb-0 lg:grid-cols-[96px_1fr] lg:gap-12 lg:pb-24"
+        >
+          <motion.span
+            variants={{
+              idle: { backgroundColor: "rgba(204,199,197,1)", color: "rgba(0,0,0,0.35)", borderColor: "rgba(0,0,0,0.2)" },
+              active: { backgroundColor: "rgba(0,0,0,1)", color: "rgba(255,225,0,1)", borderColor: "rgba(0,0,0,1)" },
+            }}
+            transition={{ duration: 0.5 }}
+            className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border font-light text-lg lg:h-24 lg:w-24 lg:text-3xl"
+          >
+            {pad(index + 1)}
+          </motion.span>
+
+          <motion.div
+            variants={{ idle: { opacity: 0.35, y: 16 }, active: { opacity: 1, y: 0 } }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="pt-2 lg:pt-5"
+          >
+            <h3 className="font-extralight uppercase leading-[1.05] tracking-[0.03em] text-black text-[clamp(1.6rem,3.2vw,2.8rem)]">
+              {step.title}
+            </h3>
+            {step.description.split("\n\n").map((paragraph) => (
+              <p key={paragraph} className="mt-4 max-w-2xl text-base leading-relaxed text-black/75 lg:text-lg">
+                {paragraph}
+              </p>
+            ))}
+          </motion.div>
+        </motion.li>
+      ))}
+    </ol>
+  );
+}

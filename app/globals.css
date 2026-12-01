@@ -47,3 +47,77 @@ body {
   transform-origin: center;
   animation: orbit-spin-reverse 130s linear infinite;
 }
+
+/* ---- GCC Solutions map markers (Leaflet divIcon) ---- */
+.gcc-marker {
+  position: relative;
+}
+.gcc-marker__dot {
+  position: absolute;
+  inset: 4px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.6);
+  transition: background 0.3s, transform 0.3s;
+}
+.gcc-marker__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(255, 225, 0, 0.45);
+  animation: gcc-pulse 2.2s ease-out infinite;
+}
+.gcc-marker__label {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+  transition: color 0.3s;
+}
+.gcc-marker.is-active .gcc-marker__dot {
+  background: #ffe100;
+  transform: scale(1.35);
+}
+.gcc-marker.is-active .gcc-marker__label {
+  color: #ffe100;
+}
+.gcc-marker:hover .gcc-marker__label {
+  color: #fff;
+}
+@keyframes gcc-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gcc-marker__pulse {
+    animation: none;
+  }
+}
+
+/* Dark map: invert the standard OpenStreetMap tiles to match the black page. */
+.gcc-map .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(0.92) contrast(0.85) saturate(0.4);
+}
+.gcc-map.leaflet-container {
+  background: #0e0e0e;
+}
+.gcc-map .leaflet-control-attribution {
+  background: rgba(0, 0, 0, 0.6);
+  color: rgba(255, 255, 255, 0.55);
+}
+.gcc-map .leaflet-control-attribution a {
+  color: rgba(255, 255, 255, 0.75);
+}
