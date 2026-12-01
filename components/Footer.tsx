@@ -21,7 +21,8 @@ export default function Footer() {
             {SITE_NAV.map((section) => (
               <div key={section.label}>
                 <h2 className="text-base uppercase tracking-wide text-black">
-                  {section.href ? (
+                  {/* Only a section without sub-links (Our Work) links its heading. */}
+                  {section.href && !section.children ? (
                     <PageLink href={section.href} className="transition-opacity hover:opacity-60">
                       {section.label}
                     </PageLink>

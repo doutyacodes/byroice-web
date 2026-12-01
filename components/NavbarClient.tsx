@@ -52,8 +52,6 @@ function PanelItem({ item, onNavigate }: { item: NavItem; onNavigate: () => void
 }
 
 function MegaPanel({ section, onNavigate }: { section: NavSection; onNavigate: () => void }) {
-  const learnMore = section.overview ?? (section.href ? { label: "Learn More", href: section.href } : null);
-
   return (
     <motion.div
       key={section.label}
@@ -66,30 +64,23 @@ function MegaPanel({ section, onNavigate }: { section: NavSection; onNavigate: (
       transition={{ duration: 0.15, ease: "easeOut" }}
     >
       <div className="mx-auto grid max-w-[1600px] grid-cols-12 gap-8 border-t border-black/10 px-24 pb-16 pt-10">
-        <div className="col-span-5 flex items-end">
-          <OutlineWordmark className="text-[112px] xl:text-[136px]" />
+        <div className="col-span-4 flex items-end">
+          <OutlineWordmark className="text-[96px] xl:text-[120px]" />
         </div>
 
-        <div className="col-span-7 flex flex-col">
+        <div className="col-span-8">
           <p className="text-[12px] font-medium uppercase tracking-[0.15em] text-black/70">
             {section.label}
           </p>
-          <ul className="mt-6 space-y-4">
+          {/* Each column holds three sub-links, top to bottom; a fourth
+              starts the next column to the right. */}
+          <ul className="mt-6 grid grid-flow-col grid-rows-3 auto-cols-max gap-x-20 gap-y-5">
             {section.children?.map((item) => (
               <li key={item.label}>
                 <PanelItem item={item} onNavigate={onNavigate} />
               </li>
             ))}
           </ul>
-          {learnMore && (
-            <PageLink
-              href={learnMore.href}
-              onClick={onNavigate}
-              className="mt-10 self-end rounded-full border border-black px-5 py-2 text-[12px] text-black transition-colors hover:bg-black hover:text-[#CCC7C5]"
-            >
-              {learnMore.label}
-            </PageLink>
-          )}
         </div>
       </div>
     </motion.div>
@@ -215,13 +206,12 @@ export default function NavbarClient({ sections }: { sections: NavSection[] }) {
                 setOpenSection(section.children ? section.label : null);
               };
 
-              // Touch screens can't hover: there, the first tap opens the panel.
-              const onClick = (event: React.MouseEvent) => {
-                if (!section.children || lastPointerType.current === "mouse") return;
-                if (!isOpen) {
-                  event.preventDefault();
-                  setOpenSection(section.label);
-                }
+              // Headings with sub-links don't navigate anywhere themselves. Mice
+              // open their panel by hovering; touch screens can't hover, so a
+              // tap there toggles it instead.
+              const onClick = () => {
+                if (lastPointerType.current === "mouse") return;
+                setOpenSection(isOpen ? null : section.label);
               };
 
               const content = (
@@ -247,23 +237,19 @@ export default function NavbarClient({ sections }: { sections: NavSection[] }) {
                 className: `${TOP_LINK} ${color}`,
               };
 
+              if (section.children) {
+                return (
+                  <button key={section.label} type="button" {...shared} onClick={onClick}>
+                    {content}
+                  </button>
+                );
+              }
+              // A section without sub-links (Our Work) is a plain link.
               return section.href ? (
-                <Link
-                  key={section.label}
-                  href={section.href}
-                  {...shared}
-                  onClick={(event) => {
-                    onClick(event);
-                    if (!event.defaultPrevented) closePanel();
-                  }}
-                >
+                <Link key={section.label} href={section.href} {...shared} onClick={closePanel}>
                   {content}
                 </Link>
-              ) : (
-                <button key={section.label} type="button" {...shared} onClick={onClick}>
-                  {content}
-                </button>
-              );
+              ) : null;
             })}
           </nav>
 
@@ -385,17 +371,7 @@ export default function NavbarClient({ sections }: { sections: NavSection[] }) {
                                     )}
                                   </li>
                                 ))}
-                                {section.href && (
-                                  <li className="pb-5 pt-3">
-                                    <PageLink
-                                      href={section.href}
-                                      onClick={closeMobileMenu}
-                                      className="inline-block rounded-full border border-black px-5 py-2 text-xs text-black"
-                                    >
-                                      Learn More
-                                    </PageLink>
-                                  </li>
-                                )}
+                                <li aria-hidden="true" className="h-4" />
                               </motion.ul>
                             )}
                           </AnimatePresence>
