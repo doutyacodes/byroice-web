@@ -1,6 +1,15 @@
 import Image from "next/image";
 import PageLink from "@/components/PageLink";
 import { SITE_NAV } from "@/lib/navigation";
+import { InstagramIcon, LinkedInIcon, XIcon, YouTubeIcon } from "@/components/SocialIcons";
+
+/** Social profiles; one without an href is shown faded until it has a link. */
+const SOCIAL_LINKS = [
+  { label: "Instagram", href: undefined, Icon: InstagramIcon },
+  { label: "X", href: undefined, Icon: XIcon },
+  { label: "YouTube", href: "https://www.youtube.com/@byroice", Icon: YouTubeIcon },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/byroice", Icon: LinkedInIcon },
+];
 
 export default function Footer() {
   return (
@@ -44,21 +53,54 @@ export default function Footer() {
             ))}
           </nav>
 
-          {/* Bottom bar: logo */}
-          <div className="mt-16 border-t border-black/15 py-10">
-            <Image
-              src="/assets/logo-black.png"
-              alt="ByRoice"
-              width={669}
-              height={238}
-              className="h-8 w-auto"
-            />
+          {/* Bottom bar: logo and tagline, social icons */}
+          <div className="mt-16 flex flex-col gap-8 border-t border-black/15 py-10 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <Image
+                src="/assets/logo-black.png"
+                alt="ByRoice"
+                width={669}
+                height={238}
+                className="h-8 w-auto"
+              />
+              <p className="mt-3 text-sm text-black/70">
+                From Concept to Company. For Our Clients. For Ourselves.
+              </p>
+            </div>
+
+            <ul className="flex items-center gap-6">
+              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+                <li key={label}>
+                  {href ? (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`ByRoice on ${label}`}
+                      className="block text-black transition-opacity hover:opacity-60"
+                    >
+                      <Icon className="h-5 w-5" />
+                    </a>
+                  ) : (
+                    // No profile link yet: shown faded and not clickable.
+                    <span title={`${label} (coming soon)`} className="block cursor-default text-black/30">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Fine print */}
-          <div className="flex flex-col gap-2 pb-8 text-xs text-black/60 sm:flex-row sm:items-center sm:justify-between">
-            <p>From Concept to Company. For Our Clients. For Ourselves.</p>
-            <p>&copy; {new Date().getFullYear()} ByRoice. All rights reserved.</p>
+          {/* Fine print: legal entity and copyright */}
+          <div className="flex flex-col gap-3 pb-8 text-xs leading-relaxed text-black/60 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+            <div>
+              <p>
+                ByRoice is the trading name of Doutya Private Limited, a company incorporated in India under the Companies Act, 2013.
+              </p>
+              <p>CIN: U72900KL2020PTC062091.</p>
+            </div>
+            <p className="shrink-0">&copy; {new Date().getFullYear()} ByRoice. All rights reserved.</p>
           </div>
         </div>
       </div>
