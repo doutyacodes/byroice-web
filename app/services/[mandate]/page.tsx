@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import PremiumBackground from "@/components/PremiumBackground";
-import ServicesCTA from "@/components/services/CTA";
+import SmoothScroll from "@/components/gcc/SmoothScroll";
+import ApproachSteps from "@/components/gcc/ApproachSteps";
+import { Reveal, ScrollRevealText, SectionLabel } from "@/components/gcc/Reveal";
+import SolutionsSplitHero from "@/components/solutions/SolutionsSplitHero";
+import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import { MANDATE_PAGES, getMandatePage } from "@/lib/mandates";
 
 // Only mandates with content in lib/mandates.ts exist; any other slug is a 404.
@@ -26,8 +28,14 @@ export async function generateMetadata({
   return { title: `${page.name} — ByRoice`, description: page.metaDescription };
 }
 
-const CARD =
-  "relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 shadow-lg shadow-black/40 backdrop-blur-sm sm:p-10";
+const H2 =
+  "font-extralight uppercase leading-[1.02] tracking-[0.03em] text-[clamp(2.1rem,6vw,5.5rem)]";
+const H2_NARROW =
+  "font-extralight uppercase leading-[1.02] tracking-[0.03em] text-[clamp(2.1rem,4.6vw,4.6rem)]";
+const SECTION = "px-6 sm:px-10 lg:px-24";
+const WARM = "bg-[linear-gradient(230deg,#CCC7C5_37%,#9C9795)] text-black";
+const WARM_CORNERS =
+  "rounded-tr-[64px] rounded-bl-[64px] sm:rounded-tr-[100px] sm:rounded-bl-[100px]";
 
 export default async function MandatePage({
   params,
@@ -41,110 +49,117 @@ export default async function MandatePage({
   const [lead, ...rest] = page.intro;
 
   return (
-    <div className="relative min-h-screen bg-black">
-      <PremiumBackground />
+    <div className="relative min-h-screen bg-black text-white">
+      <SmoothScroll />
       <Navbar />
 
-      <main className="relative z-10">
-        {/* Hero */}
-        <section className="px-6 pb-12 pt-16 sm:px-10 sm:pt-20 lg:px-24 lg:pb-16 lg:pt-28">
-          <div className="mx-auto flex max-w-[1600px] flex-col items-center text-center">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-4">
-              <span className="h-px w-8 bg-[#FFE100]/50" />
-              <ol className="flex flex-wrap items-center justify-center gap-x-2 text-xs font-semibold uppercase tracking-[0.3em] text-[#FFE100]/80">
-                <li>
-                  <Link href="/services" className="transition-colors hover:text-[#FFE100]">
-                    Services
-                  </Link>
-                </li>
-                <li aria-hidden="true" className="text-[#FFE100]/40">/</li>
-                <li aria-current="page">{page.name}</li>
-              </ol>
-              <span className="h-px w-8 bg-[#FFE100]/50" />
-            </nav>
+      <main>
+        {/* 1. Hero */}
+        <SolutionsSplitHero
+          breadcrumb={[{ label: "Services", href: "/services" }, { label: page.name }]}
+          title={page.name}
+          subtitle={lead}
+          image={page.image}
+          imageAlt={page.imageAlt}
+        />
 
-            <h1 className="mt-8 text-5xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-6xl lg:text-[72px]">
-              {page.name}
-            </h1>
-            <p className="mt-7 max-w-3xl text-lg font-medium leading-relaxed text-[#FFE100]/90 sm:text-xl">
-              {lead}
-            </p>
-            {rest.map((paragraph) => (
-              <p key={paragraph} className="mt-5 max-w-3xl text-base leading-relaxed text-white/70 sm:text-lg">
-                {paragraph}
-              </p>
-            ))}
-          </div>
-        </section>
-
-        {/* Areas of Engagement */}
-        <section className="px-6 py-20 sm:px-10 lg:px-24 lg:py-28">
-          <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
-            <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:col-span-4 xl:text-5xl">
-              Areas of Engagement
-            </h2>
-            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8">
-              {page.areas.map((area) => (
-                <li
-                  key={area}
-                  className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-[15px] leading-relaxed text-white/85 sm:text-base"
-                >
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFE100]" />
-                  {area}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* Our Approach */}
-        <section className="bg-white/[0.01] px-6 py-20 sm:px-10 lg:px-24 lg:py-28">
+        {/* 2. Overview & Areas of Engagement */}
+        <section className={`${SECTION} py-28 lg:py-40`}>
           <div className="mx-auto max-w-[1600px]">
-            <h2 className="text-center text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Our Approach
-            </h2>
-            <ol className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 2xl:grid-cols-4">
-              {page.approach.map((step, index) => (
-                <li key={step.title} className={CARD}>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#FFE100]/25 bg-[#FFE100]/5 font-mono text-sm font-semibold tracking-wider text-[#FFE100]">
-                    {String(index + 1).padStart(2, "0")}
-                  </div>
-                  <h3 className="mt-6 text-2xl font-semibold text-white">{step.title}</h3>
-                  <p className="mt-4 text-[15px] leading-relaxed text-white/70 sm:text-base">
-                    {step.description}
+            {rest.length > 0 && (
+              <div className="mb-24 border-b border-white/15 pb-20 lg:mb-28 lg:pb-24">
+                <Reveal>
+                  <SectionLabel>Mandate Overview</SectionLabel>
+                </Reveal>
+                <ScrollRevealText
+                  text={rest[0]}
+                  className="mt-10 max-w-6xl font-extralight leading-[1.18] text-white text-[clamp(1.75rem,3.8vw,3.4rem)]"
+                />
+                {rest.slice(1).map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="mt-8 max-w-3xl text-base leading-relaxed text-white/70 lg:text-lg"
+                  >
+                    {paragraph}
                   </p>
-                </li>
-              ))}
-            </ol>
+                ))}
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+              <Reveal className="lg:col-span-4">
+                <SectionLabel>Scope</SectionLabel>
+                <h2 className={`${H2_NARROW} mt-6`}>Areas of Engagement</h2>
+              </Reveal>
+
+              <ul className="grid grid-cols-1 border-l border-t border-white/10 sm:grid-cols-2 lg:col-span-8">
+                {page.areas.map((area, index) => (
+                  <li
+                    key={area}
+                    className="flex items-start gap-4 border-b border-r border-white/10 p-6 lg:p-8"
+                  >
+                    <span className="mt-1 font-mono text-xs font-bold tracking-[0.16em] text-[#FFE100]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-base leading-relaxed text-white/85 lg:text-lg">
+                      {area}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
-        {/* Engagement Model */}
-        <section className="px-6 py-20 sm:px-10 lg:px-24 lg:py-28">
-          <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
-            <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:col-span-5 xl:text-5xl">
-              Engagement Model
-            </h2>
-            <div className="space-y-5 lg:col-span-6 lg:col-start-7 lg:mt-3">
+        {/* 3. Our Approach — Warm Grey 4-stage timeline */}
+        <section className={`${WARM} ${WARM_CORNERS} overflow-hidden`}>
+          <div className={`${SECTION} mx-auto max-w-[1600px] py-24 lg:py-32`}>
+            <Reveal className="mb-16 lg:mb-24">
+              <SectionLabel tone="dark">Process</SectionLabel>
+              <h2 className={`${H2} mt-6 text-black`}>Our Approach</h2>
+            </Reveal>
+            <ApproachSteps steps={page.approach} />
+          </div>
+        </section>
+
+        {/* 4. Engagement Model */}
+        <section className={`${SECTION} py-28 lg:py-40`}>
+          <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="lg:col-span-5">
+              <SectionLabel>Structure</SectionLabel>
+              <h2 className={`${H2_NARROW} mt-6`}>Engagement Model</h2>
+            </Reveal>
+
+            <div className="space-y-6 lg:col-span-7">
               {page.engagementModel.map((paragraph, index) => (
-                <p
+                <Reveal
                   key={paragraph}
-                  className={`text-lg leading-relaxed ${
+                  delay={index * 0.08}
+                  className={`border-t pt-6 ${
                     index === page.engagementModel.length - 1
-                      ? "font-medium text-[#FFE100]/90"
-                      : "text-white/70"
+                      ? "border-[#FFE100]/50"
+                      : "border-white/15"
                   }`}
                 >
-                  {paragraph}
-                </p>
+                  <p
+                    className={`text-lg leading-relaxed ${
+                      index === page.engagementModel.length - 1
+                        ? "font-medium text-white"
+                        : "text-white/75"
+                    }`}
+                  >
+                    {paragraph}
+                  </p>
+                </Reveal>
               ))}
             </div>
           </div>
         </section>
 
-        <ServicesCTA
-          eyebrow={page.name}
-          title="Discuss a Mandate"
+        {/* 5. Contact */}
+        <SolutionsContactSection
+          label={page.name}
+          heading="Discuss a Mandate"
           description={page.cta.description}
           buttonLabel="Contact ByRoice"
           buttonHref="/company#contact"

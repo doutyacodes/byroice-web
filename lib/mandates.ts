@@ -4,10 +4,14 @@
  * (app/services/[mandate]/page.tsx); their menu links live in lib/navigation.ts.
  */
 
+const unsplash = (id: string) => `https://images.unsplash.com/${id}`;
+
 export interface MandatePage {
   slug: string;
   name: string;
   metaDescription: string;
+  image: string;
+  imageAlt: string;
   intro: string[];
   areas: string[];
   approach: { title: string; description: string }[];
@@ -21,6 +25,8 @@ export const MANDATE_PAGES: MandatePage[] = [
     name: "Create",
     metaDescription:
       "ByRoice undertakes the development and establishment of new businesses, products, brands, platforms and commercial ventures.",
+    image: unsplash("photo-1603201667230-bd139210db18"),
+    imageAlt: "Architectural collaborative workspace representing new venture creation",
     intro: [
       "ByRoice undertakes the development and establishment of new businesses, products, brands, platforms and commercial ventures. We work with entrepreneurs, investors, established businesses and institutions to translate opportunities and concepts into commercially viable, market-ready assets.",
       "Our engagements combine research, strategy, design and execution within a defined mandate, from initial assessment to launch and handover.",
@@ -71,6 +77,8 @@ export const MANDATE_PAGES: MandatePage[] = [
     name: "Transform",
     metaDescription:
       "ByRoice undertakes strategic transformation mandates for existing businesses, brands, products and commercial assets.",
+    image: unsplash("photo-1621831337128-35676ca30868"),
+    imageAlt: "Modern geometric architecture representing strategic business transformation",
     intro: [
       "ByRoice undertakes strategic transformation mandates for existing businesses, brands, products and commercial assets. We work with business owners, investors and institutions to address structural challenges, unlock unrealised value and establish sustainable commercial direction.",
       "Our engagements encompass growth, diversification, repositioning, future-proofing, restructuring and business turnaround, combining strategic assessment with targeted execution.",
@@ -124,6 +132,8 @@ export const MANDATE_PAGES: MandatePage[] = [
     name: "Revive",
     metaDescription:
       "ByRoice undertakes revival mandates for dormant, discontinued and defunct businesses, brands, products and commercial assets.",
+    image: unsplash("photo-1543097369-8472e40b1c3f"),
+    imageAlt: "Textured heritage architectural facade representing brand and asset revival",
     intro: [
       "ByRoice undertakes revival mandates for dormant, discontinued and defunct businesses, brands, products and commercial assets. We work with asset owners, investors, rights holders and institutions to identify residual value and restore commercial relevance through strategic redevelopment and relaunch.",
       "Our engagements combine historical research, commercial assessment, strategic reimagination and targeted execution to establish renewed relevance in contemporary markets.",

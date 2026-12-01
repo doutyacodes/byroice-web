@@ -1,15 +1,25 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import PremiumBackground from "@/components/PremiumBackground";
-import ServicesCTA from "@/components/services/CTA";
+import SmoothScroll from "@/components/gcc/SmoothScroll";
+import { Reveal, SectionLabel } from "@/components/gcc/Reveal";
+import SolutionsSplitHero from "@/components/solutions/SolutionsSplitHero";
+import SolutionsOverview from "@/components/solutions/SolutionsOverview";
+import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 
 export const metadata: Metadata = {
   title: "Audit & Advisory — ByRoice",
   description:
     "Research-led audit and strategic advisory services for businesses, investors, entrepreneurs and institutions.",
 };
+
+const HERO_IMAGE = "https://images.unsplash.com/photo-1603201667141-5a2d4c673378";
+
+const OVERVIEW_PARAGRAPHS = [
+  "Our assessments draw upon established international methodologies, industry benchmarks and proprietary indices and frameworks developed through ByRoice Research.",
+  "We combine quantitative assessment with qualitative analysis to identify opportunities, evaluate risks and inform strategic decisions.",
+  "Audit & Advisory engagements establish an evidence-led foundation before major commercial, operational or capital commitments are made.",
+];
 
 const AUDIT_AREAS = [
   "Business and commercial viability",
@@ -46,117 +56,172 @@ const METHODOLOGIES = [
   },
 ];
 
-const CARD =
-  "relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 shadow-lg shadow-black/40 backdrop-blur-sm sm:p-10";
-
-function BulletList({ items }: { items: string[] }) {
-  return (
-    <ul className="mt-6 space-y-4">
-      {items.map((item) => (
-        <li key={item} className="flex items-start text-[15px] text-white/80 sm:text-base">
-          <span className="mr-4 mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFE100]" />
-          <span className="leading-relaxed">{item}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
+const H2 =
+  "font-extralight uppercase leading-[1.02] tracking-[0.03em] text-[clamp(2.1rem,6vw,5.5rem)]";
+const SECTION = "px-6 sm:px-10 lg:px-24";
+const WARM = "bg-[linear-gradient(230deg,#CCC7C5_37%,#9C9795)] text-black";
+const WARM_CORNERS =
+  "rounded-tr-[64px] rounded-bl-[64px] sm:rounded-tr-[100px] sm:rounded-bl-[100px]";
 
 export default function AuditAdvisoryPage() {
   return (
-    <div className="relative min-h-screen bg-black">
-      <PremiumBackground />
+    <div className="relative min-h-screen bg-black text-white">
+      <SmoothScroll />
       <Navbar />
 
-      <main className="relative z-10">
-        {/* Hero */}
-        <section className="px-6 pb-12 pt-16 sm:px-10 sm:pt-20 lg:px-24 lg:pb-16 lg:pt-28">
-          <div className="mx-auto flex max-w-[1600px] flex-col items-center text-center">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-4">
-              <span className="h-px w-8 bg-[#FFE100]/50" />
-              <ol className="flex flex-wrap items-center justify-center gap-x-2 text-xs font-semibold uppercase tracking-[0.3em] text-[#FFE100]/80">
-                <li>
-                  <Link href="/services" className="transition-colors hover:text-[#FFE100]">
-                    Services
-                  </Link>
-                </li>
-                <li aria-hidden="true" className="text-[#FFE100]/40">/</li>
-                <li aria-current="page">Audit &amp; Advisory</li>
-              </ol>
-              <span className="h-px w-8 bg-[#FFE100]/50" />
-            </nav>
+      <main>
+        {/* 1. Hero */}
+        <SolutionsSplitHero
+          breadcrumb={[{ label: "Services", href: "/services" }, { label: "Audit & Advisory" }]}
+          title="Audit & Advisory"
+          subtitle="ByRoice provides research-led audit and strategic advisory services to businesses, investors, entrepreneurs and institutions."
+          image={HERO_IMAGE}
+          imageAlt="Collaborative strategic advisory session inside a modern architectural workspace"
+        />
 
-            <h1 className="mt-8 max-w-4xl text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[64px]">
-              Audit &amp; Advisory
-            </h1>
-            <p className="mt-7 max-w-3xl text-lg font-medium leading-relaxed text-[#FFE100]/90 sm:text-xl">
-              ByRoice provides research-led audit and strategic advisory services to businesses, investors, entrepreneurs and institutions.
-            </p>
-            <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/70 sm:text-lg">
-              Our assessments draw upon established international methodologies, industry benchmarks and proprietary indices and frameworks developed through ByRoice Research. We combine quantitative assessment with qualitative analysis to identify opportunities, evaluate risks and inform strategic decisions.
-            </p>
+        {/* 2. Overview */}
+        <SolutionsOverview label="Analytical Intelligence" paragraphs={OVERVIEW_PARAGRAPHS} />
+
+        {/* 3. Audit & Advisory — Warm-grey band with side-by-side black cards */}
+        <section className={`${WARM} ${WARM_CORNERS} overflow-hidden`}>
+          <div className={`${SECTION} mx-auto max-w-[1600px] py-24 lg:py-32`}>
+            <Reveal className="mb-14 lg:mb-16">
+              <SectionLabel tone="dark">Scope of Work</SectionLabel>
+              <h2 className={`${H2} mt-6 text-black`}>Assessment &amp; Direction</h2>
+            </Reveal>
+
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <div
+                id="audit"
+                className="flex scroll-mt-28 flex-col justify-between rounded-[28px] rounded-tr-[72px] bg-black p-8 text-white shadow-xl shadow-black/20 sm:p-10 lg:scroll-mt-36 lg:p-12"
+              >
+                <div>
+                  <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+                    01
+                  </span>
+                  <h3 className="mt-5 font-extralight uppercase leading-tight tracking-[0.04em] text-3xl text-white sm:text-4xl">
+                    Audit
+                  </h3>
+                  <p className="mt-5 text-base leading-relaxed text-white/75 lg:text-lg">
+                    Our audits are structured around relevant indices, frameworks and assessment methodologies, selected according to the nature, objectives and scope of each mandate.
+                  </p>
+                  <p className="mt-8 text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE100]">
+                    Our areas of assessment include:
+                  </p>
+                  <ul className="mt-5 space-y-3 border-t border-white/15 pt-5">
+                    {AUDIT_AREAS.map((item) => (
+                      <li key={item} className="flex items-start gap-3 text-base text-white/80">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFE100]"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div
+                id="advisory"
+                className="flex scroll-mt-28 flex-col justify-between rounded-[28px] rounded-tr-[72px] bg-black p-8 text-white shadow-xl shadow-black/20 sm:p-10 lg:scroll-mt-36 lg:p-12"
+              >
+                <div>
+                  <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+                    02
+                  </span>
+                  <h3 className="mt-5 font-extralight uppercase leading-tight tracking-[0.04em] text-3xl text-white sm:text-4xl">
+                    Advisory
+                  </h3>
+                  <p className="mt-5 text-base leading-relaxed text-white/75 lg:text-lg">
+                    We translate assessment findings into strategic recommendations and actionable roadmaps across:
+                  </p>
+                  <ul className="mt-8 space-y-3 border-t border-white/15 pt-5">
+                    {ADVISORY_AREAS.map((item) => (
+                      <li key={item} className="flex items-start gap-3 text-base text-white/80">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFE100]"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Audit + Advisory */}
-        <section className="px-6 py-20 sm:px-10 lg:px-24 lg:py-28">
-          <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-6 lg:grid-cols-2">
-            <div id="audit" className={`${CARD} scroll-mt-28 lg:scroll-mt-36`}>
-              <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Audit</h2>
-              <p className="mt-5 text-base leading-relaxed text-white/70 sm:text-lg">
-                Our audits are structured around relevant indices, frameworks and assessment methodologies, selected according to the nature, objectives and scope of each mandate.
-              </p>
-              <p className="mt-8 font-medium text-[#FFE100]/90">Our areas of assessment include:</p>
-              <BulletList items={AUDIT_AREAS} />
-            </div>
-
-            <div id="advisory" className={`${CARD} scroll-mt-28 lg:scroll-mt-36`}>
-              <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Advisory</h2>
-              <p className="mt-5 text-base leading-relaxed text-white/70 sm:text-lg">
-                We translate assessment findings into strategic recommendations and actionable roadmaps across:
-              </p>
-              <BulletList items={ADVISORY_AREAS} />
-            </div>
-          </div>
-        </section>
-
-        {/* Research & Methodology */}
-        <section className="bg-white/[0.01] px-6 py-20 sm:px-10 lg:px-24 lg:py-28">
+        {/* 4. Research & Methodology */}
+        <section className={`${SECTION} py-28 lg:py-40`}>
           <div className="mx-auto max-w-[1600px]">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-              <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:col-span-5 lg:text-5xl">
-                Research &amp; Methodology
-              </h2>
-              <p className="text-lg leading-relaxed text-white/70 lg:col-span-6 lg:col-start-7 lg:mt-3">
-                Our audit and advisory engagements draw upon two complementary sources of analytical intelligence:
-              </p>
+            <div className="mb-16 grid grid-cols-1 gap-8 lg:mb-20 lg:grid-cols-12">
+              <Reveal className="lg:col-span-6">
+                <SectionLabel>Methodology</SectionLabel>
+                <h2 className={`${H2} mt-6`}>Research &amp; Methodology</h2>
+              </Reveal>
+              <Reveal delay={0.1} className="lg:col-span-6 lg:self-end">
+                <p className="text-lg leading-relaxed text-white/75">
+                  Our audit and advisory engagements draw upon two complementary sources of analytical intelligence:
+                </p>
+              </Reveal>
             </div>
 
-            <ul className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
-              {METHODOLOGIES.map((method) => (
-                <li key={method.title} className={CARD}>
-                  <h3 className="text-2xl font-semibold text-white">{method.title}</h3>
-                  <p className="mt-4 text-base leading-relaxed text-white/70">{method.description}</p>
-                </li>
+            <div className="grid grid-cols-1 border-l border-t border-white/10 md:grid-cols-2">
+              {METHODOLOGIES.map((method, index) => (
+                <div
+                  key={method.title}
+                  className="group relative flex min-h-[260px] flex-col justify-between overflow-hidden border-b border-r border-white/10 p-8 lg:p-12"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 origin-bottom scale-y-0 bg-[linear-gradient(230deg,#CCC7C5_37%,#9C9795)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100"
+                  />
+                  <div className="relative">
+                    <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100] transition-colors duration-500 group-hover:text-black/55">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="mt-8 font-light uppercase leading-tight tracking-[0.04em] text-2xl text-white transition-colors duration-500 group-hover:text-black sm:text-3xl">
+                      {method.title}
+                    </h3>
+                    <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 transition-colors duration-500 group-hover:text-black/80 lg:text-lg">
+                      {method.description}
+                    </p>
+                  </div>
+                </div>
               ))}
-            </ul>
-
-            <div className="mt-8 flex flex-col items-start gap-6 rounded-3xl border border-[#FFE100]/20 bg-[#FFE100]/[0.04] p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
-              <p className="max-w-3xl text-lg leading-relaxed text-white/85">
-                The selection and application of methodologies are determined by the requirements of each engagement.
-              </p>
-              {/* ByRoice Research has no page yet, so this is not a link. */}
-              <span className="inline-flex shrink-0 cursor-default items-center justify-center rounded-full border border-white/15 px-8 py-4 text-base font-semibold text-white/40">
-                Explore ByRoice Research
-              </span>
             </div>
           </div>
         </section>
 
-        {/* Engagement */}
-        <ServicesCTA
-          eyebrow="Engagement"
-          title="Commissioned on its own or within a mandate."
+        {/* 5. Research Note */}
+        <section className={`${WARM} ${WARM_CORNERS} overflow-hidden py-20 lg:py-24`}>
+          <div className={`${SECTION} mx-auto max-w-[1600px]`}>
+            <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <SectionLabel tone="dark">Research</SectionLabel>
+                <p className="mt-4 max-w-3xl text-lg leading-relaxed text-black/80 lg:text-xl">
+                  The selection and application of methodologies are determined by the requirements of each engagement.
+                </p>
+              </div>
+              {/* ByRoice Research has no page yet, so this renders inactive. */}
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="inline-flex shrink-0 cursor-not-allowed items-center self-start rounded-full border border-black/20 bg-black/5 px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-black/45 lg:self-auto"
+              >
+                Explore ByRoice Research
+              </button>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* 6. Contact */}
+        <SolutionsContactSection
+          label="Engagement"
+          heading="Commissioned on its own or within a mandate."
           description="Audit & Advisory services can be commissioned independently or as part of a Create, Transform or Revive mandate. Each engagement is defined by its scope, assessment methodology, deliverables and strategic objectives."
           buttonLabel="Discuss a Mandate"
           buttonHref="/company#contact"
