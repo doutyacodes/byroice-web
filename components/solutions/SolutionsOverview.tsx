@@ -1,0 +1,36 @@
+import { Reveal, ScrollRevealText, SectionLabel } from "@/components/gcc/Reveal";
+
+/**
+ * Shared editorial overview section used across Solutions pages:
+ * a scroll-illuminated lead statement above three bordered columns.
+ */
+export default function SolutionsOverview({
+  label = "Overview",
+  paragraphs,
+}: {
+  label?: string;
+  paragraphs: string[];
+}) {
+  const [statement, ...rest] = paragraphs;
+
+  return (
+    <section className="px-6 py-28 sm:px-10 lg:px-24 lg:py-40">
+      <div className="mx-auto max-w-[1600px]">
+        <Reveal>
+          <SectionLabel>{label}</SectionLabel>
+        </Reveal>
+        <ScrollRevealText
+          text={statement}
+          className="mt-10 max-w-6xl font-extralight leading-[1.18] text-white text-[clamp(1.75rem,3.8vw,3.4rem)]"
+        />
+        <div className="mt-20 grid grid-cols-1 gap-10 md:grid-cols-3 lg:mt-28 lg:gap-14">
+          {rest.map((paragraph, index) => (
+            <Reveal key={paragraph} delay={index * 0.1} className="border-t border-white/15 pt-6">
+              <p className="text-base leading-relaxed text-white/70 lg:text-lg">{paragraph}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

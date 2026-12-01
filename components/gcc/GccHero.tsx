@@ -5,15 +5,19 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 export default function GccHero({
+  eyebrow = "ByRoice · Solutions",
   title,
   subtitle,
   image,
+  imageAlt = "",
   video,
 }: {
+  eyebrow?: string;
   title: string;
   subtitle: string;
   /** Shown until the video can play, and instead of it if it can't. */
   image: string;
+  imageAlt?: string;
   /** Muted, looping background video. */
   video?: string;
 }) {
@@ -27,7 +31,7 @@ export default function GccHero({
   return (
     <section ref={ref} className="relative h-[calc(100svh-80px)] min-h-[620px] overflow-hidden bg-black">
       <motion.div style={{ y: imageY, scale: imageScale }} className="absolute inset-0">
-        <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" />
+        <Image src={image} alt={imageAlt} fill priority sizes="100vw" className="object-cover" />
         {video && (
           <video
             src={video}
@@ -52,7 +56,7 @@ export default function GccHero({
           transition={{ duration: 0.8, delay: 0.1 }}
           className="text-[12px] font-bold uppercase tracking-[0.3em] text-white"
         >
-          ByRoice · Solutions
+          {eyebrow}
         </motion.p>
 
         <h1 className="mt-8 font-extralight uppercase leading-[0.98] tracking-[0.04em] text-white text-[clamp(3rem,10vw,9rem)]">
