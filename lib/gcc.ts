@@ -25,20 +25,18 @@ export const GCC_OVERVIEW = [
 
 export const GCC_INDIA = {
   heading: "India as a Global Capability Destination",
-  image: unsplash("photo-1572021335469-31706a17aaef"),
+  image: unsplash("photo-1666508130505-56624ed4b73e"),
   paragraphs: [
     "India offers international businesses access to a substantial professional talent pool, established technology ecosystems, competitive operating costs and developed commercial infrastructure.",
     "Beyond conventional outsourcing, India presents opportunities for organisations to establish dedicated capabilities across technology, finance, research, analytics, engineering, design and business operations.",
     "ByRoice evaluates the suitability of establishing these capabilities in India based on the client’s industry, organisational requirements, existing cost structures, talent requirements and long-term objectives.",
     "Our approach is not limited to cost reduction but extends to capability development, operational efficiency, innovation and organisational scalability.",
   ],
-  /** The capability areas named in the second paragraph, shown as a ticker. */
-  ticker: ["Technology", "Finance", "Research", "Analytics", "Engineering", "Design", "Business Operations"],
 };
 
 export const GCC_CULTURE = {
   heading: "Cultural Integration & Organisational Alignment",
-  image: unsplash("photo-1690378820474-b468b8ee64d3"),
+  image: unsplash("photo-1518135714426-c18f5ffb6f4d"),
   intro: [
     "The effectiveness of a Global Capability Centre depends not only on talent, technology and operating costs, but also on the ability of people from different cultural environments to work together effectively.",
     "Through the Cultural Distance Spectrum (CDS), our proprietary cultural assessment framework, ByRoice helps organisations identify, understand and manage cultural differences between their home-country operations and their India-based teams.",
@@ -109,7 +107,7 @@ export const GCC_CAPABILITIES: GccCapability[] = [
     title: "GCC Strategy & Feasibility",
     description:
       "Assessment of business requirements, functions suitable for relocation, operating costs, talent availability, location alternatives, regulatory considerations and commercial viability.\n\nDevelopment of GCC strategies, operating models, financial projections and implementation roadmaps aligned with the client’s organisational objectives.",
-    image: unsplash("photo-1603201667141-5a2d4c673378"),
+    image: unsplash("photo-1460925895917-afdab827c52f"),
   },
   {
     title: "Location & Real Estate",
@@ -121,19 +119,19 @@ export const GCC_CAPABILITIES: GccCapability[] = [
     title: "Entity Establishment & Governance",
     description:
       "Coordination of corporate establishment, regulatory requirements, taxation, statutory compliance, governance structures and administrative systems through qualified professional partners.",
-    image: unsplash("photo-1549923746-c502d488b3ea"),
+    image: unsplash("photo-1473186505569-9c61870c11f9"),
   },
   {
     title: "Talent & Organisation",
     description:
       "Organisational design, workforce planning, leadership identification, compensation benchmarking, recruitment coordination and talent acquisition.\n\nWorkforce establishment is complemented by CDS-based cultural orientation, training and readiness assessments.",
-    image: unsplash("photo-1577962917302-cd874c4e31d2"),
+    image: unsplash("photo-1698680746129-89aea8bb512d"),
   },
   {
     title: "Cultural Integration & Development",
     description:
       "Cultural distance assessments, workplace culture development, cross-cultural training, individual and organisational certification, and ongoing cultural alignment between the GCC and its parent organisation.",
-    image: unsplash("photo-1542323228-002ac256e7b8"),
+    image: unsplash("photo-1650526087824-163941841b52"),
   },
   {
     title: "Technology & Infrastructure",
@@ -145,7 +143,7 @@ export const GCC_CAPABILITIES: GccCapability[] = [
     title: "Process Migration & Launch",
     description:
       "Identification and documentation of business processes, knowledge transfer, phased migration, systems integration, operational readiness assessments and launch coordination.",
-    image: unsplash("photo-1603201667230-bd139210db18"),
+    image: unsplash("photo-1701880725799-1b44b7ad4805"),
   },
   {
     title: "GCC Management",

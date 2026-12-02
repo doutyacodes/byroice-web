@@ -36,15 +36,6 @@ export const RE_UTILISATION = {
     "ByRoice evaluates real estate assets across their physical, geographic, commercial, demographic and operational characteristics to identify opportunities for improved utilisation and value creation.",
     "Our approach encompasses both conventional real estate opportunities and alternative commercial applications.",
   ],
-  ticker: [
-    "Advisory & Feasibility",
-    "Tenanting & Leasing",
-    "Asset Repositioning",
-    "Destination Activation",
-    "Asset Monetisation",
-    "Sustainability",
-    "Digital Management",
-  ],
 };
 
 export const RE_CAPABILITIES: ExpandListItem[] = [

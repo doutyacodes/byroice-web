@@ -15,9 +15,8 @@ export const HOME_HERO = {
 
 export const HOME_PHILOSOPHY = {
   eyebrow: "Our Philosophy",
-  statement:
-    "We believe that commercial potential is not confined to what exists today, how it is currently utilised or what it was originally intended to become.",
   paragraphs: [
+    "We believe that commercial potential is not confined to what exists today, how it is currently utilised or what it was originally intended to become.",
     "Value can be created where none previously existed, unlocked where it remains unrealised and recovered where it has been diminished or lost.",
     "Every opportunity deserves an independent assessment, free from predetermined solutions, conventional assumptions and unnecessary complexity.",
   ],
@@ -34,20 +33,13 @@ export const HOME_INDEPENDENCE = {
     "Our thinking is informed by established knowledge, original research, commercial intelligence and multidisciplinary perspectives.",
     "We are not committed to a particular methodology, technology or commercial model. Our commitment is to identifying the most appropriate course of action for each opportunity.",
   ],
-  ticker: [
-    "Audit",
-    "Strategy",
-    "Execution",
-    "Create",
-    "Transform",
-    "Revive",
-    "Venture Architecture",
-  ],
 };
 
 export const HOME_ACCOUNTABILITY = {
   eyebrow: "Principle 02",
   heading: "Accountability in Execution",
+  image: unsplash("photo-1631454965644-00510875561f"),
+  imageAlt: "White and timber architectural model representing structured, accountable execution",
   lead: "We believe that strategy and execution should not exist in isolation.",
   pillars: [
     {

@@ -28,8 +28,8 @@ export const MANDATE_PAGES: MandatePage[] = [
     name: "Create",
     metaDescription:
       "ByRoice undertakes the development and establishment of new businesses, products, brands, platforms and commercial ventures.",
-    image: unsplash("photo-1603201667230-bd139210db18"),
-    imageAlt: "Architectural collaborative workspace representing new venture creation",
+    image: unsplash("photo-1565862452829-e33c0b781ea3"),
+    imageAlt: "Tower cranes on a building site at golden hour representing new venture creation",
     intro: [
       "ByRoice undertakes the development and establishment of new businesses, products, brands, platforms and commercial ventures. We work with entrepreneurs, investors, established businesses and institutions to translate opportunities and concepts into commercially viable, market-ready assets.",
       "Our engagements combine research, strategy, design and execution within a defined mandate, from initial assessment to launch and handover.",

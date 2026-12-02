@@ -48,15 +48,6 @@ export const CAP_BUSINESS_MODEL = {
       ],
     },
   ],
-  ticker: [
-    "Investment Research",
-    "Deal Origination",
-    "Due Diligence",
-    "Transaction Structuring",
-    "Independent Sponsorship",
-    "Turnaround",
-    "Value Realisation",
-  ],
 };
 
 export const CAP_CAPABILITIES: ExpandListItem[] = [

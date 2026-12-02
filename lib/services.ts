@@ -56,18 +56,6 @@ export const SERVICES_TRACKS = [
   },
 ];
 
-export const SERVICES_TICKER = [
-  "Audit",
-  "Advisory",
-  "Create",
-  "Transform",
-  "Revive",
-  "Manage",
-  "Strategy",
-  "R&D & Prototyping",
-  "Venture Architecture",
-];
-
 export const SERVICES_PILLARS: ExpandListItem[] = [
   {
     title: "Opportunity Discovery & Feasibility",

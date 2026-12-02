@@ -6,7 +6,6 @@ import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/gcc/SmoothScroll";
 import ParallaxImage from "@/components/gcc/ParallaxImage";
-import Ticker from "@/components/gcc/Ticker";
 import { Reveal, ScrollRevealText, SectionLabel } from "@/components/gcc/Reveal";
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import {
@@ -45,23 +44,14 @@ export default function Home() {
             <Reveal>
               <SectionLabel>{HOME_PHILOSOPHY.eyebrow}</SectionLabel>
             </Reveal>
-            <ScrollRevealText
-              text={HOME_PHILOSOPHY.statement}
-              className="mt-10 max-w-6xl font-extralight leading-[1.18] text-white text-[clamp(1.75rem,3.8vw,3.4rem)]"
-            />
-            <div className="mt-20 grid grid-cols-1 gap-10 md:grid-cols-2 lg:mt-28 lg:gap-14">
-              {HOME_PHILOSOPHY.paragraphs.map((paragraph, index) => (
-                <Reveal
+            {/* One continuous text: every paragraph is styled alike and justified. */}
+            <div className="mt-10 max-w-5xl space-y-8 lg:space-y-10">
+              {HOME_PHILOSOPHY.paragraphs.map((paragraph) => (
+                <ScrollRevealText
                   key={paragraph}
-                  delay={index * 0.1}
-                  className={`border-t pt-6 ${
-                    index === 1 ? "border-[#FFE100]/50" : "border-white/15"
-                  }`}
-                >
-                  <p className="text-lg leading-relaxed text-white/75 lg:text-xl">
-                    {paragraph}
-                  </p>
-                </Reveal>
+                  text={paragraph}
+                  className="text-justify font-extralight leading-[1.32] text-white text-[clamp(1.4rem,2.5vw,2.3rem)]"
+                />
               ))}
             </div>
           </div>
@@ -69,7 +59,7 @@ export default function Home() {
 
         {/* 3. Independence of Thought — Warm-grey editorial band */}
         <section className={`${WARM} ${WARM_CORNERS} overflow-hidden`}>
-          <div className={`${SECTION} mx-auto max-w-[1600px] pb-16 pt-24 lg:pt-32`}>
+          <div className={`${SECTION} mx-auto max-w-[1600px] py-24 lg:py-32`}>
             <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-6">
                 <Reveal>
@@ -105,58 +95,53 @@ export default function Home() {
             </div>
           </div>
 
-          <Ticker
-            words={HOME_INDEPENDENCE.ticker}
-            className="border-t border-black/15 py-8 text-black/80 text-[clamp(2rem,5vw,4.5rem)]"
-          />
         </section>
 
-        {/* 4. Accountability in Execution — Black structured institutional section */}
-        <section className={`${SECTION} py-28 lg:py-40`}>
-          <div className="mx-auto max-w-[1600px]">
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-              <Reveal className="lg:col-span-6">
-                <SectionLabel>{HOME_ACCOUNTABILITY.eyebrow}</SectionLabel>
-                <h2 className={`${H2_NARROW} mt-6`}>{HOME_ACCOUNTABILITY.heading}</h2>
-              </Reveal>
-              <Reveal delay={0.1} className="lg:col-span-6 lg:self-end">
-                <p className="font-extralight leading-snug text-white text-[clamp(1.5rem,2.8vw,2.4rem)]">
-                  {HOME_ACCOUNTABILITY.lead}
-                </p>
-              </Reveal>
-            </div>
+        {/* 4. Accountability in Execution — Warm-grey editorial band, mirroring Principle 01 */}
+        <section className={`${WARM} ${WARM_CORNERS} mt-6 overflow-hidden lg:mt-8`}>
+          <div className={`${SECTION} mx-auto max-w-[1600px] py-24 lg:py-32`}>
+            <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:order-2 lg:col-span-6">
+                <Reveal>
+                  <SectionLabel tone="dark">{HOME_ACCOUNTABILITY.eyebrow}</SectionLabel>
+                  <h2 className={`${H2_NARROW} mt-6 text-black`}>{HOME_ACCOUNTABILITY.heading}</h2>
+                  <p className="mt-10 text-xl font-light leading-snug text-black sm:text-2xl">
+                    {HOME_ACCOUNTABILITY.lead}
+                  </p>
+                </Reveal>
 
-            <ul className="mt-16 grid grid-cols-1 border-l border-t border-white/10 lg:mt-20 lg:grid-cols-3">
-              {HOME_ACCOUNTABILITY.pillars.map((pillar, index) => (
-                <li
-                  key={pillar.label}
-                  className="group relative flex flex-col justify-between overflow-hidden border-b border-r border-white/10 p-8 lg:p-10"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 origin-bottom scale-y-0 bg-[linear-gradient(230deg,#CCC7C5_37%,#9C9795)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100"
-                  />
-                  <div className="relative">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100] transition-colors duration-500 group-hover:text-black/55">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/45 transition-colors duration-500 group-hover:text-black/60">
-                        {pillar.label}
-                      </span>
-                    </div>
-                    <p className="mt-10 text-base leading-relaxed text-white/80 transition-colors duration-500 group-hover:text-black lg:text-lg">
-                      {pillar.text}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+                <ol className="mt-12 border-t border-black/15">
+                  {HOME_ACCOUNTABILITY.pillars.map((pillar, index) => (
+                    <Reveal key={pillar.label} delay={index * 0.06}>
+                      <li className="border-b border-black/15 py-7">
+                        <div className="flex items-baseline gap-5">
+                          <span className="font-mono text-xs font-bold tracking-[0.2em] text-black/45">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                          <h3 className="text-[12px] font-bold uppercase tracking-[0.2em] text-black">
+                            {pillar.label}
+                          </h3>
+                        </div>
+                        <p className="mt-3 text-lg leading-relaxed text-black/75 sm:pl-10">{pillar.text}</p>
+                      </li>
+                    </Reveal>
+                  ))}
+                </ol>
+              </div>
+              <div className="lg:order-1 lg:col-span-6">
+                <ParallaxImage
+                  src={HOME_ACCOUNTABILITY.image}
+                  alt={HOME_ACCOUNTABILITY.imageAlt}
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  className="aspect-[4/5] rounded-[28px] rounded-tl-[90px] lg:aspect-[5/6]"
+                />
+              </div>
+            </div>
           </div>
         </section>
 
         {/* 5. Mandates & Practices — Bridging Philosophy to Services & Solutions */}
-        <section className={`${WARM} ${WARM_CORNERS} overflow-hidden`}>
+        <section className={`${WARM} ${WARM_CORNERS} mt-6 overflow-hidden lg:mt-8`}>
           <div className={`${SECTION} mx-auto max-w-[1600px] py-24 lg:py-32`}>
             {/* Services / Mandates */}
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">

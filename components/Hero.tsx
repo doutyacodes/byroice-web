@@ -87,15 +87,6 @@ export default function Hero() {
           className="mt-10 flex flex-wrap items-center justify-center gap-4"
         >
           <Link
-            href="/services"
-            className="group inline-flex items-center gap-3 rounded-full bg-[#FFE100] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-black transition-transform hover:-translate-y-0.5"
-          >
-            Explore Services
-            <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
-              →
-            </span>
-          </Link>
-          <Link
             href="/our-work/client-mandate"
             className="inline-flex items-center gap-3 rounded-full border border-white/25 bg-black/40 px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-black"
           >

@@ -4,7 +4,6 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/gcc/SmoothScroll";
-import Ticker from "@/components/gcc/Ticker";
 import ExpandList from "@/components/gcc/ExpandList";
 import FunctionsGrid from "@/components/gcc/FunctionsGrid";
 import { Reveal, SectionLabel } from "@/components/gcc/Reveal";
@@ -20,7 +19,6 @@ import {
   SERVICES_PILLARS,
   SERVICES_SECTORS,
   SERVICES_STARTING_POINTS,
-  SERVICES_TICKER,
   SERVICES_TRACKS,
   SERVICES_WAYS,
 } from "@/lib/services";
@@ -134,10 +132,6 @@ export default function ServicesPage() {
             </div>
           </div>
 
-          <Ticker
-            words={SERVICES_TICKER}
-            className="border-t border-black/15 py-8 text-black/80 text-[clamp(2rem,5vw,4.5rem)]"
-          />
         </section>
 
         {/* 4. What we do — 6 Expandable Capability Pillars */}

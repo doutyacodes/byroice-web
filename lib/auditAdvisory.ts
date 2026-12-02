@@ -35,8 +35,8 @@ export const AUDIT_PAGE: AssessmentServicePageData = {
     "Research-led commercial, organisational and institutional assessment services for businesses, investors, entrepreneurs and institutions.",
   subtitle:
     "ByRoice provides research-led commercial, organisational and institutional assessment services to businesses, investors, entrepreneurs and institutions.",
-  image: "https://images.unsplash.com/photo-1603201667141-5a2d4c673378",
-  imageAlt: "Analytical strategy review session inside a contemporary architectural workspace",
+  image: "https://images.unsplash.com/photo-1543286386-713bdd548da4",
+  imageAlt: "Hand-drawn line graph on paper representing commercial analysis and audit",
   overviewLabel: "Analytical Intelligence",
   overviewParagraphs: [
     "Our assessments draw upon internationally recognised methodologies, industry benchmarks and proprietary indices and frameworks developed through ByRoice Research.",

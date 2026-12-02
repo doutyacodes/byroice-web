@@ -5,7 +5,6 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/gcc/SmoothScroll";
-import Ticker from "@/components/gcc/Ticker";
 import ParallaxImage from "@/components/gcc/ParallaxImage";
 import ExpandList from "@/components/gcc/ExpandList";
 import ApproachSteps from "@/components/gcc/ApproachSteps";
@@ -136,10 +135,6 @@ export default function SoftwareAiSolutionsPage() {
             </div>
           </div>
 
-          <Ticker
-            words={SW_AI_READINESS.ticker}
-            className="border-t border-black/15 py-8 text-black/80 text-[clamp(2rem,5vw,4.5rem)]"
-          />
         </section>
 
         {/* 4. Our Capabilities — Expandable editorial sections */}

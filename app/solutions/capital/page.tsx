@@ -4,7 +4,6 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/gcc/SmoothScroll";
-import Ticker from "@/components/gcc/Ticker";
 import ParallaxImage from "@/components/gcc/ParallaxImage";
 import ExpandList from "@/components/gcc/ExpandList";
 import FunctionsGrid from "@/components/gcc/FunctionsGrid";
@@ -99,10 +98,6 @@ export default function CapitalSolutionsPage() {
             </div>
           </div>
 
-          <Ticker
-            words={CAP_BUSINESS_MODEL.ticker}
-            className="border-t border-black/15 py-8 text-black/80 text-[clamp(2rem,5vw,4.5rem)]"
-          />
         </section>
 
         {/* 4. Our Capabilities — Expandable editorial sections */}

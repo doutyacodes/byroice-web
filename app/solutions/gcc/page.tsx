@@ -5,7 +5,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/gcc/SmoothScroll";
 import GccHero from "@/components/gcc/GccHero";
-import Ticker from "@/components/gcc/Ticker";
 import ParallaxImage from "@/components/gcc/ParallaxImage";
 import CapabilitiesShowcase from "@/components/gcc/CapabilitiesShowcase";
 import FunctionsGrid from "@/components/gcc/FunctionsGrid";
@@ -106,17 +105,13 @@ export default function GccSolutionsPage() {
               <div className="lg:col-span-6">
                 <ParallaxImage
                   src={GCC_INDIA.image}
-                  alt="Professionals collaborating in an office"
+                  alt="Heritage building in Bengaluru, India"
                   sizes="(min-width: 1024px) 45vw, 100vw"
                   className="aspect-[4/5] rounded-[28px] rounded-tr-[90px] lg:aspect-[5/6]"
                 />
               </div>
             </div>
           </div>
-          <Ticker
-            words={GCC_INDIA.ticker}
-            className="border-t border-black/15 py-8 text-black/80 text-[clamp(2rem,5vw,4.5rem)]"
-          />
         </section>
 
         {/* Cultural Integration & Organisational Alignment */}
@@ -139,7 +134,7 @@ export default function GccSolutionsPage() {
               <Reveal delay={0.1} className="lg:col-span-5 lg:pt-24">
                 <ParallaxImage
                   src={GCC_CULTURE.image}
-                  alt="Colleagues working together around a table"
+                  alt="Two hands meeting in a handshake"
                   sizes="(min-width: 1024px) 38vw, 100vw"
                   className="aspect-[4/5] rounded-[28px] rounded-tr-[90px]"
                 />

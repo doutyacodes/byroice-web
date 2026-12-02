@@ -127,8 +127,8 @@ export const APPROACH_PAGE = {
     title: "Our Approach",
     subtitle:
       "Independent assessment, informed strategy and disciplined execution, supported by enduring relationships, discretion and accountability.",
-    image: unsplash("photo-1556761175-b413da4baf72"),
-    imageAlt: "Focused multidisciplinary leadership team aligning strategy and execution",
+    image: unsplash("photo-1542621334-a254cf47733d"),
+    imageAlt: "Architect’s plans and a pencil representing structured, disciplined planning",
     actions: [
       { label: "Discuss a Mandate", href: "/contact", variant: "primary" as const },
       { label: "About ByRoice", href: "/company", variant: "secondary" as const },
@@ -283,8 +283,8 @@ export const LEADERSHIP_PAGE = {
     title: "Leadership",
     subtitle:
       "Independent thinkers, multidisciplinary professionals and specialist practitioners brought together by a shared commitment to intellectual curiosity, integrity and commercial excellence.",
-    image: unsplash("photo-1522071820081-009f0129c71c"),
-    imageAlt: "Multidisciplinary professionals collaborating in an architectural workspace",
+    image: unsplash("photo-1431540015161-0bf868a2d407"),
+    imageAlt: "Sunlit boardroom table and chairs representing ByRoice leadership",
     actions: [
       { label: "Explore Careers", href: "/careers", variant: "primary" as const },
       { label: "About ByRoice", href: "/company", variant: "secondary" as const },

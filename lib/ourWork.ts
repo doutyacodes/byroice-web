@@ -27,8 +27,6 @@ export interface WorkSection {
   href: string;
   /** Lead statement for the page, taken from the original shared introduction. */
   intro: string;
-  /** Words for the scrolling band; a count of the section's mandates is added. */
-  ticker: string[];
   hero: { image: string; imageAlt: string };
   projects: WorkProject[];
 }
@@ -47,7 +45,6 @@ export const WORK_SECTIONS: WorkSection[] = [
     href: "/our-work/client-mandate",
     intro:
       "A selection of client-commissioned mandates undertaken by ByRoice across industries. Certain project identities remain undisclosed due to commercial confidentiality.",
-    ticker: ["Client Mandate", "Venture Creation", "Business Transformation", "Brand Revival"],
     hero: {
       image: "https://images.unsplash.com/photo-1652081575943-873df8195c1c",
       imageAlt: "Contemporary steel and glass architectural development representing ByRoice client mandates",
@@ -96,6 +93,7 @@ export const WORK_SECTIONS: WorkSection[] = [
           "A new restaurant business initiative established for the hospitality market in Kerala, India.",
         mandate:
           "Development of the restaurant proposition encompassing commercial feasibility, concept development, positioning, brand development, business modelling and launch planning.",
+        completed: true,
       },
       {
         title: "Plant-Based Chicken Alternative",
@@ -104,6 +102,7 @@ export const WORK_SECTIONS: WorkSection[] = [
           "A plant-based chicken alternative concept developed around breadfruit as a primary culinary base.",
         mandate:
           "Product formulation exploration, consumer positioning, commercial feasibility assessment and evaluation of market opportunities.",
+        completed: true,
       },
       {
         title: "Probiotic Beverage",
@@ -112,6 +111,7 @@ export const WORK_SECTIONS: WorkSection[] = [
           "A fermented, tepache-inspired probiotic beverage proposition designed for the contemporary functional beverage market.",
         mandate:
           "Product conceptualisation and commercial positioning aligned with contemporary consumer channels.",
+        completed: true,
       },
       {
         title: "Packaged Herbal Tea",
@@ -120,6 +120,7 @@ export const WORK_SECTIONS: WorkSection[] = [
           "A packaged herbal tea consumer proposition developed for retail and consumer distribution.",
         mandate:
           "Product selection, brand development, packaging architecture and market positioning.",
+        completed: true,
       },
       {
         title: "Water Purification & Commercialisation",
@@ -128,6 +129,7 @@ export const WORK_SECTIONS: WorkSection[] = [
           "A low-lying real estate property in Kerala possessing abundant water resources that was unsuitable for conventional real estate development.",
         mandate:
           "Identification of an alternative commercial use through evaluation of water resources and development of a water purification and commercial distribution business proposition.",
+        completed: true,
       },
       {
         title: "Private Retreat to Hospitality Asset",
@@ -136,6 +138,7 @@ export const WORK_SECTIONS: WorkSection[] = [
           "A privately maintained getaway property in Kerala evaluated for commercial conversion.",
         mandate:
           "Transformation into a commercially viable hospitality asset through repositioning, experience development and commercial strategy.",
+        completed: true,
       },
       {
         title: "Heritage Audio Brand",
@@ -173,12 +176,6 @@ export const WORK_SECTIONS: WorkSection[] = [
     href: "/our-work/independent-mandate",
     intro:
       "A selection of independently originated projects undertaken by ByRoice across industries.",
-    ticker: [
-      "Independent Mandate",
-      "Venture Creation",
-      "Digital Platforms",
-      "Education & Media",
-    ],
     hero: {
       image: "https://images.unsplash.com/photo-1621831337128-35676ca30868",
       imageAlt: "Glass-walled building representing ByRoice independently originated ventures",

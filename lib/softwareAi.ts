@@ -57,15 +57,6 @@ export const SW_AI_READINESS = {
     "Our assessments consider implementation costs, data availability, operational risks, workforce implications, security, regulatory requirements and expected commercial outcomes.",
     "Recommendations may involve artificial intelligence, conventional software, process redesign or a combination of these approaches.",
   ],
-  ticker: [
-    "AI Readiness",
-    "Workflow Automation",
-    "Product Architecture",
-    "Enterprise Systems",
-    "Data Intelligence",
-    "Systems Integration",
-    "Responsible AI",
-  ],
 };
 
 export const SW_CAPABILITIES: ExpandListItem[] = [

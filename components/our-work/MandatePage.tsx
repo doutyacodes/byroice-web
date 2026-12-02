@@ -1,7 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/gcc/SmoothScroll";
-import Ticker from "@/components/gcc/Ticker";
 import SolutionsSplitHero from "@/components/solutions/SolutionsSplitHero";
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import WorkShowcase from "@/components/our-work/WorkShowcase";
@@ -11,7 +10,6 @@ import { getWorkSection, type MandateGroupId } from "@/lib/ourWork";
 export default function MandatePage({ sectionId }: { sectionId: MandateGroupId }) {
   const section = getWorkSection(sectionId);
   const other = getWorkSection(sectionId === "client" ? "independent" : "client");
-  const count = String(section.projects.length).padStart(2, "0");
 
   return (
     <div className="relative min-h-screen bg-black text-white">
@@ -31,10 +29,6 @@ export default function MandatePage({ sectionId }: { sectionId: MandateGroupId }
         />
 
         <WorkShowcase sectionId={sectionId} />
-
-        <div className="py-16">
-          <Ticker words={[...section.ticker, `${count} Selected Mandates`]} />
-        </div>
 
         <SolutionsContactSection
           label="Commission a Mandate"
