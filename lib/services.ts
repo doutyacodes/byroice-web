@@ -245,5 +245,5 @@ export const SERVICES_CONTACT = {
   heading: "What can we accomplish together?",
   description:
     "Whether you’re starting something new, developing an opportunity, transforming an existing business or seeking professional management, tell us what you’re working with. We’ll explore how ByRoice can help.",
-  button: { label: "Discuss a Project", href: "/company#contact" },
+  button: { label: "Discuss a Project", href: "/contact" },
 };

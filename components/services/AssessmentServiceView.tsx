@@ -32,7 +32,6 @@ export default function AssessmentServiceView({
       <main>
         {/* 1. Hero (Black) */}
         <SolutionsSplitHero
-          breadcrumb={[{ label: "Services", href: "/services" }, { label: page.title }]}
           title={page.title}
           subtitle={page.subtitle}
           image={page.image}
@@ -173,7 +172,7 @@ export default function AssessmentServiceView({
             heading="Commissioned on its own or within a mandate."
             description={page.engagementDescription}
             buttonLabel="Discuss a Mandate"
-            buttonHref="/company#contact"
+            buttonHref="/contact"
           />
         </div>
       </main>

@@ -41,11 +41,18 @@ export default function ContactForm() {
       </div>
 
       <div className="relative mx-auto max-w-[1600px]">
-        <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-16">
+        <Reveal>
+          <SectionLabel>Contact</SectionLabel>
+        </Reveal>
+
+        {/*
+          Both columns stretch to the same height: the form card starts level
+          with the "Get in Touch" heading and ends level with the last phone number.
+        */}
+        <div className="mt-6 grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-stretch lg:gap-16">
           <div className="lg:col-span-5">
             <Reveal>
-              <SectionLabel>Contact</SectionLabel>
-              <h2 className="mt-6 font-extralight uppercase leading-[1.02] tracking-[0.03em] text-white text-[clamp(2.2rem,5vw,4.5rem)]">
+              <h2 className="font-extralight uppercase leading-[1.02] tracking-[0.03em] text-white text-[clamp(2.2rem,5vw,4.5rem)]">
                 Get in Touch
               </h2>
               <p className="mt-6 max-w-md text-lg font-light leading-relaxed text-white/70">
@@ -102,7 +109,7 @@ export default function ContactForm() {
           </div>
 
           <Reveal delay={0.1} className="lg:col-span-7">
-            <div className="overflow-hidden rounded-[32px] rounded-tl-[16px] bg-[linear-gradient(230deg,#CCC7C5_37%,#9C9795)] p-8 text-black shadow-2xl sm:rounded-[48px] sm:rounded-tl-[16px] sm:p-12">
+            <div className="flex h-full flex-col overflow-hidden rounded-[32px] rounded-tl-[16px] bg-[linear-gradient(230deg,#CCC7C5_37%,#9C9795)] p-8 text-black shadow-2xl sm:rounded-[48px] sm:rounded-tl-[16px] sm:p-12">
               <AnimatePresence mode="wait">
                 {isSuccess ? (
                   <motion.div
@@ -110,7 +117,7 @@ export default function ContactForm() {
                     initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    className="flex flex-col items-center justify-center py-12 text-center"
+                    className="flex flex-1 flex-col items-center justify-center py-12 text-center"
                   >
                     <div className="flex h-16 w-16 items-center justify-center rounded-full bg-black text-[#FFE100]">
                       <CheckCircle2 className="h-8 w-8" />
@@ -137,7 +144,7 @@ export default function ContactForm() {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     onSubmit={handleSubmit}
-                    className="flex flex-col gap-6"
+                    className="flex flex-1 flex-col justify-between gap-6"
                   >
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                       <div className="space-y-2">

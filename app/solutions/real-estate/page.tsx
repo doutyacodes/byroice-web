@@ -54,7 +54,6 @@ export default function RealEstateSolutionsPage() {
       <main>
         {/* 1. Hero — Split architectural photography with flowing contour lines */}
         <SolutionsSplitHero
-          eyebrow={RE_HERO.eyebrow}
           title={RE_HERO.title}
           subtitle={RE_HERO.subtitle}
           image={RE_HERO.image}

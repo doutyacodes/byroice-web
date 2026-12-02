@@ -72,13 +72,19 @@ function MegaPanel({ section, onNavigate }: { section: NavSection; onNavigate: (
 
         <div className="col-span-8">
           {section.groups ? (
-            <div className="grid grid-cols-3 gap-x-12 gap-y-6">
+            <div className="flex flex-wrap items-start gap-x-10 gap-y-6 xl:gap-x-12">
               {section.groups.map((group) => (
                 <div key={group.label}>
                   <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-black/60">
                     {group.label}
                   </p>
-                  <ul className="mt-4 space-y-3.5">
+                  <ul
+                    className={
+                      group.items.length > 2
+                        ? "mt-4 grid grid-flow-col grid-rows-2 auto-cols-max gap-x-10 gap-y-3.5"
+                        : "mt-4 space-y-3.5"
+                    }
+                  >
                     {group.items.map((item) => (
                       <li key={item.label}>
                         <PanelItem item={item} onNavigate={onNavigate} />

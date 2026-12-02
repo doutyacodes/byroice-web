@@ -648,5 +648,5 @@ export const SW_CONTACT = {
   label: "Contact",
   description:
     "For technology advisory, AI assessments, software product development, enterprise systems, digital transformation, automation or technology management requirements, connect with ByRoice.",
-  button: { label: "Contact Software & AI Solutions", href: "/company#contact" },
+  button: { label: "Contact Software & AI Solutions", href: "/contact" },
 };

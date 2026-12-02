@@ -24,7 +24,6 @@ export const PUBLICATIONS_PAGE = {
   metaDescription:
     "Original research papers, working papers and analytical studies across commercial, economic, cultural, technological and institutional domains.",
   hero: {
-    breadcrumb: [{ label: "Research" }, { label: "Publications" }],
     title: "Publications",
     subtitle:
       "Original research papers, working papers and analytical studies across commercial, economic, cultural, technological and institutional domains.",
@@ -103,7 +102,6 @@ export const FRAMEWORKS_PAGE = {
   metaDescription:
     "Original conceptual, diagnostic and strategic frameworks developed to understand complex systems, identify underlying challenges and inform decision-making.",
   hero: {
-    breadcrumb: [{ label: "Research" }, { label: "Frameworks" }],
     title: "Frameworks",
     subtitle:
       "Original conceptual, diagnostic and strategic frameworks developed to understand complex systems, identify underlying challenges and inform decision-making.",

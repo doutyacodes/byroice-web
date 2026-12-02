@@ -56,7 +56,6 @@ export default function CapitalSolutionsPage() {
       <main>
         {/* 1. Hero — Split architectural photography with flowing contour lines */}
         <SolutionsSplitHero
-          eyebrow={CAP_HERO.eyebrow}
           title={CAP_HERO.title}
           subtitle={CAP_HERO.subtitle}
           image={CAP_HERO.image}

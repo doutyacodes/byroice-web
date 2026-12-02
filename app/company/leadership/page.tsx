@@ -33,7 +33,6 @@ export default function LeadershipPage() {
       <main>
         {/* 1. Hero (Black) */}
         <SolutionsSplitHero
-          breadcrumb={hero.breadcrumb}
           title={hero.title}
           subtitle={hero.subtitle}
           image={hero.image}

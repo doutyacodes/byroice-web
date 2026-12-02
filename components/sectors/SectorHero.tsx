@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
 import PageLink from "@/components/PageLink";
 import { ArrowRightIcon } from "@/components/services/icons";
@@ -21,26 +20,7 @@ export default function SectorHero({ name, subtitle, paragraphs }: SectorHeroPro
           transition={{ duration: 0.7, ease: "easeOut" }}
           className="flex flex-col items-center text-center"
         >
-          <nav aria-label="Breadcrumb" className="flex items-center gap-4">
-            <span className="h-px w-8 bg-[#FFE100]/50" />
-            <ol className="flex flex-wrap items-center justify-center gap-x-2 text-xs font-semibold uppercase tracking-[0.3em] text-[#FFE100]/80">
-              <li>
-                <Link
-                  href="/services#sectors"
-                  className="transition-colors hover:text-[#FFE100]"
-                >
-                  Sectors
-                </Link>
-              </li>
-              <li aria-hidden="true" className="text-[#FFE100]/40">
-                /
-              </li>
-              <li aria-current="page">{name}</li>
-            </ol>
-            <span className="h-px w-8 bg-[#FFE100]/50" />
-          </nav>
-
-          <h1 className="mt-8 max-w-4xl text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[64px]">
+          <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[64px]">
             {name}
           </h1>
 

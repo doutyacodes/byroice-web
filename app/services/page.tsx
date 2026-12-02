@@ -50,7 +50,6 @@ export default function ServicesPage() {
       <main>
         {/* 1. Hero */}
         <SolutionsSplitHero
-          eyebrow={SERVICES_HERO.eyebrow}
           title={SERVICES_HERO.title}
           subtitle={SERVICES_HERO.subtitle}
           image={SERVICES_HERO.image}

@@ -654,5 +654,5 @@ export const CAP_CONTACT = {
   label: "Contact",
   description:
     "For investment research, deal origination, acquisitions, divestments, consolidation, corporate carve-outs, business transformation, portfolio management or independently sponsored investment opportunities, connect with ByRoice.",
-  button: { label: "Contact Private Capital Solutions", href: "/company#contact" },
+  button: { label: "Contact Private Capital Solutions", href: "/contact" },
 };

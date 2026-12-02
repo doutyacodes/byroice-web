@@ -498,5 +498,5 @@ export const RE_CONTACT = {
   label: "Contact",
   description:
     "For real estate advisory, tenanting and leasing, acquisitions, commercial development, asset repositioning, monetisation, destination activation or management requirements, connect with ByRoice.",
-  button: { label: "Contact Real Estate Solutions", href: "/company#contact" },
+  button: { label: "Contact Real Estate Solutions", href: "/contact" },
 };

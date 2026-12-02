@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/gcc/SmoothScroll";
 import { Reveal, ScrollRevealText, SectionLabel } from "@/components/gcc/Reveal";
 import SolutionsSplitHero from "@/components/solutions/SolutionsSplitHero";
-import ContactForm from "@/components/company/ContactForm";
+import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import { ABOUT_PAGE } from "@/lib/company";
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ const WARM_CORNERS =
   "rounded-tr-[64px] rounded-bl-[64px] sm:rounded-tr-[100px] sm:rounded-bl-[100px]";
 
 export default function CompanyPage() {
-  const { hero, advantage, character, foundation, conviction } = ABOUT_PAGE;
+  const { hero, advantage, character, foundation, conviction, cta } = ABOUT_PAGE;
 
   return (
     <div className="relative min-h-screen bg-black text-white">
@@ -33,7 +33,6 @@ export default function CompanyPage() {
       <main>
         {/* 1. Hero (Black) */}
         <SolutionsSplitHero
-          breadcrumb={hero.breadcrumb}
           title={hero.title}
           subtitle={hero.subtitle}
           image={hero.image}
@@ -191,8 +190,14 @@ export default function CompanyPage() {
           </div>
         </section>
 
-        {/* 6. Contact Form (#contact on Black) */}
-        <ContactForm />
+        {/* 6. Contact CTA (Black) — the enquiry form lives on /contact */}
+        <SolutionsContactSection
+          label={cta.label}
+          heading={cta.heading}
+          description={cta.description}
+          buttonLabel={cta.buttonLabel}
+          buttonHref={cta.buttonHref}
+        />
       </main>
 
       <Footer />

@@ -54,7 +54,6 @@ export default function SoftwareAiSolutionsPage() {
       <main>
         {/* 1. Hero — Split architectural photography with flowing contour lines */}
         <SolutionsSplitHero
-          eyebrow={SW_HERO.eyebrow}
           title={SW_HERO.title}
           subtitle={SW_HERO.subtitle}
           image={SW_HERO.image}

@@ -59,7 +59,7 @@ export default function GccHero({
           {eyebrow}
         </motion.p>
 
-        <h1 className="mt-8 font-extralight uppercase leading-[0.98] tracking-[0.04em] text-white text-[clamp(3rem,10vw,9rem)]">
+        <h1 className="mt-8 font-extralight uppercase leading-[0.98] tracking-[0.04em] text-white text-[clamp(2.55rem,8.5vw,7.65rem)]">
           <span className="block overflow-hidden pb-[0.06em]">
             <motion.span
               className="block"

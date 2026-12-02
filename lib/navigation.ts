@@ -70,9 +70,7 @@ const ALL_SECTIONS: NavSection[] = [
     gridRows: 2,
     children: [
       { label: "Publications", href: "/research/publications" },
-      { label: "Indices" },
       { label: "Frameworks", href: "/research/frameworks" },
-      { label: "Rankings" },
     ],
   },
   {

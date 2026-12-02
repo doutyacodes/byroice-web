@@ -148,5 +148,5 @@ export const HOME_CONTACT = {
   heading: "Begin a Mandate",
   description:
     "Whether you are exploring a new opportunity, transforming an operating business, assessing an underutilised asset or pursuing a strategic transaction, connect with ByRoice.",
-  button: { label: "Contact ByRoice", href: "/company#contact" },
+  button: { label: "Contact ByRoice", href: "/contact" },
 };

@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import PageLink from "@/components/PageLink";
 
@@ -27,27 +26,18 @@ export interface HeroAction {
   variant?: "primary" | "secondary";
 }
 
-export interface HeroBreadcrumbItem {
-  label: string;
-  href?: string;
-}
-
 /**
  * Asymmetric split hero pairing left-aligned editorial typography with
  * flowing parametric contour lines and a right-anchored architectural photo
  * smoothly blended into the black canvas.
  */
 export default function SolutionsSplitHero({
-  eyebrow = "ByRoice · Solutions",
-  breadcrumb,
   title,
   subtitle,
   image,
   imageAlt = "",
   actions,
 }: {
-  eyebrow?: string;
-  breadcrumb?: HeroBreadcrumbItem[];
   title: string;
   subtitle: string;
   image: string;
@@ -124,46 +114,7 @@ export default function SolutionsSplitHero({
         className="relative z-10 mx-auto w-full max-w-[1600px] px-6 py-20 sm:px-10 lg:px-24 lg:py-28"
       >
         <div className="max-w-2xl">
-          {breadcrumb && breadcrumb.length > 0 ? (
-            <motion.nav
-              aria-label="Breadcrumb"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.1 }}
-            >
-              <ol className="flex flex-wrap items-center gap-x-2.5 text-[12px] font-bold uppercase tracking-[0.28em] text-[#FFE100]">
-                {breadcrumb.map((crumb, idx) => (
-                  <li key={crumb.label} className="flex items-center gap-2.5">
-                    {idx > 0 && (
-                      <span aria-hidden="true" className="text-white/35">
-                        /
-                      </span>
-                    )}
-                    {crumb.href ? (
-                      <Link href={crumb.href} className="transition-colors hover:text-white">
-                        {crumb.label}
-                      </Link>
-                    ) : (
-                      <span aria-current="page" className="text-white/75">
-                        {crumb.label}
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </motion.nav>
-          ) : (
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.1 }}
-              className="text-[12px] font-bold uppercase tracking-[0.28em] text-[#FFE100]"
-            >
-              {eyebrow}
-            </motion.p>
-          )}
-
-          <h1 className="mt-6 font-extralight uppercase leading-[1.02] tracking-[0.03em] text-[clamp(2.5rem,6vw,5.4rem)]">
+          <h1 className="font-extralight uppercase leading-[1.02] tracking-[0.03em] text-[clamp(2.125rem,5.1vw,4.6rem)]">
             <span className="block overflow-hidden pb-[0.06em]">
               <motion.span
                 className="block bg-gradient-to-r from-white via-white to-[#CCC7C5]/75 bg-clip-text text-transparent"

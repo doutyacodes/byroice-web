@@ -48,16 +48,7 @@ export default function Hero() {
         style={{ opacity: contentOpacity, y: contentY }}
         className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col items-center px-6 text-center sm:px-10 lg:px-24"
       >
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="text-[12px] font-bold uppercase tracking-[0.35em] text-[#FFE100]"
-        >
-          {HOME_HERO.eyebrow}
-        </motion.p>
-
-        <h1 className="mt-8 font-extralight uppercase leading-[1.04] tracking-[0.06em] text-[clamp(2.5rem,7.2vw,6.2rem)]">
+        <h1 className="font-extralight uppercase leading-[1.04] tracking-[0.06em] text-[clamp(2.125rem,6.1vw,5.25rem)]">
           <span className="block overflow-hidden pb-[0.05em]">
             <motion.span
               className="block bg-gradient-to-r from-white via-white/90 to-[#CCC7C5]/60 bg-clip-text text-transparent"

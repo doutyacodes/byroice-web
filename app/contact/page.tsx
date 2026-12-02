@@ -20,7 +20,6 @@ export default function ContactPage() {
 
       <main>
         <SolutionsSplitHero
-          breadcrumb={[{ label: "Company", href: "/company" }, { label: "Contact Us" }]}
           title="Contact Us"
           subtitle="Connect with ByRoice to discuss new mandates, asset opportunities, research collaborations or strategic partnerships."
           image={CONTACT_DETAILS.heroImage}

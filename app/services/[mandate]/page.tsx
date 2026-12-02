@@ -56,7 +56,6 @@ export default async function MandatePage({
       <main>
         {/* 1. Hero */}
         <SolutionsSplitHero
-          breadcrumb={[{ label: "Services", href: "/services" }, { label: page.name }]}
           title={page.name}
           subtitle={lead}
           image={page.image}
@@ -177,7 +176,7 @@ export default async function MandatePage({
           heading={page.cta.heading ?? "Discuss a Mandate"}
           description={page.cta.description}
           buttonLabel={page.cta.buttonLabel ?? "Contact ByRoice"}
-          buttonHref="/company#contact"
+          buttonHref="/contact"
         />
       </main>
 

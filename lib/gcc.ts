@@ -356,5 +356,5 @@ export const GCC_CONTACT = {
   label: "Contact",
   description:
     "For GCC feasibility assessments, India entry strategies, establishment mandates, cultural integration, training, certification, management or expansion requirements, connect with ByRoice.",
-  button: { label: "Contact GCC Solutions", href: "/company#contact" },
+  button: { label: "Contact GCC Solutions", href: "/contact" },
 };

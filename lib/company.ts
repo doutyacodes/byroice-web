@@ -19,7 +19,6 @@ export const ABOUT_PAGE = {
   metaDescription:
     "ByRoice is an independent multidisciplinary firm defined by intellectual curiosity, cross-industry thinking, uncompromising integrity and a relentless drive to explore and realise commercial potential.",
   hero: {
-    breadcrumb: [{ label: "Company" }, { label: "About Us" }],
     title: "About Us",
     subtitle:
       "ByRoice is an independent multidisciplinary firm defined by intellectual curiosity, cross-industry thinking, uncompromising integrity and a relentless drive to explore and realise commercial potential.",
@@ -109,6 +108,15 @@ export const ABOUT_PAGE = {
     ctaLabel: "Discover Our Approach",
     ctaHref: "/company/approach",
   },
+  /** Closing band; the enquiry form itself lives on the Contact page. */
+  cta: {
+    label: "Contact",
+    heading: "Get in Touch",
+    description:
+      "Whether you are looking to build a new venture or transform an existing one, we are here to help.",
+    buttonLabel: "Contact Us",
+    buttonHref: "/contact",
+  },
 };
 
 export const APPROACH_PAGE = {
@@ -116,7 +124,6 @@ export const APPROACH_PAGE = {
   metaDescription:
     "Independent assessment, informed strategy and disciplined execution, supported by enduring relationships, discretion and accountability.",
   hero: {
-    breadcrumb: [{ label: "Company", href: "/company" }, { label: "Our Approach" }],
     title: "Our Approach",
     subtitle:
       "Independent assessment, informed strategy and disciplined execution, supported by enduring relationships, discretion and accountability.",
@@ -273,7 +280,6 @@ export const LEADERSHIP_PAGE = {
   metaDescription:
     "Independent thinkers, multidisciplinary professionals and specialist practitioners brought together by a shared commitment to intellectual curiosity, integrity and commercial excellence.",
   hero: {
-    breadcrumb: [{ label: "Company", href: "/company" }, { label: "Leadership" }],
     title: "Leadership",
     subtitle:
       "Independent thinkers, multidisciplinary professionals and specialist practitioners brought together by a shared commitment to intellectual curiosity, integrity and commercial excellence.",
