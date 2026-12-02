@@ -11,17 +11,17 @@ import { WORK_INTRO } from "@/lib/ourWork";
 export const metadata: Metadata = {
   title: "Our Work — ByRoice",
   description:
-    "A selection of client-commissioned mandates and independently originated projects undertaken by ByRoice across Create, Transform, and Revive.",
+    "Selected Client Mandates and Independent Mandates undertaken by ByRoice across industries.",
 };
 
 const WORK_TICKER = [
-  "Create",
-  "Transform",
-  "Revive",
-  "Client Mandates",
-  "Proprietary Ventures",
-  "Confidential Restructurings",
-  "19 Selected Engagements",
+  "Client Mandate",
+  "Independent Mandate",
+  "Venture Creation",
+  "Business Transformation",
+  "Brand Revival",
+  "Digital Platforms",
+  "19 Selected Mandates",
 ];
 
 export default function OurWorkPage() {
@@ -52,9 +52,9 @@ export default function OurWorkPage() {
         <SolutionsContactSection
           label="Commission a Mandate"
           heading="Have an asset, venture, or transformation requirement?"
-          description="Whether creating a new business from zero, transforming an operating enterprise, or recovering trapped value in a confidential situation — speak directly with ByRoice."
+          description="Whether commissioning a confidential Client Mandate or exploring collaboration around an Independent Mandate — connect directly with ByRoice."
           buttonLabel="Start a Conversation"
-          buttonHref="/company#contact"
+          buttonHref="/contact"
         />
       </main>
 

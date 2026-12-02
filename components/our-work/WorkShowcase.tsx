@@ -1,11 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import Image from "next/image";
 import { Reveal, ScrollRevealText, SectionLabel } from "@/components/gcc/Reveal";
-import { WORK_GROUPS, WORK_INTRO, type WorkGroup, type WorkProject } from "@/lib/ourWork";
+import {
+  WORK_INTRO,
+  WORK_SECTIONS,
+  type MandateGroupId,
+  type WorkProject,
+  type WorkSection,
+} from "@/lib/ourWork";
 
-type FilterValue = "all" | "create" | "transform" | "revive";
+type FilterValue = "all" | MandateGroupId;
 
 const SECTION = "px-6 sm:px-10 lg:px-24";
 const WARM = "bg-[linear-gradient(230deg,#CCC7C5_37%,#9C9795)] text-black";
@@ -18,18 +24,16 @@ interface NumberedProject extends WorkProject {
   numberLabel: string;
 }
 
-interface IndexedGroup {
-  id: Exclude<FilterValue, "all">;
-  group: WorkGroup;
+interface IndexedSection {
+  section: WorkSection;
   projects: NumberedProject[];
 }
 
-function buildIndexedGroups(groups: WorkGroup[]): IndexedGroup[] {
+function buildIndexedSections(sections: WorkSection[]): IndexedSection[] {
   let counter = 0;
-  return groups.map((group) => ({
-    id: group.name.toLowerCase() as Exclude<FilterValue, "all">,
-    group,
-    projects: group.projects.map((project) => {
+  return sections.map((section) => ({
+    section,
+    projects: section.projects.map((project) => {
       counter += 1;
       return {
         ...project,
@@ -39,72 +43,156 @@ function buildIndexedGroups(groups: WorkGroup[]): IndexedGroup[] {
   }));
 }
 
-const INDEXED_GROUPS = buildIndexedGroups(WORK_GROUPS);
-const TOTAL_COUNT = INDEXED_GROUPS.reduce((sum, entry) => sum + entry.projects.length, 0);
+const INDEXED_SECTIONS = buildIndexedSections(WORK_SECTIONS);
+const TOTAL_COUNT = INDEXED_SECTIONS.reduce((sum, entry) => sum + entry.projects.length, 0);
+
+function LogoSlot({ project }: { project: NumberedProject }) {
+  if (project.logo) {
+    const surfaceClass =
+      project.logoTheme === "light"
+        ? "bg-white border-black/10"
+        : "bg-neutral-950 border-white/15";
+
+    return (
+      <div
+        className={`relative flex h-16 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl border p-2.5 sm:w-32 ${surfaceClass}`}
+      >
+        <Image
+          src={project.logo}
+          alt={`${project.title} logo`}
+          width={160}
+          height={64}
+          className="h-full w-auto object-contain"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-16 w-20 shrink-0 flex-col items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] px-2 text-center">
+      <span className="truncate text-[11px] font-semibold tracking-wide text-white">
+        {project.title}
+      </span>
+      <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-white/45">
+        Logo space
+      </span>
+    </div>
+  );
+}
 
 function ProjectCard({ project }: { project: NumberedProject }) {
+  const showLogo = Boolean(project.logo || project.hasLogoSlot);
+  const statusText = project.ongoing
+    ? "Ongoing"
+    : project.confidential
+      ? "Confidential"
+      : undefined;
+
   return (
-    <article className="group flex h-full flex-col justify-between rounded-[24px] rounded-tr-[52px] border border-white/12 bg-black p-8 text-white shadow-xl shadow-black/20 transition-colors hover:border-[#FFE100]/45 sm:p-9">
+    <article className="group flex h-full flex-col justify-between rounded-[24px] rounded-tr-[52px] border border-white/12 bg-black p-8 text-white shadow-xl shadow-black/20 transition-colors hover:border-[#FFE100]/45 sm:p-10">
       <div>
-        <div className="flex items-center justify-between gap-3">
-          <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+        {/* Card Header: Logo (when named + designed) + Title + Category */}
+        <div className="flex items-start justify-between gap-4 border-b border-white/15 pb-6">
+          <div className="flex min-w-0 items-center gap-4">
+            {showLogo && <LogoSlot project={project} />}
+            <div className="min-w-0">
+              <h3 className="text-xl font-light tracking-[0.02em] text-white sm:text-2xl">
+                {project.title}
+              </h3>
+              <p className="mt-1 text-xs font-mono uppercase tracking-[0.14em] text-white/55">
+                {project.category}
+              </p>
+            </div>
+          </div>
+
+          <span className="shrink-0 font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
             {project.numberLabel}
           </span>
-          <div className="flex items-center gap-2">
-            {project.ongoing && (
-              <span className="rounded-full bg-[#FFE100] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-black">
-                Ongoing
-              </span>
-            )}
-            {project.confidential && (
-              <span className="rounded-full border border-white/25 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white/80">
-                Confidential
-              </span>
-            )}
-          </div>
         </div>
 
-        <h3 className="mt-6 text-xl font-extralight leading-snug tracking-[0.02em] text-white sm:text-2xl">
-          {project.title}
-        </h3>
+        {/* Structured Body: Description & Our Mandate */}
+        <div className="mt-6 space-y-5">
+          <div>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFE100]">
+              Description
+            </p>
+            <p className="mt-2 text-[15px] leading-relaxed text-white/75">
+              {project.description}
+            </p>
+          </div>
 
-        <p className="mt-4 text-[15px] leading-relaxed text-white/70">{project.description}</p>
+          <div>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFE100]">
+              Our Mandate
+            </p>
+            <p className="mt-2 text-[15px] leading-relaxed text-white/80">
+              {project.mandate}
+            </p>
+          </div>
+        </div>
       </div>
 
-      <div className="mt-7 border-t border-white/12 pt-4">
-        <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-white/50">
-          {project.tags.join(" | ")}
-        </p>
-      </div>
+      {/* Footer Metadata: Status & Optional Website Link */}
+      {(statusText || project.website) && (
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5">
+          {statusText ? (
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-white/65">
+              Status:{" "}
+              <span className={project.ongoing ? "font-bold text-[#FFE100]" : "text-white/90"}>
+                {statusText}
+              </span>
+            </p>
+          ) : (
+            <span />
+          )}
+
+          {project.website && (
+            <a
+              href={project.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/link inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:text-[#FFE100]"
+            >
+              <span>Visit Website</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover/link:translate-x-0.5"
+              >
+                ↗
+              </span>
+            </a>
+          )}
+        </div>
+      )}
     </article>
   );
 }
 
 /**
- * Interactive portfolio grid mirroring Thoma Bravo's dark-editorial filter bar
- * across ByRoice's alternating Warm Grey and Black mandate sections.
+ * Interactive Our Work portfolio showcase organised under Client Mandate and
+ * Independent Mandate with structured Description, Our Mandate, and Logo slots.
  */
 export default function WorkShowcase() {
   const [activeFilter, setActiveFilter] = useState<FilterValue>("all");
 
-  const visibleGroups = useMemo(
+  const visibleSections = useMemo(
     () =>
       activeFilter === "all"
-        ? INDEXED_GROUPS
-        : INDEXED_GROUPS.filter((entry) => entry.id === activeFilter),
+        ? INDEXED_SECTIONS
+        : INDEXED_SECTIONS.filter((entry) => entry.section.id === activeFilter),
     [activeFilter],
   );
 
   const visibleCount = useMemo(
-    () => visibleGroups.reduce((sum, entry) => sum + entry.projects.length, 0),
-    [visibleGroups],
+    () => visibleSections.reduce((sum, entry) => sum + entry.projects.length, 0),
+    [visibleSections],
   );
 
   const filterOptions: { value: FilterValue; label: string; count: number }[] = [
     { value: "all", label: "All Mandates", count: TOTAL_COUNT },
-    ...INDEXED_GROUPS.map((entry) => ({
-      value: entry.id,
-      label: entry.group.name,
+    ...INDEXED_SECTIONS.map((entry) => ({
+      value: entry.section.id,
+      label: entry.section.heading,
       count: entry.projects.length,
     })),
   ];
@@ -123,7 +211,7 @@ export default function WorkShowcase() {
           />
 
           <div className="mt-14 flex flex-col justify-between gap-6 border-t border-white/15 pt-8 md:flex-row md:items-center">
-            <div className="flex flex-wrap gap-2.5" role="group" aria-label="Filter mandates by pillar">
+            <div className="flex flex-wrap gap-2.5" role="group" aria-label="Filter mandates by category">
               {filterOptions.map((option) => {
                 const isSelected = activeFilter === option.value;
                 return (
@@ -153,22 +241,20 @@ export default function WorkShowcase() {
 
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/55">
               Showing {String(visibleCount).padStart(2, "0")} of{" "}
-              {String(TOTAL_COUNT).padStart(2, "0")} engagements
+              {String(TOTAL_COUNT).padStart(2, "0")} mandates
             </p>
           </div>
         </div>
       </section>
 
-      {/* Alternating Mandate Sections */}
-      {visibleGroups.map((entry, groupIndex) => {
-        const isWarm = groupIndex % 2 === 0;
-        const gridCols =
-          entry.projects.length === 4 ? "md:grid-cols-2" : "md:grid-cols-2 xl:grid-cols-3";
+      {/* Client Mandate & Independent Mandate Sections */}
+      {visibleSections.map((entry, sectionIndex) => {
+        const isWarm = sectionIndex % 2 === 0;
 
         return (
           <section
-            key={entry.id}
-            id={entry.id}
+            key={entry.section.id}
+            id={entry.section.anchor}
             className={`scroll-mt-24 overflow-hidden py-24 lg:scroll-mt-28 lg:py-32 ${
               isWarm ? `${WARM} ${WARM_CORNERS}` : "bg-black text-white"
             }`}
@@ -177,37 +263,29 @@ export default function WorkShowcase() {
               <div className="mb-14 flex flex-col justify-between gap-6 border-b border-current/15 pb-8 lg:flex-row lg:items-end">
                 <Reveal>
                   <SectionLabel tone={isWarm ? "dark" : "light"}>
-                    Pillar {String(INDEXED_GROUPS.findIndex((g) => g.id === entry.id) + 1).padStart(2, "0")} —{" "}
                     {String(entry.projects.length).padStart(2, "0")} Mandates
                   </SectionLabel>
                   <h2 className={`${H2} mt-5 ${isWarm ? "text-black" : "text-white"}`}>
-                    {entry.group.name}
+                    {entry.section.heading}
                   </h2>
-                </Reveal>
-
-                <Reveal delay={0.08}>
-                  <Link
-                    href={entry.group.href}
-                    className={`group inline-flex items-center gap-4 rounded-full py-2 pl-7 pr-2 text-[11px] font-bold uppercase tracking-[0.18em] transition-colors ${
-                      isWarm
-                        ? "bg-black text-white hover:bg-black/85"
-                        : "bg-white text-black hover:bg-white/90"
-                    }`}
-                  >
-                    About {entry.group.name} mandates
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFE100] text-black transition-transform duration-300 group-hover:translate-x-1">
-                      →
-                    </span>
-                  </Link>
                 </Reveal>
               </div>
 
-              <div className={`grid grid-cols-1 gap-6 ${gridCols}`}>
-                {entry.projects.map((project, index) => (
-                  <Reveal key={project.numberLabel} delay={Math.min(index * 0.04, 0.24)} className="h-full">
-                    <ProjectCard project={project} />
-                  </Reveal>
-                ))}
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                {entry.projects.map((project, index) => {
+                  const isLastOdd =
+                    index === entry.projects.length - 1 && entry.projects.length % 2 === 1;
+
+                  return (
+                    <Reveal
+                      key={project.numberLabel}
+                      delay={Math.min(index * 0.04, 0.2)}
+                      className={`h-full ${isLastOdd ? "lg:col-span-2" : ""}`}
+                    >
+                      <ProjectCard project={project} />
+                    </Reveal>
+                  );
+                })}
               </div>
             </div>
           </section>
