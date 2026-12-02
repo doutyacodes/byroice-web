@@ -38,9 +38,29 @@ export default function SolutionsContactSection({
 
         <Reveal delay={0.1} className="lg:col-span-7">
           <div className="rounded-[32px] rounded-tl-[16px] bg-[linear-gradient(230deg,#CCC7C5_37%,#9C9795)] p-8 text-black sm:rounded-[48px] sm:rounded-tl-[16px] sm:p-12 lg:p-14">
-            <p className="font-extralight leading-[1.25] text-black text-[clamp(1.35rem,2.4vw,2rem)]">
-              {description}
-            </p>
+            {(() => {
+              const paragraphs = description.split("\n\n");
+              return paragraphs.length > 1 ? (
+                <div className="space-y-4">
+                  {paragraphs.map((paragraph, index) => (
+                    <p
+                      key={paragraph}
+                      className={
+                        index === 0
+                          ? "font-extralight leading-[1.28] text-black text-[clamp(1.25rem,2vw,1.65rem)]"
+                          : "text-base leading-relaxed text-black/80 lg:text-lg"
+                      }
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              ) : (
+                <p className="font-extralight leading-[1.25] text-black text-[clamp(1.35rem,2.4vw,2rem)]">
+                  {description}
+                </p>
+              );
+            })()}
             <div className="mt-10">
               <Link
                 href={buttonHref}
