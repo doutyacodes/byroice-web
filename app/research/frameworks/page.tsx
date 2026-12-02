@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -9,10 +10,7 @@ import SolutionsOverview from "@/components/solutions/SolutionsOverview";
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import { FRAMEWORKS_PAGE } from "@/lib/research";
 
-export const metadata: Metadata = {
-  title: FRAMEWORKS_PAGE.metaTitle,
-  description: FRAMEWORKS_PAGE.metaDescription,
-};
+export const metadata: Metadata = seoMetadata("/research/frameworks");
 
 const H2 =
   "font-extralight uppercase leading-[1.02] tracking-[0.03em] text-[clamp(2rem,4.5vw,4.35rem)]";

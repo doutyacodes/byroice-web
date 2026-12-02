@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -24,11 +25,11 @@ import {
   SERVICES_WAYS,
 } from "@/lib/services";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial("/services", {
   title: "Services — ByRoice",
   description:
     "We build what comes next. From the first idea to the full management of a business, asset or project.",
-};
+});
 
 const H2 =
   "font-extralight uppercase leading-[1.02] tracking-[0.03em] text-[clamp(2.1rem,6vw,5.5rem)]";

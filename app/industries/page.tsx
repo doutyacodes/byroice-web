@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PremiumBackground from "@/components/PremiumBackground";
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/services/icons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial("/industries", {
   title: "Industries — ByRoice",
   description: "Built for Any Industry. We don't specialize in a category — we specialize in taking ideas from zero to company, whatever the category.",
-};
+});
 
 const INDUSTRIES = [
   "Software",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/gcc/SmoothScroll";
@@ -7,10 +8,10 @@ import SolutionsSplitHero from "@/components/solutions/SolutionsSplitHero";
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import { APPROACH_PAGE } from "@/lib/company";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial("/company/approach", {
   title: APPROACH_PAGE.metaTitle,
   description: APPROACH_PAGE.metaDescription,
-};
+});
 
 const H2 =
   "font-extralight uppercase leading-[1.02] tracking-[0.03em] text-[clamp(2rem,4.5vw,4.35rem)]";

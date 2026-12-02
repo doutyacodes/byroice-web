@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -29,10 +30,7 @@ import {
   GCC_PRIVATE_EQUITY,
 } from "@/lib/gcc";
 
-export const metadata: Metadata = {
-  title: "GCC Solutions — ByRoice",
-  description: GCC_HERO.subtitle,
-};
+export const metadata: Metadata = seoMetadata("/solutions/gcc");
 
 // Shared type styles: large thin capitals, in the spirit of the reference site.
 const H2 =

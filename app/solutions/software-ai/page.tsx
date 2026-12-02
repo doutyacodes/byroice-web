@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -31,10 +32,7 @@ import {
   SW_PROPRIETARY,
 } from "@/lib/softwareAi";
 
-export const metadata: Metadata = {
-  title: "Software & AI Solutions — ByRoice",
-  description: SW_HERO.subtitle,
-};
+export const metadata: Metadata = seoMetadata("/solutions/software-ai");
 
 const H2 =
   "font-extralight uppercase leading-[1.02] tracking-[0.03em] text-[clamp(2.1rem,6vw,5.5rem)]";

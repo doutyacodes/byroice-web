@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -31,10 +32,7 @@ import {
   RE_UTILISATION,
 } from "@/lib/realEstate";
 
-export const metadata: Metadata = {
-  title: "Real Estate Solutions — ByRoice",
-  description: RE_HERO.subtitle,
-};
+export const metadata: Metadata = seoMetadata("/solutions/real-estate");
 
 const H2 =
   "font-extralight uppercase leading-[1.02] tracking-[0.03em] text-[clamp(2.1rem,6vw,5.5rem)]";

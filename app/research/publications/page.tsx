@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoMetadata } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/gcc/SmoothScroll";
@@ -8,10 +9,7 @@ import SolutionsOverview from "@/components/solutions/SolutionsOverview";
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import { PUBLICATIONS_PAGE } from "@/lib/research";
 
-export const metadata: Metadata = {
-  title: PUBLICATIONS_PAGE.metaTitle,
-  description: PUBLICATIONS_PAGE.metaDescription,
-};
+export const metadata: Metadata = seoMetadata("/research/publications");
 
 const H2 =
   "font-extralight uppercase leading-[1.02] tracking-[0.03em] text-[clamp(2rem,4.5vw,4.35rem)]";

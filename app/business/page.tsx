@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PremiumBackground from "@/components/PremiumBackground";
 import BusinessGrid from "@/components/business/BusinessGrid";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial("/business", {
   title: "Our Businesses — ByRoice",
   description: "From Concept to Company. For Our Clients. For Ourselves.",
-};
+});
 
 export default function BusinessPage() {
   return (

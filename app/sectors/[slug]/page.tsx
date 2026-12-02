@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -28,10 +29,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const sector = getSectorPage(slug);
   if (!sector) return {};
-  return {
+  return withSocial(`/sectors/${slug}`, {
     title: `${sector.name} — ByRoice`,
     description: sector.metaDescription,
-  };
+  });
 }
 
 export default async function SectorDetailPage({

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isSeoPath, seoMetadata, withSocial } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -25,7 +26,9 @@ export async function generateMetadata({
   const { mandate } = await params;
   const page = getMandatePage(mandate);
   if (!page) return {};
-  return { title: `${page.name} — ByRoice`, description: page.metaDescription };
+  const path = `/services/${mandate}`;
+  if (isSeoPath(path)) return seoMetadata(path);
+  return withSocial(path, { title: `${page.name} — ByRoice`, description: page.metaDescription });
 }
 
 const H2 =

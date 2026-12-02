@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
@@ -11,17 +12,13 @@ import SolutionsContactSection from "@/components/solutions/SolutionsContactSect
 import {
   HOME_ACCOUNTABILITY,
   HOME_CONTACT,
-  HOME_HERO,
   HOME_INDEPENDENCE,
   HOME_MANDATES,
   HOME_PHILOSOPHY,
   HOME_SOLUTIONS,
 } from "@/lib/home";
 
-export const metadata: Metadata = {
-  title: "ByRoice | Audit. Strategy. Execution.",
-  description: HOME_HERO.subtitle,
-};
+export const metadata: Metadata = seoMetadata("/");
 
 const H2 =
   "font-extralight uppercase leading-[1.02] tracking-[0.03em] text-[clamp(2.1rem,6vw,5.5rem)]";

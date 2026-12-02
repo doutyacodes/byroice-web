@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -8,10 +9,10 @@ import SolutionsSplitHero from "@/components/solutions/SolutionsSplitHero";
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import { ABOUT_PAGE } from "@/lib/company";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial("/company", {
   title: ABOUT_PAGE.metaTitle,
   description: ABOUT_PAGE.metaDescription,
-};
+});
 
 const H2 =
   "font-extralight uppercase leading-[1.02] tracking-[0.03em] text-[clamp(2rem,4.8vw,4.6rem)]";

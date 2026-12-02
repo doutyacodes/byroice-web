@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -34,10 +35,10 @@ export async function generateMetadata({
   const { id } = await params;
   const business = BUSINESSES.find((item) => item.id === id);
   if (!business) return {};
-  return {
+  return withSocial(`/business/${id}`, {
     title: `${business.name} — ByRoice`,
     description: business.description,
-  };
+  });
 }
 
 export default async function BusinessDetailPage({
