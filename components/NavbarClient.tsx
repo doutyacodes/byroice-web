@@ -52,6 +52,8 @@ function PanelItem({ item, onNavigate }: { item: NavItem; onNavigate: () => void
 }
 
 function MegaPanel({ section, onNavigate }: { section: NavSection; onNavigate: () => void }) {
+  const rowClass = section.gridRows === 2 ? "grid-rows-2" : "grid-rows-3";
+
   return (
     <motion.div
       key={section.label}
@@ -69,18 +71,38 @@ function MegaPanel({ section, onNavigate }: { section: NavSection; onNavigate: (
         </div>
 
         <div className="col-span-8">
-          <p className="text-[12px] font-medium uppercase tracking-[0.15em] text-black/70">
-            {section.label}
-          </p>
-          {/* Each column holds three sub-links, top to bottom; a fourth
-              starts the next column to the right. */}
-          <ul className="mt-6 grid grid-flow-col grid-rows-3 auto-cols-max gap-x-20 gap-y-5">
-            {section.children?.map((item) => (
-              <li key={item.label}>
-                <PanelItem item={item} onNavigate={onNavigate} />
-              </li>
-            ))}
-          </ul>
+          {section.groups ? (
+            <div className="grid grid-cols-3 gap-x-12 gap-y-6">
+              {section.groups.map((group) => (
+                <div key={group.label}>
+                  <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-black/60">
+                    {group.label}
+                  </p>
+                  <ul className="mt-4 space-y-3.5">
+                    {group.items.map((item) => (
+                      <li key={item.label}>
+                        <PanelItem item={item} onNavigate={onNavigate} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <>
+              <p className="text-[12px] font-medium uppercase tracking-[0.15em] text-black/70">
+                {section.label}
+              </p>
+              {/* Each column holds sub-links top to bottom; overflow starts the next column. */}
+              <ul className={`mt-6 grid grid-flow-col ${rowClass} auto-cols-max gap-x-20 gap-y-5`}>
+                {section.children?.map((item) => (
+                  <li key={item.label}>
+                    <PanelItem item={item} onNavigate={onNavigate} />
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </div>
     </motion.div>
@@ -136,7 +158,9 @@ export default function NavbarClient({ sections }: { sections: NavSection[] }) {
 
   useEffect(() => cancelClose, []);
 
-  const activeSection = sections.find((s) => s.label === openSection && s.children);
+  const hasSubmenu = (section: NavSection) =>
+    Boolean(section.children?.length || section.groups?.length);
+  const activeSection = sections.find((s) => s.label === openSection && hasSubmenu(s));
   const isPanelOpen = Boolean(activeSection);
 
   return (
@@ -192,7 +216,8 @@ export default function NavbarClient({ sections }: { sections: NavSection[] }) {
 
           <nav aria-label="Primary" className="hidden items-center gap-10 lg:flex xl:gap-14">
             {sections.map((section) => {
-              const isOpen = openSection === section.label && Boolean(section.children);
+              const sectionHasSubmenu = hasSubmenu(section);
+              const isOpen = openSection === section.label && sectionHasSubmenu;
               const color = isPanelOpen
                 ? isOpen
                   ? "text-black"
@@ -203,7 +228,7 @@ export default function NavbarClient({ sections }: { sections: NavSection[] }) {
                 lastPointerType.current = event.pointerType;
                 if (event.pointerType !== "mouse") return;
                 cancelClose();
-                setOpenSection(section.children ? section.label : null);
+                setOpenSection(sectionHasSubmenu ? section.label : null);
               };
 
               // Headings with sub-links don't navigate anywhere themselves. Mice
@@ -217,7 +242,7 @@ export default function NavbarClient({ sections }: { sections: NavSection[] }) {
               const content = (
                 <>
                   {section.label}
-                  {section.children && (
+                  {sectionHasSubmenu && (
                     <ChevronDown
                       aria-hidden="true"
                       className={`h-3.5 w-3.5 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
@@ -232,12 +257,12 @@ export default function NavbarClient({ sections }: { sections: NavSection[] }) {
                   lastPointerType.current = event.pointerType;
                 },
                 // Keyboard users open a panel by focusing its heading.
-                onFocus: () => setOpenSection(section.children ? section.label : null),
-                "aria-expanded": section.children ? isOpen : undefined,
+                onFocus: () => setOpenSection(sectionHasSubmenu ? section.label : null),
+                "aria-expanded": sectionHasSubmenu ? isOpen : undefined,
                 className: `${TOP_LINK} ${color}`,
               };
 
-              if (section.children) {
+              if (sectionHasSubmenu) {
                 return (
                   <button key={section.label} type="button" {...shared} onClick={onClick}>
                     {content}
@@ -325,13 +350,16 @@ export default function NavbarClient({ sections }: { sections: NavSection[] }) {
             <nav aria-label="Mobile primary" className="px-6 pt-6 sm:px-10">
               <ul>
                 {sections.map((section) => {
+                  const sectionHasSubmenu = hasSubmenu(section);
                   const isOpen = openMobileSection === section.label;
                   const rowClass =
                     "flex w-full items-center justify-between px-4 py-6 text-left text-lg font-bold uppercase tracking-[0.2em] text-black";
+                  const mobileItems =
+                    section.groups?.flatMap((group) => group.items) ?? section.children ?? [];
 
                   return (
                     <li key={section.label} className="border-b border-black/10 last:border-b-0">
-                      {section.children ? (
+                      {sectionHasSubmenu ? (
                         <>
                           <button
                             type="button"
@@ -354,23 +382,52 @@ export default function NavbarClient({ sections }: { sections: NavSection[] }) {
                                 transition={{ duration: 0.25, ease: "easeOut" }}
                                 className="overflow-hidden px-4"
                               >
-                                {section.children.map((item) => (
-                                  <li key={item.label}>
-                                    {item.href ? (
-                                      <PageLink
-                                        href={item.href}
-                                        onClick={closeMobileMenu}
-                                        className="block py-2.5 text-lg text-black/80 transition-colors hover:text-black"
-                                      >
-                                        {item.label}
-                                      </PageLink>
-                                    ) : (
-                                      <span className="block cursor-default py-2.5 text-lg text-black/30">
-                                        {item.label}
+                                {section.groups ? (
+                                  section.groups.map((group) => (
+                                    <li key={group.label} className="py-2">
+                                      <span className="block pb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-black/45">
+                                        {group.label}
                                       </span>
-                                    )}
-                                  </li>
-                                ))}
+                                      <ul>
+                                        {group.items.map((item) => (
+                                          <li key={item.label}>
+                                            {item.href ? (
+                                              <PageLink
+                                                href={item.href}
+                                                onClick={closeMobileMenu}
+                                                className="block py-2 text-lg text-black/80 transition-colors hover:text-black"
+                                              >
+                                                {item.label}
+                                              </PageLink>
+                                            ) : (
+                                              <span className="block cursor-default py-2 text-lg text-black/30">
+                                                {item.label}
+                                              </span>
+                                            )}
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    </li>
+                                  ))
+                                ) : (
+                                  mobileItems.map((item) => (
+                                    <li key={item.label}>
+                                      {item.href ? (
+                                        <PageLink
+                                          href={item.href}
+                                          onClick={closeMobileMenu}
+                                          className="block py-2.5 text-lg text-black/80 transition-colors hover:text-black"
+                                        >
+                                          {item.label}
+                                        </PageLink>
+                                      ) : (
+                                        <span className="block cursor-default py-2.5 text-lg text-black/30">
+                                          {item.label}
+                                        </span>
+                                      )}
+                                    </li>
+                                  ))
+                                )}
                                 <li aria-hidden="true" className="h-4" />
                               </motion.ul>
                             )}

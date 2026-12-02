@@ -10,12 +10,21 @@ export interface NavItem {
   href?: string;
 }
 
+export interface NavGroup {
+  label: string;
+  items: NavItem[];
+}
+
 export interface NavSection {
   label: string;
   /** Where the section heading itself leads (footer heading, or a plain navbar link). */
   href?: string;
   /** Sub-links; a section with children becomes a dropdown in the navbar. */
   children?: NavItem[];
+  /** Grouped sub-links rendered side-by-side by category inside the mega-menu. */
+  groups?: NavGroup[];
+  /** Number of rows per column inside the flat desktop grid dropdown. */
+  gridRows?: 2 | 3;
   /** Optional "see everything" link shown at the bottom of a dropdown. */
   overview?: { label: string; href: string };
   /** Kept in the structure but left out of the navbar and footer for now. */
@@ -26,15 +35,29 @@ const ALL_SECTIONS: NavSection[] = [
   {
     label: "Services",
     href: "/services",
-    children: [
-      { label: "Audit & Advisory", href: "/services/audit-advisory" },
-      { label: "Create", href: "/services/create" },
-      { label: "Transform", href: "/services/transform" },
-      { label: "Revive", href: "/services/revive" },
+    groups: [
+      {
+        label: "Assessment",
+        items: [{ label: "Audit", href: "/services/audit" }],
+      },
+      {
+        label: "Strategy",
+        items: [{ label: "Advisory", href: "/services/advisory" }],
+      },
+      {
+        label: "Execution",
+        items: [
+          { label: "Create", href: "/services/create" },
+          { label: "Transform", href: "/services/transform" },
+          { label: "Revive", href: "/services/revive" },
+          { label: "Manage", href: "/services/manage" },
+        ],
+      },
     ],
   },
   {
     label: "Solutions",
+    gridRows: 2,
     children: [
       { label: "Real Estate Solutions", href: "/solutions/real-estate" },
       { label: "Capital Solutions", href: "/solutions/capital" },
@@ -44,12 +67,11 @@ const ALL_SECTIONS: NavSection[] = [
   },
   {
     label: "Research",
-    // Hidden for now; remove this line to show Research again.
-    hidden: true,
+    gridRows: 2,
     children: [
-      { label: "Publications" },
+      { label: "Publications", href: "/research/publications" },
       { label: "Indices" },
-      { label: "Frameworks" },
+      { label: "Frameworks", href: "/research/frameworks" },
       { label: "Rankings" },
     ],
   },
@@ -57,11 +79,12 @@ const ALL_SECTIONS: NavSection[] = [
   {
     label: "Company",
     href: "/company",
+    gridRows: 2,
     children: [
-      { label: "About", href: "/company" },
-      { label: "Our Approach" },
-      { label: "Leadership" },
-      { label: "Contact", href: "/company#contact" },
+      { label: "About Us", href: "/company" },
+      { label: "Our Approach", href: "/company/approach" },
+      { label: "Leadership", href: "/company/leadership" },
+      { label: "Contact", href: "/contact" },
     ],
   },
 ];

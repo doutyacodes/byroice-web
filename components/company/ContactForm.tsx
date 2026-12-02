@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import { Reveal, SectionLabel } from "@/components/gcc/Reveal";
+import { CONTACT_DETAILS } from "@/lib/company";
 
 /**
  * Thoma Bravo-inspired institutional enquiry section with giant faint watermarked
@@ -51,6 +52,52 @@ export default function ContactForm() {
                 Whether you are looking to build a new venture or transform an existing one, we are
                 here to help.
               </p>
+
+              <dl className="mt-10 space-y-6 border-t border-white/15 pt-8">
+                <div>
+                  <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE100]">
+                    Office
+                  </dt>
+                  <dd className="mt-2 text-base leading-relaxed text-white/85">
+                    {CONTACT_DETAILS.addressLines.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+
+                <div>
+                  <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE100]">
+                    Email
+                  </dt>
+                  <dd className="mt-2">
+                    <a
+                      href={`mailto:${CONTACT_DETAILS.email}`}
+                      className="text-base text-white/90 underline-offset-4 transition-colors hover:text-[#FFE100] hover:underline"
+                    >
+                      {CONTACT_DETAILS.email}
+                    </a>
+                  </dd>
+                </div>
+
+                <div>
+                  <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE100]">
+                    Phone
+                  </dt>
+                  <dd className="mt-2 flex flex-col gap-1">
+                    {CONTACT_DETAILS.phones.map((phone) => (
+                      <a
+                        key={phone}
+                        href={`tel:${phone}`}
+                        className="w-fit font-mono text-base text-white/90 underline-offset-4 transition-colors hover:text-[#FFE100] hover:underline"
+                      >
+                        {phone}
+                      </a>
+                    ))}
+                  </dd>
+                </div>
+              </dl>
             </Reveal>
           </div>
 
