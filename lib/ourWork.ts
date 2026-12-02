@@ -14,6 +14,7 @@ export interface WorkProject {
   /** True when this project displays a named logo slot even without a raster logo file yet. */
   hasLogoSlot?: boolean;
   ongoing?: boolean;
+  completed?: boolean;
   confidential?: boolean;
   website?: string;
 }
@@ -22,17 +23,35 @@ export interface WorkSection {
   id: MandateGroupId;
   anchor: string;
   heading: string;
+  /** The section's own page (listed under "Our Work" in the menus). */
+  href: string;
+  /** Lead statement for the page, taken from the original shared introduction. */
+  intro: string;
+  /** Words for the scrolling band; a count of the section's mandates is added. */
+  ticker: string[];
+  hero: { image: string; imageAlt: string };
   projects: WorkProject[];
 }
 
-export const WORK_INTRO =
-  "A selection of client-commissioned mandates and independently originated projects undertaken by ByRoice across industries. Certain project identities remain undisclosed due to commercial confidentiality.";
+export function getWorkSection(id: MandateGroupId): WorkSection {
+  const section = WORK_SECTIONS.find((entry) => entry.id === id);
+  if (!section) throw new Error(`Unknown mandate section: ${id}`);
+  return section;
+}
 
 export const WORK_SECTIONS: WorkSection[] = [
   {
     id: "client",
     anchor: "client-mandates",
     heading: "Client Mandate",
+    href: "/our-work/client-mandate",
+    intro:
+      "A selection of client-commissioned mandates undertaken by ByRoice across industries. Certain project identities remain undisclosed due to commercial confidentiality.",
+    ticker: ["Client Mandate", "Venture Creation", "Business Transformation", "Brand Revival"],
+    hero: {
+      image: "https://images.unsplash.com/photo-1652081575943-873df8195c1c",
+      imageAlt: "Contemporary steel and glass architectural development representing ByRoice client mandates",
+    },
     projects: [
       {
         title: "Botanics",
@@ -41,7 +60,6 @@ export const WORK_SECTIONS: WorkSection[] = [
           "A non-alcoholic sparkling beverage concept centred on botanical ingredients, developed as an alternative to conventional carbonated beverages.",
         mandate:
           "Conceptualisation and development of the beverage, including product formulation, brand architecture, packaging, commercial positioning and market-entry strategy.",
-        hasLogoSlot: true,
         ongoing: true,
       },
       {
@@ -126,7 +144,7 @@ export const WORK_SECTIONS: WorkSection[] = [
           "A historic European audio brand positioned for contemporary revival within the premium electronics market.",
         mandate:
           "Heritage research, brand architecture, product strategy and commercial repositioning.",
-        confidential: true,
+        completed: true,
       },
       {
         title: "Heritage Industrial Engineering Brand",
@@ -135,7 +153,7 @@ export const WORK_SECTIONS: WorkSection[] = [
           "A historic European industrial engineering brand targeted for strategic reconstitution across modern industrial domains.",
         mandate:
           "Revival and strategic reconstitution with a renewed focus on contemporary engineering, electronics and technology applications.",
-        confidential: true,
+        completed: true,
       },
       {
         title: "Heritage Coffee Brand",
@@ -144,6 +162,7 @@ export const WORK_SECTIONS: WorkSection[] = [
           "A historic Kerala coffee brand that ceased operations in the 1970s.",
         mandate:
           "Revival through heritage-led brand redevelopment, premium product positioning and a contemporary commercial strategy.",
+        completed: true,
       },
     ],
   },
@@ -151,6 +170,19 @@ export const WORK_SECTIONS: WorkSection[] = [
     id: "independent",
     anchor: "independent-mandates",
     heading: "Independent Mandate",
+    href: "/our-work/independent-mandate",
+    intro:
+      "A selection of independently originated projects undertaken by ByRoice across industries.",
+    ticker: [
+      "Independent Mandate",
+      "Venture Creation",
+      "Digital Platforms",
+      "Education & Media",
+    ],
+    hero: {
+      image: "https://images.unsplash.com/photo-1621831337128-35676ca30868",
+      imageAlt: "Glass-walled building representing ByRoice independently originated ventures",
+    },
     projects: [
       {
         title: "Zuppgate",
@@ -186,15 +218,6 @@ export const WORK_SECTIONS: WorkSection[] = [
         website: "https://www.xortlist.com/",
       },
       {
-        title: "OarWar",
-        category: "Sports & Entertainment",
-        description:
-          "A competitive sporting property structured around an ecosystem spanning educational institutions, open competitions and franchise participation.",
-        mandate:
-          "Independent origination, competition architecture, brand identity, franchise model, sponsorship and media rights strategy.",
-        hasLogoSlot: true,
-      },
-      {
         title: "Keekkoo",
         category: "Education | Media & Entertainment",
         description:
@@ -204,15 +227,6 @@ export const WORK_SECTIONS: WorkSection[] = [
         logo: "/assets/logos/keekkoo.png",
         logoTheme: "light",
         website: "https://www.keekkoo.com/",
-      },
-      {
-        title: "ECIOR",
-        category: "Luxury | Horology",
-        description:
-          "A luxury watch proposition built around fine craftsmanship, heritage sensibility and contemporary collector positioning.",
-        mandate:
-          "Proprietary venture origination encompassing brand architecture, product conceptualisation and market positioning.",
-        hasLogoSlot: true,
       },
     ],
   },

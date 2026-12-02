@@ -105,7 +105,7 @@ export default function Hero() {
             </span>
           </Link>
           <Link
-            href="/our-work"
+            href="/our-work/client-mandate"
             className="inline-flex items-center gap-3 rounded-full border border-white/25 bg-black/40 px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-black"
           >
             Our Work

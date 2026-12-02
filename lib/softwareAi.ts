@@ -468,7 +468,7 @@ export const SW_PROPRIETARY = {
       description:
         "Development of a digital access and visitor management platform designed for residential communities and commercial establishments.",
       logo: "/assets/logos/zuppgate.png",
-      href: "/our-work#independent-mandates",
+      href: "/our-work/independent-mandate",
     },
     {
       title: "Zuppdate",
@@ -476,7 +476,7 @@ export const SW_PROPRIETARY = {
       description:
         "Development of a digital platform for discovering and sharing updates, announcements and information.",
       logo: "/assets/logos/zuppdate.png",
-      href: "/our-work#independent-mandates",
+      href: "/our-work/independent-mandate",
     },
     {
       title: "Xortlist",
@@ -484,7 +484,7 @@ export const SW_PROPRIETARY = {
       description:
         "Development of a digital platform for structured listing, discovery and organisation of information.",
       logo: "/assets/logos/xortlist.png",
-      href: "/our-work#independent-mandates",
+      href: "/our-work/independent-mandate",
     },
     {
       title: "AI-Enabled Energy Management System",
@@ -492,10 +492,10 @@ export const SW_PROPRIETARY = {
       description:
         "End-to-end development mandate for a London-based entrepreneur to establish an AI-enabled energy management platform, encompassing product architecture, software development and commercial strategy.",
       ongoing: true,
-      href: "/our-work#client-mandates",
+      href: "/our-work/client-mandate",
     },
   ],
-  link: { label: "Explore Our Work", href: "/our-work" },
+  link: { label: "Explore Our Work", href: "/our-work/independent-mandate" },
 };
 
 export const SW_GOVERNANCE = {
