@@ -172,7 +172,7 @@ export default function Home() {
               </Reveal>
             </div>
 
-            <ul className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            <ul className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
               {HOME_MANDATES.items.map((item, index) => (
                 <li key={item.title} className="h-full">
                   <Reveal delay={index * 0.06} className="h-full">

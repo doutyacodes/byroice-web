@@ -10,7 +10,7 @@ import SolutionsContactSection from "@/components/solutions/SolutionsContactSect
 import { MANDATE_PAGES, getMandatePage } from "@/lib/mandates";
 
 // Only mandates with content in lib/mandates.ts exist; any other slug is a 404.
-// (/services/audit-advisory is its own static route and takes precedence.)
+// (/services/audit and /services/advisory are their own static routes and take precedence.)
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -31,7 +31,7 @@ export async function generateMetadata({
 const H2 =
   "font-extralight uppercase leading-[1.02] tracking-[0.03em] text-[clamp(2.1rem,6vw,5.5rem)]";
 const H2_NARROW =
-  "font-extralight uppercase leading-[1.02] tracking-[0.03em] text-[clamp(2.1rem,4.6vw,4.6rem)]";
+  "font-extralight uppercase leading-[1.02] tracking-[0.03em] text-[clamp(1.9rem,3.5vw,3.6rem)]";
 const SECTION = "px-6 sm:px-10 lg:px-24";
 const WARM = "bg-[linear-gradient(230deg,#CCC7C5_37%,#9C9795)] text-black";
 const WARM_CORNERS =
@@ -70,33 +70,48 @@ export default async function MandatePage({
               <div className="mb-24 border-b border-white/15 pb-20 lg:mb-28 lg:pb-24">
                 <Reveal>
                   <SectionLabel>Mandate Overview</SectionLabel>
+                  {page.overviewHeading && (
+                    <h2 className={`${H2_NARROW} mt-6`}>{page.overviewHeading}</h2>
+                  )}
                 </Reveal>
                 <ScrollRevealText
                   text={rest[0]}
                   className="mt-10 max-w-6xl font-extralight leading-[1.18] text-white text-[clamp(1.75rem,3.8vw,3.4rem)]"
                 />
-                {rest.slice(1).map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="mt-8 max-w-3xl text-base leading-relaxed text-white/70 lg:text-lg"
+                {rest.length > 1 && (
+                  <div
+                    className={`mt-14 grid grid-cols-1 gap-10 border-t border-white/15 pt-10 ${
+                      rest.length > 2 ? "md:grid-cols-2 lg:gap-14" : "max-w-3xl"
+                    }`}
                   >
-                    {paragraph}
-                  </p>
-                ))}
+                    {rest.slice(1).map((paragraph) => (
+                      <p
+                        key={paragraph}
+                        className="text-base leading-relaxed text-white/70 lg:text-lg"
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-              <Reveal className="lg:col-span-4">
-                <SectionLabel>Scope</SectionLabel>
+              <Reveal className="lg:col-span-5">
+                <SectionLabel>{page.scopeLabel ?? "Scope"}</SectionLabel>
                 <h2 className={`${H2_NARROW} mt-6`}>Areas of Engagement</h2>
               </Reveal>
 
-              <ul className="grid grid-cols-1 border-l border-t border-white/10 sm:grid-cols-2 lg:col-span-8">
+              <ul className="grid grid-cols-1 border-l border-t border-white/10 sm:grid-cols-2 lg:col-span-7">
                 {page.areas.map((area, index) => (
                   <li
                     key={area}
-                    className="flex items-start gap-4 border-b border-r border-white/10 p-6 lg:p-8"
+                    className={`flex items-start gap-4 border-b border-r border-white/10 p-6 lg:p-8 ${
+                      index === page.areas.length - 1 && page.areas.length % 2 === 1
+                        ? "sm:col-span-2"
+                        : ""
+                    }`}
                   >
                     <span className="mt-1 font-mono text-xs font-bold tracking-[0.16em] text-[#FFE100]">
                       {String(index + 1).padStart(2, "0")}
@@ -126,7 +141,7 @@ export default async function MandatePage({
         <section className={`${SECTION} py-28 lg:py-40`}>
           <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-5">
-              <SectionLabel>Structure</SectionLabel>
+              <SectionLabel>{page.engagementLabel ?? "Structure"}</SectionLabel>
               <h2 className={`${H2_NARROW} mt-6`}>Engagement Model</h2>
             </Reveal>
 
@@ -159,9 +174,9 @@ export default async function MandatePage({
         {/* 5. Contact */}
         <SolutionsContactSection
           label={page.name}
-          heading="Discuss a Mandate"
+          heading={page.cta.heading ?? "Discuss a Mandate"}
           description={page.cta.description}
-          buttonLabel="Contact ByRoice"
+          buttonLabel={page.cta.buttonLabel ?? "Contact ByRoice"}
           buttonHref="/company#contact"
         />
       </main>

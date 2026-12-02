@@ -12,11 +12,14 @@ export interface MandatePage {
   metaDescription: string;
   image: string;
   imageAlt: string;
+  overviewHeading?: string;
   intro: string[];
+  scopeLabel?: string;
   areas: string[];
   approach: { title: string; description: string }[];
+  engagementLabel?: string;
   engagementModel: string[];
-  cta: { description: string };
+  cta: { heading?: string; buttonLabel?: string; description: string };
 }
 
 export const MANDATE_PAGES: MandatePage[] = [
@@ -36,9 +39,11 @@ export const MANDATE_PAGES: MandatePage[] = [
       "Product and service development",
       "Brand creation and development",
       "Digital products and platforms",
-      "Business verticals and corporate spin-offs",
+      "Business verticals, subsidiaries and corporate spin-offs",
       "Commercial concepts and destinations",
       "New business models and intellectual property commercialisation",
+      "Business replication and franchise model development",
+      "Shared services and capability centre establishment",
     ],
     approach: [
       {
@@ -63,9 +68,9 @@ export const MANDATE_PAGES: MandatePage[] = [
       },
     ],
     engagementModel: [
-      "ByRoice undertakes end-to-end creation mandates as well as defined assignments within individual stages of development.",
+      "ByRoice undertakes comprehensive creation mandates as well as defined assignments within individual stages of development.",
       "Each engagement is structured around agreed objectives, scope, deliverables, timelines and commercial terms. Where specialist expertise is required, we engage and coordinate relevant industry partners.",
-      "Our mandate concludes upon achieving the agreed deliverables and completing the handover. Ongoing business operations remain the responsibility of the client and its designated management.",
+      "The creation mandate concludes upon achieving the agreed deliverables and completing the launch and handover. Where required, subsequent management, development or expansion may be undertaken under a separately defined mandate.",
     ],
     cta: {
       description:
@@ -91,36 +96,38 @@ export const MANDATE_PAGES: MandatePage[] = [
       "Brand repositioning and modernisation",
       "Product and service transformation",
       "Digital and AI-led transformation",
-      "Commercial asset repositioning",
+      "Commercial asset repositioning and monetisation",
       "Organisational and operational redesign",
       "Post-acquisition integration and value creation",
+      "Business consolidation and operational integration",
+      "Business replication and scalability",
     ],
     approach: [
       {
         title: "Audit",
         description:
-          "Assessment of the existing business or asset, including its commercial performance, market position, organisational capabilities, resource utilisation, structural challenges and growth potential. Our assessments draw upon established methodologies and proprietary indices and frameworks developed by ByRoice Research.",
+          "Assess the business, commercial performance, structural challenges and unrealised potential.",
       },
       {
         title: "Architect",
         description:
-          "Development of a transformation strategy aligned with the findings of the audit. This may include business model redesign, commercial restructuring, strategic repositioning, technology adoption, organisational redesign and resource reallocation.",
+          "Develop the transformation strategy and design the required interventions.",
       },
       {
         title: "Transform",
         description:
-          "Implementation of the approved transformation strategy through targeted interventions, product and service development, systems modernisation, brand development, process redesign and specialist partner coordination.",
+          "Implement the approved strategy through targeted interventions.",
       },
       {
-        title: "Launch",
+        title: "Validate",
         description:
-          "Activation of the transformed business, product or asset, assessment against agreed performance criteria and structured handover to the designated ownership and management teams.",
+          "Validation of the transformation against agreed commercial, operational and strategic objectives, activation of revised business models where applicable, and structured handover to the designated ownership and management teams.",
       },
     ],
     engagementModel: [
       "ByRoice undertakes comprehensive transformation mandates as well as targeted assignments addressing specific commercial, strategic or organisational challenges.",
       "Each engagement is structured around defined objectives, scope, deliverables, timelines and commercial terms. Where specialist expertise is required, we engage and coordinate relevant industry partners.",
-      "Our mandate concludes upon achieving the agreed deliverables and completing the handover. Ongoing business operations remain the responsibility of the client and its designated management.",
+      "The transformation mandate concludes upon achieving the agreed deliverables and completing the handover. Where required, subsequent management, commercial development or expansion may be undertaken under a separately defined mandate.",
     ],
     cta: {
       description:
@@ -152,33 +159,98 @@ export const MANDATE_PAGES: MandatePage[] = [
       {
         title: "Audit",
         description:
-          "Assessment of the dormant or discontinued asset, including its history, intellectual property, ownership rights, residual brand equity, reasons for cessation, market relevance and revival potential. Our assessments draw upon established methodologies and proprietary indices and frameworks developed by ByRoice Research.",
+          "Assess historical performance, reasons for cessation, ownership rights, surviving assets, residual equity and commercial revival potential.",
       },
       {
         title: "Architect",
         description:
-          "Development of a revival strategy aligned with contemporary market conditions and commercial opportunities. This may include brand repositioning, business model redevelopment, product reimagination, intellectual property strategy, technology integration and resource planning.",
+          "Determine the appropriate revival strategy, whether through restoration, reinvention, repurposing or commercial redeployment.",
       },
       {
         title: "Revive",
         description:
-          "Execution of the approved revival strategy through brand redevelopment, product development, systems establishment, technology implementation, commercial infrastructure and specialist partner coordination.",
+          "Execute the approved strategy through targeted redevelopment, product development, systems establishment and specialist coordination.",
       },
       {
-        title: "Launch",
+        title: "Relaunch",
         description:
-          "Reintroduction of the revived business, brand, product or asset to the market, commercial activation, validation and structured handover to the designated ownership and management teams.",
+          "Reintroduce the revived asset to the market, activate its commercial potential, validate outcomes and complete the handover.",
       },
     ],
     engagementModel: [
       "ByRoice undertakes comprehensive revival mandates as well as targeted assignments involving the assessment, recovery or redevelopment of dormant commercial assets.",
-      "Revival does not necessarily entail restoring an asset to its original form. Depending on its residual value, market relevance and commercial feasibility, an asset may be restored, reimagined or repurposed into an entirely new commercial proposition.",
+      "Revival does not necessarily entail restoring an asset to its original form. Depending on its residual value, market relevance and commercial feasibility, an asset may be restored, reimagined, repurposed or commercially redeployed.",
       "Each engagement is structured around defined objectives, scope, deliverables, timelines and commercial terms. Where specialist expertise is required, we engage and coordinate relevant industry partners.",
-      "Our mandate concludes upon achieving the agreed deliverables and completing the handover. Ongoing business operations remain the responsibility of the client and its designated management.",
+      "The revival mandate concludes upon achieving the agreed deliverables and completing the handover. Where required, subsequent management, commercial development or expansion may be undertaken under a separately defined mandate.",
     ],
     cta: {
       description:
         "Connect with ByRoice to explore the revival, redevelopment or commercial reactivation of a dormant business, brand, product or asset.",
+    },
+  },
+  {
+    slug: "manage",
+    name: "Manage",
+    metaDescription:
+      "Management of businesses, commercial assets, portfolios and operational functions through defined strategic and operational mandates.",
+    image: unsplash("photo-1486406146926-c627a92ad1ab"),
+    imageAlt: "Modern glass corporate headquarters representing institutional business and asset management",
+    overviewHeading: "Management & Value Creation",
+    intro: [
+      "Management of businesses, commercial assets, portfolios and operational functions through defined strategic and operational mandates.",
+      "ByRoice undertakes management mandates for businesses, commercial assets and organisational functions where continued strategic oversight, operational involvement or specialist management is required.",
+      "Our involvement may encompass comprehensive management responsibility or the management of specific commercial, operational or strategic functions.",
+      "We combine commercial discipline, technology, research and specialist expertise to improve performance, strengthen organisational capabilities and support long-term value creation.",
+    ],
+    scopeLabel: "Scope of Work",
+    areas: [
+      "Business and enterprise management",
+      "Portfolio company management and value creation",
+      "Commercial real estate and asset management",
+      "Global Capability Centre management",
+      "Commercial operations and revenue management",
+      "Management of designated business functions",
+      "Technology and digital platform management",
+      "Post-acquisition management and integration",
+      "Interim and transitional management",
+      "Business expansion and multi-location management",
+      "Specialist project and programme management",
+      "Performance monitoring and commercial optimisation",
+    ],
+    approach: [
+      {
+        title: "Audit",
+        description:
+          "Assessment of existing operations, commercial performance, organisational capabilities, resources, governance structures and management requirements.",
+      },
+      {
+        title: "Architect",
+        description:
+          "Development of the management structure, operating model, performance objectives, governance mechanisms and allocation of responsibilities.",
+      },
+      {
+        title: "Manage",
+        description:
+          "Implementation of the agreed management model through focused teams, technology, specialist partnerships and defined operational responsibilities.",
+      },
+      {
+        title: "Optimise",
+        description:
+          "Continuous performance assessment, commercial optimisation, operational improvements and adaptation to evolving organisational objectives.",
+      },
+    ],
+    engagementLabel: "Engagement",
+    engagementModel: [
+      "ByRoice undertakes management mandates independently or following a Create, Transform or Revive engagement.",
+      "Management responsibilities may be comprehensive, functional, interim or transitional, depending on the requirements of the client or investment structure.",
+      "Each mandate is governed by defined responsibilities, decision-making authority, performance objectives, reporting mechanisms, duration and commercial terms.",
+      "Engagements may be structured around management fees, performance-linked compensation, commercial participation or other agreed arrangements.",
+    ],
+    cta: {
+      heading: "Management Mandates",
+      buttonLabel: "Discuss a Mandate",
+      description:
+        "Connect with ByRoice to discuss business, commercial asset, portfolio company or functional management under a defined mandate.",
     },
   },
 ];

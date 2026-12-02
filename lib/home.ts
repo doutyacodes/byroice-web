@@ -72,10 +72,16 @@ export const HOME_MANDATES = {
     "Structured advisory and execution mandates across the full lifecycle of businesses and commercial assets.",
   items: [
     {
-      title: "Audit & Advisory",
+      title: "Audit",
       description:
-        "Research-led commercial, operational, asset and technology assessments grounded in established and proprietary methodologies.",
-      href: "/services/audit-advisory",
+        "Research-led commercial, organisational and institutional assessments establishing an evidence-led foundation before major commitments.",
+      href: "/services/audit",
+    },
+    {
+      title: "Advisory",
+      description:
+        "Independent strategic, commercial and organisational advisory translating research and intelligence into actionable roadmaps.",
+      href: "/services/advisory",
     },
     {
       title: "Create",
@@ -94,6 +100,12 @@ export const HOME_MANDATES = {
       description:
         "Recovery and contemporary reconstitution of dormant businesses, heritage brands, discontinued products and residual IP.",
       href: "/services/revive",
+    },
+    {
+      title: "Manage",
+      description:
+        "Management of businesses, commercial assets, portfolios and operational functions through defined strategic and operational mandates.",
+      href: "/services/manage",
     },
   ],
 };

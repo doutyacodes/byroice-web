@@ -72,12 +72,21 @@ export default function ServicesPage() {
                 <SectionLabel tone="dark">Mandates</SectionLabel>
                 <h2 className={`${H2} mt-6 text-black`}>How we can help</h2>
               </Reveal>
-              <Reveal delay={0.1}>
+              <Reveal delay={0.1} className="flex flex-wrap gap-3">
                 <Link
-                  href="/services/audit-advisory"
+                  href="/services/audit"
                   className="group inline-flex items-center gap-4 rounded-full bg-black py-2 pl-7 pr-2 text-[12px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-black/85"
                 >
-                  Audit &amp; Advisory
+                  Audit
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFE100] text-black transition-transform duration-300 group-hover:translate-x-1">
+                    →
+                  </span>
+                </Link>
+                <Link
+                  href="/services/advisory"
+                  className="group inline-flex items-center gap-4 rounded-full bg-black py-2 pl-7 pr-2 text-[12px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-black/85"
+                >
+                  Advisory
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFE100] text-black transition-transform duration-300 group-hover:translate-x-1">
                     →
                   </span>
@@ -85,7 +94,7 @@ export default function ServicesPage() {
               </Reveal>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {SERVICES_TRACKS.map((track, index) => (
                 <Reveal
                   key={track.id}

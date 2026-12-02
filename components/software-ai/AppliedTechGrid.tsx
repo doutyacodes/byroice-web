@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Activity,
@@ -327,10 +328,15 @@ export default function AppliedTechGrid({ domains }: { domains: AppliedTechDomai
                 </p>
               )}
               {domain.inactiveLinkLabel && (
-                /* ByRoice Research has no page yet, so this renders inactive. */
-                <span className="inline-flex shrink-0 cursor-default items-center self-start rounded-full border border-white/15 px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white/35">
-                  {domain.inactiveLinkLabel}
-                </span>
+                <Link
+                  href="/research/frameworks"
+                  className="group inline-flex shrink-0 items-center gap-3 self-start rounded-full border border-white/25 bg-white/[0.03] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white transition-colors hover:border-[#FFE100] hover:text-[#FFE100]"
+                >
+                  <span>{domain.inactiveLinkLabel}</span>
+                  <span className="transition-transform duration-300 group-hover:translate-x-0.5">
+                    →
+                  </span>
+                </Link>
               )}
             </div>
           )}

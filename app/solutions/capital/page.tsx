@@ -384,10 +384,15 @@ export default function CapitalSolutionsPage() {
               <p className="max-w-3xl text-base leading-relaxed text-black/80 lg:text-lg">
                 {CAP_RESEARCH.closing}
               </p>
-              {/* ByRoice Research has no page yet, so this renders inactive. */}
-              <span className="inline-flex shrink-0 cursor-default items-center self-start rounded-full border border-black/25 px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-black/45 lg:self-auto">
-                {CAP_RESEARCH.inactiveLinkLabel}
-              </span>
+              <Link
+                href="/research/frameworks"
+                className="group inline-flex shrink-0 items-center gap-4 self-start rounded-full bg-black py-2 pl-7 pr-2 text-[12px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-black/85 lg:self-auto"
+              >
+                <span>{CAP_RESEARCH.inactiveLinkLabel}</span>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFE100] text-black transition-transform duration-300 group-hover:translate-x-1">
+                  →
+                </span>
+              </Link>
             </Reveal>
           </div>
         </section>

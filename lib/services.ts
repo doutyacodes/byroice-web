@@ -46,13 +46,23 @@ export const SERVICES_TRACKS = [
     href: "/services/revive",
     ctaLabel: "Explore Revive",
   },
+  {
+    id: "manage",
+    title: "Manage businesses and commercial assets.",
+    description:
+      "Undertake defined strategic and operational management mandates for businesses, portfolio companies, commercial real estate, Global Capability Centres and designated organisational functions.\n\nWe combine commercial discipline, technology, research and specialist expertise to improve performance and support long-term value creation.",
+    href: "/services/manage",
+    ctaLabel: "Explore Manage",
+  },
 ];
 
 export const SERVICES_TICKER = [
-  "Audit & Advisory",
+  "Audit",
+  "Advisory",
   "Create",
   "Transform",
   "Revive",
+  "Manage",
   "Strategy",
   "R&D & Prototyping",
   "Venture Architecture",
