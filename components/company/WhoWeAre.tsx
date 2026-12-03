@@ -34,7 +34,7 @@ export default function WhoWeAre() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-10%" }}
               transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-              className="text-base leading-relaxed text-[#FFE100]/90 sm:text-lg font-medium"
+              className="text-base leading-relaxed text-accent/90 sm:text-lg font-medium"
             >
               ByRoice was built to work across those boundaries.
             </motion.p>
@@ -78,7 +78,7 @@ export default function WhoWeAre() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-10%" }}
               transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-              className="text-base leading-relaxed text-[#FFE100]/90 sm:text-lg font-medium"
+              className="text-base leading-relaxed text-accent/90 sm:text-lg font-medium"
             >
               That strength now has a structure, a name and a company around it.
             </motion.p>

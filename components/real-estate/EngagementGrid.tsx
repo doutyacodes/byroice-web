@@ -46,7 +46,7 @@ export default function EngagementGrid({
               {pad(index + 1)}
             </span>
 
-            <span className="text-[12px] font-bold tracking-[0.2em] text-[#FFE100] transition-colors duration-500 group-hover:text-black/50">
+            <span className="text-[12px] font-bold tracking-[0.2em] text-accent transition-colors duration-500 group-hover:text-black/50">
               {pad(index + 1)}
             </span>
 
@@ -68,9 +68,9 @@ export default function EngagementGrid({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-8%" }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
-        className={`flex flex-col justify-between border-b border-r border-white/10 bg-[#FFE100]/[0.05] p-8 lg:p-10 ${closingSpan}`}
+        className={`flex flex-col justify-between border-b border-r border-white/10 bg-accent/[0.05] p-8 lg:p-10 ${closingSpan}`}
       >
-        <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#FFE100]">
+        <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-accent">
           {closingLabel}
         </span>
         <p className="mt-6 max-w-4xl text-[15px] leading-relaxed text-white/80">

@@ -34,7 +34,7 @@ export default function BusinessFilters({
             {isActive && (
               <motion.span
                 layoutId="active-filter-pill"
-                className="absolute inset-0 rounded-full bg-[#FFE100]"
+                className="absolute inset-0 rounded-full bg-accent"
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
               />
             )}

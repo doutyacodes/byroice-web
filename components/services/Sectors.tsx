@@ -106,16 +106,16 @@ function SectorRow({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10%" }}
       transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.05 }}
-      className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 shadow-lg shadow-black/40 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:border-[#FFE100]/35 hover:shadow-2xl hover:shadow-[#FFE100]/5 sm:p-10"
+      className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 shadow-lg shadow-black/40 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:border-accent/35 hover:shadow-2xl hover:shadow-accent/5 sm:p-10"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-[#FFE100]/10 opacity-30 blur-3xl transition-opacity duration-300 group-hover:opacity-70"
+        className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-accent/10 opacity-30 blur-3xl transition-opacity duration-300 group-hover:opacity-70"
       />
 
       <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
         <div className="flex items-start gap-5 lg:col-span-5">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#FFE100]/25 bg-[#FFE100]/5 text-[#FFE100]">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-accent/5 text-accent">
             <Icon className="h-6 w-6" />
           </div>
           <div>
@@ -134,7 +134,7 @@ function SectorRow({
           </p>
           <PageLink
             href={href}
-            className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[#FFE100]/40 hover:bg-[#FFE100]/10 hover:text-[#FFE100] sm:whitespace-nowrap"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-accent/40 hover:bg-accent/10 hover:text-accent sm:whitespace-nowrap"
           >
             {sector.cta}
             <ArrowRightIcon className="h-4 w-4 shrink-0" />

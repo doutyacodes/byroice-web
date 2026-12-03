@@ -28,7 +28,7 @@ export default function StrategyGrid({ items }: { items: CapitalStrategy[] }) {
           >
             <div>
               <div className="flex items-baseline gap-4">
-                <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+                <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent">
                   {pad(index + 1)}
                 </span>
                 <h3 className="font-extralight uppercase leading-tight tracking-[0.04em] text-2xl text-white sm:text-3xl">
@@ -47,7 +47,7 @@ export default function StrategyGrid({ items }: { items: CapitalStrategy[] }) {
               {strategy.bullets && strategy.bullets.length > 0 && (
                 <div className="mt-7">
                   {strategy.bulletsLabel && (
-                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE100]/85">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent/85">
                       {strategy.bulletsLabel}
                     </p>
                   )}
@@ -63,7 +63,7 @@ export default function StrategyGrid({ items }: { items: CapitalStrategy[] }) {
                       >
                         <span
                           aria-hidden="true"
-                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFE100]"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                         />
                         <span>{bullet}</span>
                       </li>

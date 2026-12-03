@@ -36,16 +36,19 @@ export default function ApproachSteps({
           viewport={{ once: true, margin: "-35% 0px -35% 0px" }}
           className="relative grid grid-cols-[56px_1fr] gap-6 pb-16 last:pb-0 lg:grid-cols-[96px_1fr] lg:gap-12 lg:pb-24"
         >
-          <motion.span
-            variants={{
-              idle: { backgroundColor: "rgba(204,199,197,1)", color: "rgba(0,0,0,0.35)", borderColor: "rgba(0,0,0,0.2)" },
-              active: { backgroundColor: "rgba(0,0,0,1)", color: "rgba(255,225,0,1)", borderColor: "rgba(0,0,0,1)" },
-            }}
-            transition={{ duration: 0.5 }}
-            className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border font-light text-lg lg:h-24 lg:w-24 lg:text-3xl"
-          >
-            {pad(index + 1)}
-          </motion.span>
+          <span className="relative z-10 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border border-black/20 bg-[#CCC7C5] font-light text-lg text-black/35 lg:h-24 lg:w-24 lg:text-3xl">
+            <span>{pad(index + 1)}</span>
+            <motion.span
+              variants={{
+                idle: { opacity: 0 },
+                active: { opacity: 1 },
+              }}
+              transition={{ duration: 0.5 }}
+              className="absolute inset-0 flex items-center justify-center rounded-full bg-black text-accent"
+            >
+              {pad(index + 1)}
+            </motion.span>
+          </span>
 
           <motion.div
             variants={{ idle: { opacity: 0.35, y: 16 }, active: { opacity: 1, y: 0 } }}

@@ -67,7 +67,7 @@ export default function SolutionsContactSection({
                 className="group inline-flex items-center gap-4 rounded-full bg-black py-2 pl-7 pr-2 text-[13px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-black/85"
               >
                 {buttonLabel}
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFE100] text-black transition-transform duration-300 group-hover:translate-x-1">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-black transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
               </Link>

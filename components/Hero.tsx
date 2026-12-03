@@ -40,7 +40,7 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           backgroundImage:
-            "radial-gradient(50% 45% at 50% 35%, rgba(255,225,0,0.06), transparent 70%)",
+            "radial-gradient(50% 45% at 50% 35%, rgba(var(--accent-rgb), 0.06), transparent 70%)",
         }}
       />
 
@@ -107,7 +107,7 @@ export default function Hero() {
         </span>
         <span className="relative h-10 w-px overflow-hidden bg-white/20">
           <motion.span
-            className="absolute left-0 top-0 h-1/2 w-px bg-[#FFE100]"
+            className="absolute left-0 top-0 h-1/2 w-px bg-accent"
             animate={{ y: ["-100%", "200%"] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
           />

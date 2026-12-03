@@ -6,6 +6,7 @@ import SmoothScroll from "@/components/gcc/SmoothScroll";
 import SolutionsSplitHero from "@/components/solutions/SolutionsSplitHero";
 import ContactForm from "@/components/company/ContactForm";
 import { CONTACT_DETAILS } from "@/lib/company";
+import { pageThemeStyle } from "@/lib/theme";
 
 export const metadata: Metadata = withSocial("/contact", {
   title: "Contact Us — ByRoice",
@@ -15,7 +16,7 @@ export const metadata: Metadata = withSocial("/contact", {
 
 export default function ContactPage() {
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div style={pageThemeStyle("contact")} className="relative min-h-screen bg-black text-white">
       <SmoothScroll />
       <Navbar />
 

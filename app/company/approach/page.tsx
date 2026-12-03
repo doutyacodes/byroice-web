@@ -7,6 +7,7 @@ import { Reveal, SectionLabel } from "@/components/gcc/Reveal";
 import SolutionsSplitHero from "@/components/solutions/SolutionsSplitHero";
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import { APPROACH_PAGE } from "@/lib/company";
+import { pageThemeStyle } from "@/lib/theme";
 
 export const metadata: Metadata = withSocial("/company/approach", {
   title: APPROACH_PAGE.metaTitle,
@@ -36,7 +37,7 @@ export default function ApproachPage() {
   } = APPROACH_PAGE;
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div style={pageThemeStyle("approach")} className="relative min-h-screen bg-black text-white">
       <SmoothScroll />
       <Navbar />
 
@@ -70,8 +71,8 @@ export default function ApproachPage() {
             <div className="grid grid-cols-1 border-l border-t border-white/10 lg:grid-cols-3">
               {methodology.stages.map((stage, index) => (
                 <Reveal key={stage.number} delay={index * 0.08} className="h-full">
-                  <article className="group flex h-full flex-col border-b border-r border-white/10 bg-white/[0.02] p-8 transition-colors hover:border-[#FFE100]/45 lg:p-10">
-                    <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+                  <article className="group flex h-full flex-col border-b border-r border-white/10 bg-white/[0.02] p-8 transition-colors hover:border-accent/45 lg:p-10">
+                    <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent">
                       {stage.number}
                     </span>
                     <h3 className="mt-6 text-2xl font-light uppercase tracking-[0.04em] text-white sm:text-3xl">
@@ -119,7 +120,7 @@ export default function ApproachPage() {
 
               <Reveal delay={0.1} className="lg:col-span-7">
                 <div className="rounded-[28px] rounded-tr-[72px] bg-black p-8 text-white shadow-xl shadow-black/20 sm:p-10 lg:p-12">
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFE100]">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
                     {operatingModel.listLabel}
                   </p>
                   <ul className="mt-7 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
@@ -128,7 +129,7 @@ export default function ApproachPage() {
                         key={item}
                         className="flex items-start gap-4 border-b border-white/10 pb-4 text-base text-white/85"
                       >
-                        <span className="mt-0.5 font-mono text-xs font-bold tracking-[0.18em] text-[#FFE100]">
+                        <span className="mt-0.5 font-mono text-xs font-bold tracking-[0.18em] text-accent">
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         <span>{item}</span>
@@ -153,7 +154,7 @@ export default function ApproachPage() {
                     key={paragraph}
                     className={`leading-relaxed ${
                       index === relationships.paragraphs.length - 1
-                        ? "text-lg font-light text-[#FFE100]"
+                        ? "text-lg font-light text-accent"
                         : "text-base text-white/75 sm:text-lg"
                     }`}
                   >
@@ -173,7 +174,7 @@ export default function ApproachPage() {
                       key={paragraph}
                       className={`leading-relaxed ${
                         index === discretion.paragraphs.length - 1
-                          ? "text-lg font-light text-[#FFE100]"
+                          ? "text-lg font-light text-accent"
                           : "text-base text-white/75 sm:text-lg"
                       }`}
                     >
@@ -198,7 +199,7 @@ export default function ApproachPage() {
               {engagementModel.tracks.map((track, index) => (
                 <Reveal key={track.number} delay={index * 0.08} className="h-full">
                   <article className="flex h-full flex-col rounded-[28px] rounded-tr-[64px] bg-black p-8 text-white shadow-xl shadow-black/20 sm:p-10 lg:p-12">
-                    <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+                    <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent">
                       {track.number}
                     </span>
                     <h3 className="mt-5 font-light uppercase leading-tight tracking-[0.04em] text-2xl text-white sm:text-3xl">

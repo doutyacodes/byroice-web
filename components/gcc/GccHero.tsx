@@ -5,14 +5,12 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 export default function GccHero({
-  eyebrow = "ByRoice · Solutions",
   title,
   subtitle,
   image,
   imageAlt = "",
   video,
 }: {
-  eyebrow?: string;
   title: string;
   subtitle: string;
   /** Shown until the video can play, and instead of it if it can't. */
@@ -50,16 +48,7 @@ export default function GccHero({
         style={{ opacity: contentOpacity, y: contentY }}
         className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center"
       >
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="text-[12px] font-bold uppercase tracking-[0.3em] text-white"
-        >
-          {eyebrow}
-        </motion.p>
-
-        <h1 className="mt-8 font-extralight uppercase leading-[0.98] tracking-[0.04em] text-white text-[clamp(2.55rem,8.5vw,7.65rem)]">
+        <h1 className="font-extralight uppercase leading-[0.98] tracking-[0.04em] text-white text-[clamp(2.55rem,8.5vw,7.65rem)]">
           <span className="block overflow-hidden pb-[0.06em]">
             <motion.span
               className="block"
@@ -92,7 +81,7 @@ export default function GccHero({
         <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/60">Scroll</span>
         <span className="relative h-12 w-px overflow-hidden bg-white/20">
           <motion.span
-            className="absolute left-0 top-0 h-1/2 w-px bg-white"
+            className="absolute left-0 top-0 h-1/2 w-px bg-accent"
             animate={{ y: ["-100%", "200%"] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
           />

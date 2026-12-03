@@ -6,6 +6,7 @@ import PremiumBackground from "@/components/PremiumBackground";
 import CareersHero from "@/components/careers/Hero";
 import CareerPathways from "@/components/careers/CareerPathways";
 import WhoBelongsHere from "@/components/careers/WhoBelongsHere";
+import { pageThemeStyle } from "@/lib/theme";
 
 export const metadata: Metadata = withSocial("/careers", {
   title: "Careers — ByRoice",
@@ -15,7 +16,7 @@ export const metadata: Metadata = withSocial("/careers", {
 
 export default function CareersPage() {
   return (
-    <div className="relative min-h-screen bg-black">
+    <div style={pageThemeStyle("careers")} className="relative min-h-screen bg-black">
       <PremiumBackground />
       <Navbar />
 

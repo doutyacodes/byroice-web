@@ -5,6 +5,7 @@ import SolutionsSplitHero from "@/components/solutions/SolutionsSplitHero";
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import WorkShowcase from "@/components/our-work/WorkShowcase";
 import { getWorkSection, type MandateGroupId } from "@/lib/ourWork";
+import { pageThemeStyle } from "@/lib/theme";
 
 /** The page for one group of mandates, listed under "Our Work" in the menus. */
 export default function MandatePage({ sectionId }: { sectionId: MandateGroupId }) {
@@ -12,7 +13,10 @@ export default function MandatePage({ sectionId }: { sectionId: MandateGroupId }
   const other = getWorkSection(sectionId === "client" ? "independent" : "client");
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div
+      style={pageThemeStyle(sectionId === "client" ? "our-work-client" : "our-work-independent")}
+      className="relative min-h-screen bg-black text-white"
+    >
       <SmoothScroll />
       <Navbar />
 

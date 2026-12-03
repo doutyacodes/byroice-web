@@ -36,7 +36,7 @@ export default function AssetCategoriesGrid({ items }: { items: AssetCategory[] 
           />
 
           <div className="relative z-10 flex h-full flex-col justify-between p-7">
-            <span className="text-[12px] font-bold tracking-[0.2em] text-[#FFE100]">
+            <span className="text-[12px] font-bold tracking-[0.2em] text-accent">
               {pad(index + 1)}
             </span>
 

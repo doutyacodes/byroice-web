@@ -26,9 +26,9 @@ export default function PremiumBackground() {
         className="absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(60% 50% at 20% 6%, rgba(255,225,0,0.20), transparent 70%), " +
+            "radial-gradient(60% 50% at 20% 6%, rgba(var(--accent-rgb), 0.20), transparent 70%), " +
             "radial-gradient(50% 45% at 88% 14%, rgba(167,139,250,0.13), transparent 70%), " +
-            "radial-gradient(60% 50% at 50% 100%, rgba(255,225,0,0.12), transparent 70%)",
+            "radial-gradient(60% 50% at 50% 100%, rgba(var(--accent-rgb), 0.12), transparent 70%)",
         }}
       />
 
@@ -38,14 +38,14 @@ export default function PremiumBackground() {
         className="absolute -left-1/4 -top-1/4 h-[70%] w-[70%] rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(255,225,0,0.22) 0%, transparent 65%)",
+            "radial-gradient(circle, rgba(var(--accent-rgb), 0.22) 0%, transparent 65%)",
           filter: "blur(30px)",
         }}
         animate={{ opacity: [0.55, 1, 0.55], scale: [1, 1.1, 1] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      {/* flowing gold lines */}
+      {/* flowing accent lines */}
       <svg
         className="absolute inset-0 h-full w-full"
         viewBox="0 0 1920 1080"
@@ -53,31 +53,31 @@ export default function PremiumBackground() {
         fill="none"
       >
         <defs>
-          <linearGradient id="goldLineA" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FFE100" stopOpacity="0" />
-            <stop offset="45%" stopColor="#FFE100" stopOpacity="0.8" />
-            <stop offset="100%" stopColor="#FFE100" stopOpacity="0" />
+          <linearGradient id="accentLineA" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="var(--accent)" stopOpacity="0" />
+            <stop offset="45%" stopColor="var(--accent)" stopOpacity="0.8" />
+            <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
           </linearGradient>
-          <linearGradient id="goldLineB" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FFE100" stopOpacity="0" />
-            <stop offset="55%" stopColor="#FFE100" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#FFE100" stopOpacity="0" />
+          <linearGradient id="accentLineB" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="var(--accent)" stopOpacity="0" />
+            <stop offset="55%" stopColor="var(--accent)" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
           </linearGradient>
         </defs>
 
         <path
           d="M -100 220 C 320 60, 680 320, 1120 150 S 1750 40, 2020 190"
-          stroke="url(#goldLineA)"
+          stroke="url(#accentLineA)"
           strokeWidth="2"
         />
         <path
           d="M -100 300 C 340 160, 700 400, 1140 240 S 1760 130, 2020 280"
-          stroke="url(#goldLineB)"
+          stroke="url(#accentLineB)"
           strokeWidth="1.25"
         />
         <path
           d="M -100 940 C 420 1010, 780 800, 1260 920 S 1820 1000, 2040 880"
-          stroke="url(#goldLineA)"
+          stroke="url(#accentLineA)"
           strokeWidth="2"
         />
 
@@ -87,7 +87,7 @@ export default function PremiumBackground() {
             cx={`${p.x}%`}
             cy={`${p.y}%`}
             r={p.r}
-            fill="#FFE100"
+            fill="var(--accent)"
             opacity={p.o}
           />
         ))}

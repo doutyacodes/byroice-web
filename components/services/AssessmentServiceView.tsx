@@ -7,6 +7,7 @@ import SolutionsSplitHero from "@/components/solutions/SolutionsSplitHero";
 import SolutionsOverview from "@/components/solutions/SolutionsOverview";
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import type { AssessmentServicePageData } from "@/lib/auditAdvisory";
+import { pageThemeStyle } from "@/lib/theme";
 
 const H2 =
   "font-extralight uppercase leading-[1.02] tracking-[0.03em] text-[clamp(2rem,4.5vw,4.35rem)]";
@@ -25,7 +26,7 @@ export default function AssessmentServiceView({
   page: AssessmentServicePageData;
 }) {
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div style={pageThemeStyle(page.slug)} className="relative min-h-screen bg-black text-white">
       <SmoothScroll />
       <Navbar />
 
@@ -70,7 +71,7 @@ export default function AssessmentServiceView({
 
             <div className="rounded-[28px] rounded-tr-[72px] bg-black p-8 text-white shadow-xl shadow-black/20 sm:p-10 lg:p-14">
               <div className="flex flex-col justify-between gap-4 border-b border-white/15 pb-6 sm:flex-row sm:items-center">
-                <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#FFE100]">
+                <p className="text-xs font-bold uppercase tracking-[0.22em] text-accent">
                   {page.scopeAreasLabel}
                 </p>
                 <span className="font-mono text-xs uppercase tracking-[0.2em] text-white/45">
@@ -84,7 +85,7 @@ export default function AssessmentServiceView({
                     key={item}
                     className="flex items-start gap-4 border-b border-white/10 pb-5 text-base leading-relaxed text-white/85"
                   >
-                    <span className="mt-0.5 font-mono text-xs font-bold tracking-[0.18em] text-[#FFE100]">
+                    <span className="mt-0.5 font-mono text-xs font-bold tracking-[0.18em] text-accent">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span>{item}</span>
@@ -119,7 +120,7 @@ export default function AssessmentServiceView({
                     className="absolute inset-0 origin-bottom scale-y-0 bg-[linear-gradient(230deg,#CCC7C5_37%,#9C9795)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100"
                   />
                   <div className="relative">
-                    <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100] transition-colors duration-500 group-hover:text-black/55">
+                    <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent transition-colors duration-500 group-hover:text-black/55">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <h3 className="mt-8 font-light uppercase leading-tight tracking-[0.04em] text-2xl text-white transition-colors duration-500 group-hover:text-black sm:text-3xl">
@@ -157,7 +158,7 @@ export default function AssessmentServiceView({
                 className="group inline-flex shrink-0 items-center gap-4 self-start rounded-full bg-black py-2 pl-7 pr-2 text-[12px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-black/85 lg:self-auto"
               >
                 <span>Explore ByRoice Research</span>
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFE100] text-black transition-transform duration-300 group-hover:translate-x-1">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-black transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
               </Link>

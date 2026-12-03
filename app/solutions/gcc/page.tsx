@@ -13,6 +13,7 @@ import ApproachSteps from "@/components/gcc/ApproachSteps";
 import LocationsMap from "@/components/gcc/LocationsMap";
 import ExpandList from "@/components/gcc/ExpandList";
 import { Reveal, ScrollRevealText, SectionLabel } from "@/components/gcc/Reveal";
+import { pageThemeStyle } from "@/lib/theme";
 import {
   GCC_APPROACH,
   GCC_CAPABILITIES,
@@ -47,7 +48,7 @@ export default function GccSolutionsPage() {
   const [peLead, ...peRest] = GCC_PRIVATE_EQUITY.paragraphs;
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div style={pageThemeStyle("gcc")} className="relative min-h-screen bg-black text-white">
       <SmoothScroll />
       <Navbar />
 
@@ -151,7 +152,7 @@ export default function GccSolutionsPage() {
               <Reveal className="border-t border-white/15 pt-6">
                 <p className="text-base leading-relaxed text-white/75 lg:text-lg">{GCC_CULTURE.objective}</p>
               </Reveal>
-              <Reveal delay={0.1} className="border-t border-[#FFE100]/50 pt-6">
+              <Reveal delay={0.1} className="border-t border-accent/50 pt-6">
                 <p className="font-extralight leading-snug text-white text-[clamp(1.4rem,2.4vw,2.1rem)]">
                   {GCC_CULTURE.principle}
                 </p>
@@ -253,7 +254,7 @@ export default function GccSolutionsPage() {
                 className="group inline-flex items-center gap-4 text-[13px] font-bold uppercase tracking-[0.2em] text-white"
               >
                 {GCC_PRIVATE_EQUITY.link.label}
-                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 transition-all duration-300 group-hover:border-[#FFE100] group-hover:bg-[#FFE100] group-hover:text-black">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-black">
                   →
                 </span>
               </Link>
@@ -321,7 +322,7 @@ export default function GccSolutionsPage() {
               {GCC_INTEGRATED.items.map((item, index) => {
                 const body = (
                   <>
-                    <span className="text-[12px] font-bold tracking-[0.2em] text-[#FFE100]">
+                    <span className="text-[12px] font-bold tracking-[0.2em] text-accent">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="mt-14 block font-light uppercase leading-tight tracking-[0.04em] text-xl text-white">
@@ -339,7 +340,7 @@ export default function GccSolutionsPage() {
                           className="group relative flex h-full flex-col rounded-[24px] border border-white/10 p-8 transition-colors duration-500 hover:border-white/30 hover:bg-white/[0.04]"
                         >
                           {body}
-                          <span className="mt-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-all duration-300 group-hover:translate-x-1 group-hover:border-[#FFE100] group-hover:bg-[#FFE100] group-hover:text-black">
+                          <span className="mt-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-all duration-300 group-hover:translate-x-1 group-hover:border-accent group-hover:bg-accent group-hover:text-black">
                             →
                           </span>
                         </Link>
@@ -370,7 +371,7 @@ export default function GccSolutionsPage() {
                 className="group inline-flex items-center gap-4 rounded-full bg-black py-2 pl-7 pr-2 text-[13px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-black/85"
               >
                 {GCC_CONTACT.button.label}
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFE100] text-black transition-transform duration-300 group-hover:translate-x-1">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-black transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
               </Link>

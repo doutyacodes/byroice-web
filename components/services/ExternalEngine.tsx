@@ -14,7 +14,7 @@ export default function ExternalEngine() {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="lg:col-span-5"
           >
-            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#FFE100]/80">
+            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-accent/80">
               Your External Creation Engine
             </span>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -35,7 +35,7 @@ export default function ExternalEngine() {
             <p className="text-lg leading-relaxed text-white/70">
               We bring together capabilities normally divided among strategy firms, research teams, design studios, product laboratories, engineering partners and venture builders. Where required, we also develop strategic partnerships, joint ventures and consortiums to pursue larger commercial opportunities.
             </p>
-            <p className="text-lg leading-relaxed text-[#FFE100]/90 font-medium">
+            <p className="text-lg leading-relaxed text-accent/90 font-medium">
               The team changes with the mission. We can complement your existing teams, lead specific assignments or take responsibility for an entire mandate—from conceptualisation and feasibility to development, execution, launch and ongoing management.
             </p>
           </motion.div>

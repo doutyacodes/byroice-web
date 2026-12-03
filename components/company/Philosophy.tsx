@@ -32,7 +32,7 @@ export default function Philosophy() {
                   transition={{ duration: 0.4, delay: i * 0.05 }}
                   className="flex items-start text-lg text-white/80"
                 >
-                  <CheckCircleIcon className="mr-4 mt-0.5 h-6 w-6 shrink-0 text-[#FFE100]" />
+                  <CheckCircleIcon className="mr-4 mt-0.5 h-6 w-6 shrink-0 text-accent" />
                   <span className="leading-relaxed">{item}</span>
                 </motion.li>
               ))}

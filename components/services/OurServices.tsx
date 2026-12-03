@@ -45,15 +45,15 @@ function TrackCard({ track, index }: { track: Track; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10%" }}
       transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.1 }}
-      className="group relative flex scroll-mt-28 flex-col overflow-hidden rounded-3xl lg:scroll-mt-36 border border-white/10 bg-white/[0.03] p-8 shadow-lg shadow-black/40 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:border-[#FFE100]/35 hover:shadow-2xl hover:shadow-[#FFE100]/5"
+      className="group relative flex scroll-mt-28 flex-col overflow-hidden rounded-3xl lg:scroll-mt-36 border border-white/10 bg-white/[0.03] p-8 shadow-lg shadow-black/40 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:border-accent/35 hover:shadow-2xl hover:shadow-accent/5"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#FFE100]/10 opacity-40 blur-3xl transition-opacity duration-300 group-hover:opacity-80"
+        className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-accent/10 opacity-40 blur-3xl transition-opacity duration-300 group-hover:opacity-80"
       />
 
       <div>
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#FFE100]/25 bg-[#FFE100]/5 text-[#FFE100]">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-accent/25 bg-accent/5 text-accent">
           <Icon className="h-6 w-6" />
         </div>
         <h3 className="mt-6 text-2xl font-semibold text-white">{track.title}</h3>

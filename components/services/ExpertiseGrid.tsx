@@ -104,24 +104,24 @@ export function PillarCard({ item, index }: { item: Pillar; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10%" }}
       transition={{ duration: 0.5, ease: "easeOut", delay: (index % 3) * 0.1 }}
-      className="group relative flex w-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 shadow-lg shadow-black/40 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:border-[#FFE100]/35 hover:shadow-2xl hover:shadow-[#FFE100]/5"
+      className="group relative flex w-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 shadow-lg shadow-black/40 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:border-accent/35 hover:shadow-2xl hover:shadow-accent/5"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#FFE100]/10 opacity-40 blur-3xl transition-opacity duration-300 group-hover:opacity-80"
+        className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-accent/10 opacity-40 blur-3xl transition-opacity duration-300 group-hover:opacity-80"
       />
 
       {Icon ? (
         <div className="flex items-center justify-between">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#FFE100]/25 bg-[#FFE100]/5 text-[#FFE100]">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-accent/5 text-accent">
             <Icon className="h-6 w-6" />
           </div>
-          <span className="font-mono text-sm font-semibold tracking-widest text-[#FFE100]/60">
+          <span className="font-mono text-sm font-semibold tracking-widest text-accent/60">
             {number}
           </span>
         </div>
       ) : (
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#FFE100]/25 bg-[#FFE100]/5 font-mono text-sm font-semibold tracking-wider text-[#FFE100]">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-accent/5 font-mono text-sm font-semibold tracking-wider text-accent">
           {number}
         </div>
       )}
@@ -135,7 +135,7 @@ export function PillarCard({ item, index }: { item: Pillar; index: number }) {
         <ul className="space-y-3">
           {item.bullets.map((bullet) => (
             <li key={bullet} className="flex items-start text-sm text-white/55">
-              <span className="mr-3 mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#FFE100]/50" />
+              <span className="mr-3 mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent/50" />
               <span className="leading-relaxed">{bullet}</span>
             </li>
           ))}

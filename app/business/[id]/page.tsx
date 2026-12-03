@@ -9,6 +9,7 @@ import PremiumBackground from "@/components/PremiumBackground";
 import { BUSINESSES } from "@/lib/businesses";
 import { CATEGORY_META } from "@/lib/categoryMeta";
 import { CATEGORY_HIGHLIGHTS, getLongDescription } from "@/lib/businessContent";
+import { pageThemeStyle } from "@/lib/theme";
 
 function ArrowLeftIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -55,7 +56,7 @@ export default async function BusinessDetailPage({
   const highlights = CATEGORY_HIGHLIGHTS[business.category];
 
   return (
-    <div className="relative min-h-screen bg-black">
+    <div style={pageThemeStyle("business-detail")} className="relative min-h-screen bg-black">
       <PremiumBackground />
       <Navbar />
 
@@ -88,7 +89,7 @@ export default async function BusinessDetailPage({
               {business.category}
             </span>
             {business.featured && (
-              <span className="rounded-full border border-[#FFE100]/30 bg-[#FFE100]/10 px-3 py-1 text-xs font-medium text-[#FFE100]">
+              <span className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
                 Featured
               </span>
             )}
@@ -147,7 +148,7 @@ export default async function BusinessDetailPage({
               </Link>
               <button
                 type="button"
-                className="rounded-full bg-[#FFE100] px-5 py-2.5 text-sm font-semibold text-black transition-transform hover:-translate-y-0.5"
+                className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition-transform hover:-translate-y-0.5"
               >
                 Get in Touch
               </button>

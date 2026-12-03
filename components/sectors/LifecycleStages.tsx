@@ -27,7 +27,7 @@ export default function LifecycleStages({ heading, intro, items }: LifecycleStag
                 {heading}
               </h2>
               {intro && (
-                <p className="mt-6 text-lg font-medium leading-relaxed text-[#FFE100]/90 sm:text-xl">
+                <p className="mt-6 text-lg font-medium leading-relaxed text-accent/90 sm:text-xl">
                   {intro}
                 </p>
               )}
@@ -38,7 +38,7 @@ export default function LifecycleStages({ heading, intro, items }: LifecycleStag
           <div className="relative lg:col-span-7 lg:col-start-6">
             <div
               aria-hidden="true"
-              className="absolute bottom-6 left-[7px] top-2 w-px bg-gradient-to-b from-[#FFE100]/60 via-[#FFE100]/30 to-[#FFE100]/0"
+              className="absolute bottom-6 left-[7px] top-2 w-px bg-gradient-to-b from-accent/60 via-accent/30 to-accent/0"
             />
 
             <ol className="relative space-y-12 sm:space-y-14">
@@ -53,7 +53,7 @@ export default function LifecycleStages({ heading, intro, items }: LifecycleStag
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute left-0 top-1.5 h-[15px] w-[15px] rounded-full border-2 border-[#FFE100] bg-black transition-colors duration-300 group-hover:bg-[#FFE100]"
+                    className="absolute left-0 top-1.5 h-[15px] w-[15px] rounded-full border-2 border-accent bg-black transition-colors duration-300 group-hover:bg-accent"
                   />
                   <h3 className="text-xl font-semibold text-white">
                     {stage.title}

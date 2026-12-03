@@ -68,7 +68,7 @@ export default function CapabilitiesShowcase({ items }: { items: GccCapability[]
               <span
                 key={item.title}
                 className={`h-[2px] flex-1 transition-colors duration-500 ${
-                  index <= active ? "bg-[#FFE100]" : "bg-white/15"
+                  index <= active ? "bg-accent" : "bg-white/15"
                 }`}
               />
             ))}
@@ -92,7 +92,7 @@ export default function CapabilitiesShowcase({ items }: { items: GccCapability[]
               <div className="flex gap-6 lg:gap-10">
                 <span
                   className={`pt-2 text-[12px] font-bold tracking-[0.2em] transition-colors duration-500 ${
-                    isActive ? "text-[#FFE100]" : "text-white/30"
+                    isActive ? "text-accent" : "text-white/30"
                   }`}
                 >
                   {pad(index + 1)}

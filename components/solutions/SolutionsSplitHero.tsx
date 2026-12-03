@@ -101,7 +101,7 @@ export default function SolutionsSplitHero({
             key={idx}
             d={wave.d}
             fill="none"
-            stroke={wave.isAccent ? "#FFE100" : "#CCC7C5"}
+            stroke={wave.isAccent ? "var(--accent)" : "#CCC7C5"}
             strokeOpacity={wave.isAccent ? 0.28 : wave.opacity}
             strokeWidth={wave.isAccent ? "1.1" : "0.75"}
           />
@@ -150,7 +150,7 @@ export default function SolutionsSplitHero({
                   className={
                     action.variant === "secondary"
                       ? "inline-flex items-center gap-3 rounded-full border border-white/25 bg-black/40 px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-black"
-                      : "group inline-flex items-center gap-3 rounded-full bg-[#FFE100] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-black transition-transform hover:-translate-y-0.5"
+                      : "group inline-flex items-center gap-3 rounded-full bg-accent px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-black transition-transform hover:-translate-y-0.5"
                   }
                 >
                   {action.label}
@@ -175,7 +175,7 @@ export default function SolutionsSplitHero({
       >
         <span className="relative h-8 w-px overflow-hidden bg-white/20">
           <motion.span
-            className="absolute left-0 top-0 h-1/2 w-px bg-[#FFE100]"
+            className="absolute left-0 top-0 h-1/2 w-px bg-accent"
             animate={{ y: ["-100%", "200%"] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
           />

@@ -111,7 +111,7 @@ export default function LeadPositions() {
               {activeTab === tab && (
                 <motion.div
                   layoutId="activeTab"
-                  className="absolute inset-0 bg-[#FFE100] rounded-full shadow-lg shadow-[#FFE100]/20"
+                  className="absolute inset-0 bg-accent rounded-full shadow-lg shadow-accent/20"
                   transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                 />
               )}
@@ -131,7 +131,7 @@ export default function LeadPositions() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.3 }}
-                className="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 shadow-lg shadow-black/40 backdrop-blur-sm transition-[border-color,box-shadow,transform] duration-300 hover:border-[#FFE100]/30 hover:shadow-2xl hover:shadow-[#FFE100]/5 hover:-translate-y-1"
+                className="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 shadow-lg shadow-black/40 backdrop-blur-sm transition-[border-color,box-shadow,transform] duration-300 hover:border-accent/30 hover:shadow-2xl hover:shadow-accent/5 hover:-translate-y-1"
               >
                 <div className="flex-1">
                   <h3 className="text-2xl font-bold text-white mb-6">{post.title}</h3>
@@ -196,7 +196,7 @@ export default function LeadPositions() {
                       type="text" 
                       value={name}
                       onChange={e => setName(e.target.value)}
-                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/30 focus:border-[#FFE100]/50 focus:outline-none focus:ring-1 focus:ring-[#FFE100]/50"
+                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/30 focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/50"
                       placeholder="Jane Doe"
                     />
                   </div>
@@ -208,7 +208,7 @@ export default function LeadPositions() {
                       type="email" 
                       value={email}
                       onChange={e => setEmail(e.target.value)}
-                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/30 focus:border-[#FFE100]/50 focus:outline-none focus:ring-1 focus:ring-[#FFE100]/50"
+                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/30 focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/50"
                       placeholder="jane@example.com"
                     />
                   </div>
@@ -219,7 +219,7 @@ export default function LeadPositions() {
                       type="url" 
                       value={link}
                       onChange={e => setLink(e.target.value)}
-                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/30 focus:border-[#FFE100]/50 focus:outline-none focus:ring-1 focus:ring-[#FFE100]/50"
+                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/30 focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/50"
                       placeholder="https://linkedin.com/in/..."
                     />
                   </div>
@@ -231,7 +231,7 @@ export default function LeadPositions() {
                       rows={4}
                       value={message}
                       onChange={e => setMessage(e.target.value)}
-                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/30 focus:border-[#FFE100]/50 focus:outline-none focus:ring-1 focus:ring-[#FFE100]/50 resize-none"
+                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/30 focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/50 resize-none"
                       placeholder="Tell us why you are a fit for this role..."
                     />
                   </div>
@@ -240,7 +240,7 @@ export default function LeadPositions() {
                     <button
                       type="submit"
                       disabled={isSubmitting || submitStatus === "success"}
-                      className="w-full rounded-full bg-[#FFE100] py-4 text-base font-bold text-black shadow-lg shadow-[#FFE100]/10 transition-all hover:shadow-xl hover:shadow-[#FFE100]/20 disabled:opacity-70 disabled:cursor-not-allowed"
+                      className="w-full rounded-full bg-accent py-4 text-base font-bold text-black shadow-lg shadow-accent/10 transition-all hover:shadow-xl hover:shadow-accent/20 disabled:opacity-70 disabled:cursor-not-allowed"
                     >
                       {isSubmitting ? "Sending..." : submitStatus === "success" ? "Application Sent!" : "Submit Application"}
                     </button>

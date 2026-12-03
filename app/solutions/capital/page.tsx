@@ -15,6 +15,7 @@ import IntegratedCapabilitiesSection from "@/components/solutions/IntegratedCapa
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import EngagementGrid from "@/components/real-estate/EngagementGrid";
 import StrategyGrid from "@/components/capital/StrategyGrid";
+import { pageThemeStyle } from "@/lib/theme";
 import {
   CAP_APPROACH,
   CAP_BUSINESS_MODEL,
@@ -46,7 +47,7 @@ export default function CapitalSolutionsPage() {
   const [growPathway, recapPathway, exitPathway] = CAP_VALUE_REALISATION.pathways;
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div style={pageThemeStyle("capital")} className="relative min-h-screen bg-black text-white">
       <SmoothScroll />
       <Navbar />
 
@@ -78,7 +79,7 @@ export default function CapitalSolutionsPage() {
                   className="flex h-full flex-col justify-between rounded-[28px] rounded-tr-[72px] bg-black p-8 text-white shadow-xl shadow-black/20 sm:p-10 lg:p-12"
                 >
                   <div>
-                    <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+                    <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <h3 className="mt-5 font-extralight uppercase leading-tight tracking-[0.04em] text-2xl text-white sm:text-3xl lg:text-4xl">
@@ -196,7 +197,7 @@ export default function CapitalSolutionsPage() {
                     className="flex flex-1 flex-col justify-between rounded-[24px] rounded-tr-[56px] bg-black p-8 text-white shadow-xl shadow-black/15 sm:p-10"
                   >
                     <div>
-                      <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+                      <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
                       <h3 className="mt-4 font-extralight uppercase leading-tight tracking-[0.04em] text-2xl text-white sm:text-3xl">
@@ -219,7 +220,7 @@ export default function CapitalSolutionsPage() {
                 className="flex flex-col justify-between rounded-[24px] rounded-tr-[56px] bg-black p-8 text-white shadow-xl shadow-black/15 sm:p-10 lg:col-span-7"
               >
                 <div>
-                  <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+                  <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent">
                     03
                   </span>
                   <h3 className="mt-4 font-extralight uppercase leading-tight tracking-[0.04em] text-2xl text-white sm:text-3xl">
@@ -234,7 +235,7 @@ export default function CapitalSolutionsPage() {
                   {exitPathway.bullets && (
                     <div className="mt-7">
                       {exitPathway.bulletsLabel && (
-                        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE100]/85">
+                        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent/85">
                           {exitPathway.bulletsLabel}
                         </p>
                       )}
@@ -246,7 +247,7 @@ export default function CapitalSolutionsPage() {
                           >
                             <span
                               aria-hidden="true"
-                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFE100]"
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                             />
                             <span>{bullet}</span>
                           </li>
@@ -294,7 +295,7 @@ export default function CapitalSolutionsPage() {
             </div>
 
             <Reveal className="mt-16">
-              <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#FFE100]">
+              <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-accent">
                 {CAP_GCC.capabilitiesLead}
               </p>
               <ul className="mt-6 grid grid-cols-1 border-l border-t border-white/10 sm:grid-cols-2 lg:grid-cols-4">
@@ -303,7 +304,7 @@ export default function CapitalSolutionsPage() {
                     key={item}
                     className="flex flex-col justify-between gap-6 border-b border-r border-white/10 p-6"
                   >
-                    <span className="font-mono text-xs font-bold tracking-[0.16em] text-[#FFE100]/75">
+                    <span className="font-mono text-xs font-bold tracking-[0.16em] text-accent/75">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="text-base text-white/85">{item}</span>
@@ -326,7 +327,7 @@ export default function CapitalSolutionsPage() {
                 className="group inline-flex items-center gap-4 text-[13px] font-bold uppercase tracking-[0.2em] text-white"
               >
                 {CAP_GCC.link.label}
-                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 transition-all duration-300 group-hover:border-[#FFE100] group-hover:bg-[#FFE100] group-hover:text-black">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-black">
                   →
                 </span>
               </Link>
@@ -381,7 +382,7 @@ export default function CapitalSolutionsPage() {
                 className="group inline-flex shrink-0 items-center gap-4 self-start rounded-full bg-black py-2 pl-7 pr-2 text-[12px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-black/85 lg:self-auto"
               >
                 <span>{CAP_RESEARCH.inactiveLinkLabel}</span>
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFE100] text-black transition-transform duration-300 group-hover:translate-x-1">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-black transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
               </Link>

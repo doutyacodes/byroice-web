@@ -31,10 +31,10 @@ function PropertyPreview() {
     <div className="space-y-3">
       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">
         <span className="flex items-center gap-1.5">
-          <Building2 className="h-3.5 w-3.5 text-[#FFE100]" />
+          <Building2 className="h-3.5 w-3.5 text-accent" />
           Spatial Asset Inventory
         </span>
-        <span className="text-[#FFE100]">{current.tag}</span>
+        <span className="text-accent">{current.tag}</span>
       </div>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         {zones.map((z, i) => (
@@ -44,7 +44,7 @@ function PropertyPreview() {
             onClick={() => setZone(i)}
             className={`rounded-lg border px-2.5 py-2 text-left transition-colors ${
               i === zone
-                ? "border-[#FFE100]/70 bg-[#FFE100]/10 text-white"
+                ? "border-accent/70 bg-accent/10 text-white"
                 : "border-white/10 bg-white/[0.03] text-white/60 hover:text-white"
             }`}
           >
@@ -56,7 +56,7 @@ function PropertyPreview() {
       </div>
       <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2.5 text-xs">
         <span className="text-white/65">{current.name}</span>
-        <span className="font-mono font-semibold text-[#FFE100]">{current.metric}</span>
+        <span className="font-mono font-semibold text-accent">{current.metric}</span>
       </div>
     </div>
   );
@@ -69,7 +69,7 @@ function AccessPreview() {
     <div className="space-y-3">
       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">
         <span className="flex items-center gap-1.5">
-          <KeyRound className="h-3.5 w-3.5 text-[#FFE100]" />
+          <KeyRound className="h-3.5 w-3.5 text-accent" />
           Access & Community Gate
         </span>
         <div className="flex gap-1">
@@ -79,7 +79,7 @@ function AccessPreview() {
               type="button"
               onClick={() => setTier(t)}
               className={`rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] ${
-                tier === t ? "bg-[#FFE100] text-black" : "bg-white/10 text-white/65"
+                tier === t ? "bg-accent text-black" : "bg-white/10 text-white/65"
               }`}
             >
               {t}
@@ -100,7 +100,7 @@ function AccessPreview() {
           <span className="block text-[10px] uppercase tracking-[0.12em] text-white/45">
             Gate Status
           </span>
-          <span className="mt-1 block font-medium text-[#FFE100]">
+          <span className="mt-1 block font-medium text-accent">
             {tier === "visitor" ? "4 Security Tiers" : "12 Zones Active"}
           </span>
         </div>
@@ -116,17 +116,17 @@ function EnergyPreview() {
     <div className="space-y-3">
       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">
         <span className="flex items-center gap-1.5">
-          <Zap className="h-3.5 w-3.5 text-[#FFE100]" />
+          <Zap className="h-3.5 w-3.5 text-accent" />
           Load & Anomaly Telemetry
         </span>
-        <span className="font-mono text-[#FFE100]">Forecast Active</span>
+        <span className="font-mono text-accent">Forecast Active</span>
       </div>
       <div className="flex h-16 items-end gap-1.5 rounded-lg border border-white/10 bg-white/[0.02] p-2.5">
         {bars.map((val, i) => (
           <div key={i} className="flex h-full flex-1 items-end">
             <div
               style={{ height: `${val}%` }}
-              className={`w-full rounded-t-sm ${i >= 6 ? "bg-[#FFE100]" : "bg-white/25"}`}
+              className={`w-full rounded-t-sm ${i >= 6 ? "bg-accent" : "bg-white/25"}`}
             />
           </div>
         ))}
@@ -149,10 +149,10 @@ function MunicipalPreview() {
     <div className="space-y-3">
       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">
         <span className="flex items-center gap-1.5">
-          <Landmark className="h-3.5 w-3.5 text-[#FFE100]" />
+          <Landmark className="h-3.5 w-3.5 text-accent" />
           Public Concession Registry
         </span>
-        <BellRing className="h-3.5 w-3.5 text-[#FFE100]" />
+        <BellRing className="h-3.5 w-3.5 text-accent" />
       </div>
       <div className="space-y-2">
         {rows.map((r, idx) => (
@@ -163,7 +163,7 @@ function MunicipalPreview() {
             <span className="text-white/80">{r.asset}</span>
             <span
               className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
-                idx === 0 ? "bg-[#FFE100]/15 text-[#FFE100]" : "bg-white/10 text-white/70"
+                idx === 0 ? "bg-accent/15 text-accent" : "bg-white/10 text-white/70"
               }`}
             >
               {r.status}
@@ -186,10 +186,10 @@ function InvestmentPreview() {
     <div className="space-y-3">
       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">
         <span className="flex items-center gap-1.5">
-          <BarChart3 className="h-3.5 w-3.5 text-[#FFE100]" />
+          <BarChart3 className="h-3.5 w-3.5 text-accent" />
           Deal & Portfolio Intelligence
         </span>
-        <span className="text-[#FFE100]">AI-Assisted</span>
+        <span className="text-accent">AI-Assisted</span>
       </div>
       <div className="grid grid-cols-3 gap-2">
         {stages.map((s) => (
@@ -202,7 +202,7 @@ function InvestmentPreview() {
         ))}
       </div>
       <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2 text-[11px] text-white/65">
-        <Activity className="h-3.5 w-3.5 text-[#FFE100]" />
+        <Activity className="h-3.5 w-3.5 text-accent" />
         <span>Consolidation & valuation tracking layer</span>
       </div>
     </div>
@@ -219,20 +219,20 @@ function ResearchPreview() {
     <div className="space-y-3">
       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">
         <span className="flex items-center gap-1.5">
-          <Compass className="h-3.5 w-3.5 text-[#FFE100]" />
+          <Compass className="h-3.5 w-3.5 text-accent" />
           Diagnostic & Index Engine
         </span>
-        <ShieldCheck className="h-3.5 w-3.5 text-[#FFE100]" />
+        <ShieldCheck className="h-3.5 w-3.5 text-accent" />
       </div>
       <div className="space-y-2.5 rounded-lg border border-white/10 bg-white/[0.03] p-3">
         {axes.map((a) => (
           <div key={a.label} className="space-y-1">
             <div className="flex justify-between text-[11px] text-white/75">
               <span>{a.label}</span>
-              <span className="font-mono text-[#FFE100]">{a.pct}</span>
+              <span className="font-mono text-accent">{a.pct}</span>
             </div>
             <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
-              <div style={{ width: a.pct }} className="h-full rounded-full bg-[#FFE100]" />
+              <div style={{ width: a.pct }} className="h-full rounded-full bg-accent" />
             </div>
           </div>
         ))}
@@ -279,7 +279,7 @@ export default function AppliedTechGrid({ domains }: { domains: AppliedTechDomai
             <div className="rounded-2xl border border-white/10 bg-[#0b0b0b] p-4 sm:p-5">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-white/10 pb-2.5">
                 <div className="flex shrink-0 items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#FFE100]" />
+                  <span className="h-2 w-2 rounded-full bg-accent" />
                   <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/55">
                     Module {pad(index + 1)}
                   </span>
@@ -292,7 +292,7 @@ export default function AppliedTechGrid({ domains }: { domains: AppliedTechDomai
             </div>
 
             <div className="mt-7 flex items-baseline gap-4">
-              <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+              <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent">
                 {pad(index + 1)}
               </span>
               <h3 className="font-light uppercase leading-tight tracking-[0.04em] text-xl text-white sm:text-2xl">
@@ -304,7 +304,7 @@ export default function AppliedTechGrid({ domains }: { domains: AppliedTechDomai
               {domain.description}
             </p>
 
-            <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE100]/85">
+            <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.2em] text-accent/85">
               Applications include:
             </p>
             <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
@@ -312,7 +312,7 @@ export default function AppliedTechGrid({ domains }: { domains: AppliedTechDomai
                 <li key={app} className="flex items-start gap-2.5 text-sm leading-relaxed text-white/75">
                   <span
                     aria-hidden="true"
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFE100]"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                   />
                   <span>{app}</span>
                 </li>
@@ -330,7 +330,7 @@ export default function AppliedTechGrid({ domains }: { domains: AppliedTechDomai
               {domain.inactiveLinkLabel && (
                 <Link
                   href="/research/frameworks"
-                  className="group inline-flex shrink-0 items-center gap-3 self-start rounded-full border border-white/25 bg-white/[0.03] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white transition-colors hover:border-[#FFE100] hover:text-[#FFE100]"
+                  className="group inline-flex shrink-0 items-center gap-3 self-start rounded-full border border-white/25 bg-white/[0.03] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white transition-colors hover:border-accent hover:text-accent"
                 >
                   <span>{domain.inactiveLinkLabel}</span>
                   <span className="transition-transform duration-300 group-hover:translate-x-0.5">

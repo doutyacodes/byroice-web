@@ -24,7 +24,7 @@ export default function SectorHero({ name, subtitle, paragraphs }: SectorHeroPro
             {name}
           </h1>
 
-          <p className="mt-7 max-w-2xl text-lg font-medium leading-relaxed text-[#FFE100]/90 sm:text-xl">
+          <p className="mt-7 max-w-2xl text-lg font-medium leading-relaxed text-accent/90 sm:text-xl">
             {subtitle}
           </p>
 
@@ -40,7 +40,7 @@ export default function SectorHero({ name, subtitle, paragraphs }: SectorHeroPro
           <div className="mt-10 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row">
             <PageLink
               href="#cta"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FFE100] px-8 py-4 text-base font-semibold text-black shadow-lg shadow-[#FFE100]/10 transition-shadow hover:shadow-xl hover:shadow-[#FFE100]/20 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 text-base font-semibold text-black shadow-lg shadow-accent/10 transition-shadow hover:shadow-xl hover:shadow-accent/20 sm:w-auto"
             >
               Discuss a Project
             </PageLink>

@@ -15,18 +15,18 @@ export default function CareersHero() {
           className="flex flex-col items-center text-center"
         >
           <div className="flex items-center gap-4">
-            <span className="h-px w-8 bg-[#FFE100]/50" />
-            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#FFE100]/80">
+            <span className="h-px w-8 bg-accent/50" />
+            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-accent/80">
               Careers
             </span>
-            <span className="h-px w-8 bg-[#FFE100]/50" />
+            <span className="h-px w-8 bg-accent/50" />
           </div>
 
           <h1 className="mt-8 max-w-4xl text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[64px]">
             Choose how you want to build.
           </h1>
 
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#FFE100]/90 sm:text-xl font-medium">
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-accent/90 sm:text-xl font-medium">
             Not everyone joins ByRoice in the same way.
           </p>
 
@@ -41,7 +41,7 @@ export default function CareersHero() {
           <motion.div whileHover={{ y: -3 }} whileTap={{ scale: 0.98 }} className="mt-10">
             <Link
               href="#pathways"
-              className="inline-flex items-center gap-2 rounded-full bg-[#FFE100] px-8 py-4 text-base font-semibold text-black shadow-lg shadow-[#FFE100]/10 transition-shadow hover:shadow-xl hover:shadow-[#FFE100]/20"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-8 py-4 text-base font-semibold text-black shadow-lg shadow-accent/10 transition-shadow hover:shadow-xl hover:shadow-accent/20"
             >
               Explore Your Path
               <ArrowRightIcon className="h-4 w-4" />

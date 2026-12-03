@@ -13,6 +13,7 @@ import WaysToWork from "@/components/services/WaysToWork";
 import WhoShouldApproach from "@/components/services/WhoShouldApproach";
 import ServicesCTA from "@/components/services/CTA";
 import { SECTOR_PAGES, getSectorPage, type SectorFeatureBlock } from "@/lib/sectors";
+import { pageThemeStyle, sectorThemeKey } from "@/lib/theme";
 
 // Only sectors with content in lib/sectors.ts exist; any other slug is a 404.
 export const dynamicParams = false;
@@ -56,7 +57,7 @@ export default async function SectorDetailPage({
     ));
 
   return (
-    <div className="relative min-h-screen bg-black">
+    <div style={pageThemeStyle(sectorThemeKey(slug))} className="relative min-h-screen bg-black">
       <PremiumBackground />
       <Navbar />
 

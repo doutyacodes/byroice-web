@@ -15,6 +15,7 @@ import SolutionsContactSection from "@/components/solutions/SolutionsContactSect
 import AssetCategoriesGrid from "@/components/real-estate/AssetCategoriesGrid";
 import DigitalAssetShowcase from "@/components/real-estate/DigitalAssetShowcase";
 import EngagementGrid from "@/components/real-estate/EngagementGrid";
+import { pageThemeStyle } from "@/lib/theme";
 import {
   RE_APPROACH,
   RE_ASSET_CATEGORIES,
@@ -44,7 +45,7 @@ const WARM_CORNERS =
 
 export default function RealEstateSolutionsPage() {
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div style={pageThemeStyle("real-estate")} className="relative min-h-screen bg-black text-white">
       <SmoothScroll />
       <Navbar />
 
@@ -154,7 +155,7 @@ export default function RealEstateSolutionsPage() {
             </div>
 
             <Reveal className="mt-16 lg:mt-24">
-              <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#FFE100]">
+              <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-accent">
                 {RE_MUNICIPAL.capabilitiesLead}
               </p>
               <ul className="mt-8 grid grid-cols-1 border-t border-white/10 md:grid-cols-2">
@@ -163,7 +164,7 @@ export default function RealEstateSolutionsPage() {
                     key={item}
                     className="flex items-baseline gap-6 border-b border-white/10 py-5 md:odd:border-r md:odd:pr-8 md:even:pl-8"
                   >
-                    <span className="font-mono text-xs font-bold tracking-[0.18em] text-[#FFE100]/75">
+                    <span className="font-mono text-xs font-bold tracking-[0.18em] text-accent/75">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="text-base text-white/85 lg:text-lg">{item}</span>
@@ -178,7 +179,7 @@ export default function RealEstateSolutionsPage() {
                   {RE_MUNICIPAL.digitalNote}
                 </p>
               </Reveal>
-              <Reveal delay={0.1} className="border-t border-[#FFE100]/50 pt-6">
+              <Reveal delay={0.1} className="border-t border-accent/50 pt-6">
                 <p className="text-base font-medium leading-relaxed text-white lg:text-lg">
                   {RE_MUNICIPAL.governanceNote}
                 </p>
@@ -227,7 +228,7 @@ export default function RealEstateSolutionsPage() {
                     className="group inline-flex items-center gap-4 rounded-full bg-black py-2 pl-7 pr-2 text-[13px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-black/85"
                   >
                     {RE_CORPORATE_GCC.link.label}
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFE100] text-black transition-transform duration-300 group-hover:translate-x-1">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-black transition-transform duration-300 group-hover:translate-x-1">
                       →
                     </span>
                   </Link>
@@ -260,7 +261,7 @@ export default function RealEstateSolutionsPage() {
             </Reveal>
 
             <Reveal className="mt-14">
-              <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#FFE100]">
+              <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-accent">
                 {RE_INVESTMENT.opportunitiesLead}
               </p>
               <ul className="mt-6 grid grid-cols-1 border-l border-t border-white/10 sm:grid-cols-2 lg:grid-cols-3">
@@ -269,7 +270,7 @@ export default function RealEstateSolutionsPage() {
                     key={item}
                     className="flex items-center gap-4 border-b border-r border-white/10 px-6 py-5"
                   >
-                    <span className="font-mono text-xs font-bold tracking-[0.16em] text-[#FFE100]/75">
+                    <span className="font-mono text-xs font-bold tracking-[0.16em] text-accent/75">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="text-base text-white/85">{item}</span>
@@ -292,7 +293,7 @@ export default function RealEstateSolutionsPage() {
                 className="group inline-flex items-center gap-4 text-[13px] font-bold uppercase tracking-[0.2em] text-white"
               >
                 {RE_INVESTMENT.link.label}
-                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 transition-all duration-300 group-hover:border-[#FFE100] group-hover:bg-[#FFE100] group-hover:text-black">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-black">
                   →
                 </span>
               </Link>
@@ -347,7 +348,7 @@ export default function RealEstateSolutionsPage() {
                 className="group inline-flex shrink-0 items-center gap-4 self-start rounded-full bg-black py-2 pl-7 pr-2 text-[13px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-black/85 lg:self-auto"
               >
                 {RE_TECHNOLOGY.link.label}
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFE100] text-black transition-transform duration-300 group-hover:translate-x-1">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-black transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
               </Link>

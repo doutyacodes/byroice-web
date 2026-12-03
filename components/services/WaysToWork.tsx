@@ -57,11 +57,11 @@ export default function WaysToWork({
               viewport={{ once: true, margin: "-10%" }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               whileHover={{ y: -6 }}
-              className="group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 sm:p-10 shadow-lg shadow-black/40 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:border-[#FFE100]/35 hover:shadow-2xl hover:shadow-[#FFE100]/5 min-h-[220px]"
+              className="group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 sm:p-10 shadow-lg shadow-black/40 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:border-accent/35 hover:shadow-2xl hover:shadow-accent/5 min-h-[220px]"
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -left-12 -top-12 h-44 w-44 rounded-full bg-[#FFE100]/10 opacity-30 blur-3xl transition-opacity duration-300 group-hover:opacity-60"
+                className="pointer-events-none absolute -left-12 -top-12 h-44 w-44 rounded-full bg-accent/10 opacity-30 blur-3xl transition-opacity duration-300 group-hover:opacity-60"
               />
               <h3 className="text-2xl font-bold text-white relative z-10">{way.title}</h3>
               <p className="mt-4 text-[17px] text-white/70 leading-relaxed relative z-10">{way.description}</p>

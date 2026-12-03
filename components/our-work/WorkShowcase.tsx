@@ -58,7 +58,7 @@ function ProjectCard({ project }: { project: NumberedProject }) {
         : undefined;
 
   return (
-    <article className="group flex h-full flex-col justify-between rounded-[24px] rounded-tr-[52px] border border-white/12 bg-black p-8 text-white shadow-xl shadow-black/20 transition-colors hover:border-[#FFE100]/45 sm:p-10">
+    <article className="group flex h-full flex-col justify-between rounded-[24px] rounded-tr-[52px] border border-white/12 bg-black p-8 text-white shadow-xl shadow-black/20 transition-colors hover:border-accent/45 sm:p-10">
       <div>
         {/* Card Header: Logo (when named + designed) + Title + Category */}
         <div className="flex items-start justify-between gap-4 border-b border-white/15 pb-6">
@@ -74,7 +74,7 @@ function ProjectCard({ project }: { project: NumberedProject }) {
             </div>
           </div>
 
-          <span className="shrink-0 font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+          <span className="shrink-0 font-mono text-xs font-bold tracking-[0.2em] text-accent">
             {project.numberLabel}
           </span>
         </div>
@@ -82,7 +82,7 @@ function ProjectCard({ project }: { project: NumberedProject }) {
         {/* Structured Body: Description & Our Mandate */}
         <div className="mt-6 space-y-5">
           <div>
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFE100]">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
               Description
             </p>
             <p className="mt-2 text-[15px] leading-relaxed text-white/75">
@@ -91,7 +91,7 @@ function ProjectCard({ project }: { project: NumberedProject }) {
           </div>
 
           <div>
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFE100]">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
               Our Mandate
             </p>
             <p className="mt-2 text-[15px] leading-relaxed text-white/80">
@@ -107,7 +107,7 @@ function ProjectCard({ project }: { project: NumberedProject }) {
           {statusText ? (
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-white/65">
               Status:{" "}
-              <span className={project.ongoing ? "font-bold text-[#FFE100]" : "text-white/90"}>
+              <span className={project.ongoing ? "font-bold text-accent" : "text-white/90"}>
                 {statusText}
               </span>
             </p>
@@ -120,7 +120,7 @@ function ProjectCard({ project }: { project: NumberedProject }) {
               href={project.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/link inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:text-[#FFE100]"
+              className="group/link inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:text-accent"
             >
               <span>Visit Website</span>
               <span

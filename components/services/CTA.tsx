@@ -23,7 +23,7 @@ export default function ServicesCTA({
         <div className="relative overflow-hidden rounded-[40px] border border-white/10 bg-white/[0.03] px-6 py-16 text-center backdrop-blur-sm sm:px-12 sm:py-20 lg:py-24">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-0 h-72 w-[520px] -translate-x-1/2 -translate-y-1/3 rounded-full bg-[#FFE100]/20 blur-[100px]"
+            className="pointer-events-none absolute left-1/2 top-0 h-72 w-[520px] -translate-x-1/2 -translate-y-1/3 rounded-full bg-accent/20 blur-[100px]"
           />
 
           <motion.div
@@ -33,7 +33,7 @@ export default function ServicesCTA({
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="relative"
           >
-            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#FFE100]/80">
+            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-accent/80">
               {eyebrow}
             </span>
             <h2 className="mx-auto mt-5 max-w-2xl text-3xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -48,7 +48,7 @@ export default function ServicesCTA({
                 href={buttonHref}
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.98 }}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FFE100] px-8 py-4 text-base font-semibold text-black shadow-lg shadow-[#FFE100]/10 transition-shadow hover:shadow-xl hover:shadow-[#FFE100]/20 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 text-base font-semibold text-black shadow-lg shadow-accent/10 transition-shadow hover:shadow-xl hover:shadow-accent/20 sm:w-auto"
               >
                 {buttonLabel}
               </motion.a>

@@ -43,7 +43,7 @@ export default function IntegratedCapabilitiesSection({
           {items.map((item, index) => {
             const body = (
               <>
-                <span className="text-[12px] font-bold tracking-[0.2em] text-[#FFE100]">
+                <span className="text-[12px] font-bold tracking-[0.2em] text-accent">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="mt-12 block font-light uppercase leading-tight tracking-[0.04em] text-xl text-white">
@@ -63,7 +63,7 @@ export default function IntegratedCapabilitiesSection({
                       className="group relative flex h-full flex-col rounded-[24px] border border-white/10 p-8 transition-colors duration-500 hover:border-white/30 hover:bg-white/[0.04]"
                     >
                       {body}
-                      <span className="mt-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-all duration-300 group-hover:translate-x-1 group-hover:border-[#FFE100] group-hover:bg-[#FFE100] group-hover:text-black">
+                      <span className="mt-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-all duration-300 group-hover:translate-x-1 group-hover:border-accent group-hover:bg-accent group-hover:text-black">
                         →
                       </span>
                     </Link>

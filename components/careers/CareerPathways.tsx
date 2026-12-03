@@ -72,22 +72,22 @@ export default function CareerPathways() {
               viewport={{ once: true, margin: "-10%" }}
               transition={{ duration: 0.5 }}
               whileHover={{ y: -6 }}
-              className="group relative grid grid-cols-1 lg:grid-cols-12 gap-12 rounded-3xl border border-white/10 bg-white/[0.03] p-8 sm:p-12 shadow-lg shadow-black/40 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:border-[#FFE100]/35 hover:shadow-2xl hover:shadow-[#FFE100]/5 overflow-hidden"
+              className="group relative grid grid-cols-1 lg:grid-cols-12 gap-12 rounded-3xl border border-white/10 bg-white/[0.03] p-8 sm:p-12 shadow-lg shadow-black/40 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:border-accent/35 hover:shadow-2xl hover:shadow-accent/5 overflow-hidden"
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[#FFE100]/10 opacity-20 blur-3xl transition-opacity duration-300 group-hover:opacity-50"
+                className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-accent/10 opacity-20 blur-3xl transition-opacity duration-300 group-hover:opacity-50"
               />
               <div className="lg:col-span-5 relative z-10">
-                <span className="text-[#FFE100] text-xl font-bold tracking-widest">{pathway.number}.</span>
+                <span className="text-accent text-xl font-bold tracking-widest">{pathway.number}.</span>
                 <h3 className="mt-4 text-3xl font-bold text-white">{pathway.title}</h3>
-                <p className="mt-4 text-xl font-medium text-[#FFE100]/90 leading-relaxed">{pathway.description}</p>
+                <p className="mt-4 text-xl font-medium text-accent/90 leading-relaxed">{pathway.description}</p>
                 <p className="mt-4 text-base text-white/70 leading-relaxed">{pathway.details}</p>
                 
                 <div className="mt-10">
                   <Link
                     href={pathway.ctaLink}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#FFE100]/30 bg-[#FFE100]/5 px-6 py-3 text-sm font-semibold text-[#FFE100] transition-colors hover:bg-[#FFE100]/10 hover:border-[#FFE100]/50"
+                    className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-6 py-3 text-sm font-semibold text-accent transition-colors hover:bg-accent/10 hover:border-accent/50"
                   >
                     {pathway.cta}
                     <ArrowRightIcon className="h-4 w-4" />

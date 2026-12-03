@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PremiumBackground from "@/components/PremiumBackground";
 import BusinessGrid from "@/components/business/BusinessGrid";
+import { pageThemeStyle } from "@/lib/theme";
 
 export const metadata: Metadata = withSocial("/business", {
   title: "Our Businesses — ByRoice",
@@ -12,7 +13,7 @@ export const metadata: Metadata = withSocial("/business", {
 
 export default function BusinessPage() {
   return (
-    <div className="relative min-h-screen bg-black">
+    <div style={pageThemeStyle("business")} className="relative min-h-screen bg-black">
       <PremiumBackground />
       <Navbar />
 

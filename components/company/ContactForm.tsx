@@ -62,7 +62,7 @@ export default function ContactForm() {
 
               <dl className="mt-10 space-y-6 border-t border-white/15 pt-8">
                 <div>
-                  <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE100]">
+                  <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
                     Office
                   </dt>
                   <dd className="mt-2 text-base leading-relaxed text-white/85">
@@ -75,13 +75,13 @@ export default function ContactForm() {
                 </div>
 
                 <div>
-                  <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE100]">
+                  <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
                     Email
                   </dt>
                   <dd className="mt-2">
                     <a
                       href={`mailto:${CONTACT_DETAILS.email}`}
-                      className="text-base text-white/90 underline-offset-4 transition-colors hover:text-[#FFE100] hover:underline"
+                      className="text-base text-white/90 underline-offset-4 transition-colors hover:text-accent hover:underline"
                     >
                       {CONTACT_DETAILS.email}
                     </a>
@@ -89,7 +89,7 @@ export default function ContactForm() {
                 </div>
 
                 <div>
-                  <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE100]">
+                  <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
                     Phone
                   </dt>
                   <dd className="mt-2 flex flex-col gap-1">
@@ -97,7 +97,7 @@ export default function ContactForm() {
                       <a
                         key={phone}
                         href={`tel:${phone}`}
-                        className="w-fit font-mono text-base text-white/90 underline-offset-4 transition-colors hover:text-[#FFE100] hover:underline"
+                        className="w-fit font-mono text-base text-white/90 underline-offset-4 transition-colors hover:text-accent hover:underline"
                       >
                         {phone}
                       </a>
@@ -119,7 +119,7 @@ export default function ContactForm() {
                     exit={{ opacity: 0 }}
                     className="flex flex-1 flex-col items-center justify-center py-12 text-center"
                   >
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-black text-[#FFE100]">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-black text-accent">
                       <CheckCircle2 className="h-8 w-8" />
                     </div>
                     <h3 className="mt-6 text-2xl font-light uppercase tracking-[0.04em] text-black">
@@ -222,7 +222,7 @@ export default function ContactForm() {
                         className="group inline-flex w-full items-center justify-between gap-4 rounded-full bg-black py-2 pl-7 pr-2 text-xs font-bold uppercase tracking-[0.2em] text-white transition-colors hover:bg-black/85 disabled:opacity-65 sm:w-auto"
                       >
                         <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
-                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFE100] text-sm font-bold text-black transition-transform duration-300 group-hover:translate-x-0.5">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-sm font-bold text-black transition-transform duration-300 group-hover:translate-x-0.5">
                           →
                         </span>
                       </button>

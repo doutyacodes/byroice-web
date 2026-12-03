@@ -8,6 +8,7 @@ import SolutionsSplitHero from "@/components/solutions/SolutionsSplitHero";
 import SolutionsOverview from "@/components/solutions/SolutionsOverview";
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import { PUBLICATIONS_PAGE } from "@/lib/research";
+import { pageThemeStyle } from "@/lib/theme";
 
 export const metadata: Metadata = seoMetadata("/research/publications");
 
@@ -22,7 +23,7 @@ export default function PublicationsPage() {
   const { hero, overview, repository, collaboration } = PUBLICATIONS_PAGE;
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div style={pageThemeStyle("publications")} className="relative min-h-screen bg-black text-white">
       <SmoothScroll />
       <Navbar />
 
@@ -63,7 +64,7 @@ export default function PublicationsPage() {
                   <article className="flex h-full flex-col justify-between rounded-[28px] rounded-tr-[72px] bg-black p-8 text-white shadow-xl shadow-black/20 sm:p-10 lg:p-12">
                     <div>
                       <div className="flex items-center justify-between gap-4 border-b border-white/15 pb-5">
-                        <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+                        <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent">
                           {paper.number}
                         </span>
                         <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">
@@ -74,7 +75,7 @@ export default function PublicationsPage() {
                       <h3 className="mt-7 text-2xl font-light uppercase leading-tight tracking-[0.03em] text-white sm:text-3xl">
                         {paper.title}
                       </h3>
-                      <p className="mt-2 text-sm font-medium uppercase tracking-[0.14em] text-[#FFE100]">
+                      <p className="mt-2 text-sm font-medium uppercase tracking-[0.14em] text-accent">
                         {paper.subtitle}
                       </p>
 
@@ -102,7 +103,7 @@ export default function PublicationsPage() {
                         className="group inline-flex items-center gap-4 rounded-full bg-white py-2 pl-6 pr-2 text-xs font-bold uppercase tracking-[0.18em] text-black transition-colors hover:bg-white/90"
                       >
                         <span>{paper.linkLabel}</span>
-                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFE100] text-black transition-transform duration-300 group-hover:translate-x-0.5">
+                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-black transition-transform duration-300 group-hover:translate-x-0.5">
                           →
                         </span>
                       </a>

@@ -63,12 +63,12 @@ export const CATEGORY_META: Record<BusinessCategory, CategoryMeta> = {
     blob: "bg-teal-400/20",
   },
   Corporate: {
-    hex: "#FFE100",
+    hex: "var(--accent)",
     image: "/assets/business/corporate.webp",
-    badge: "bg-[#FFE100]/10 text-[#FFE100] border-[#FFE100]/25",
-    hoverBorder: "hover:border-[#FFE100]/45",
-    hoverShadow: "hover:shadow-[#FFE100]/15",
-    blob: "bg-[#FFE100]/20",
+    badge: "bg-accent/10 text-accent border-accent/25",
+    hoverBorder: "hover:border-accent/45",
+    hoverShadow: "hover:shadow-accent/15",
+    blob: "bg-accent/20",
   },
   Websites: {
     hex: "#94A3B8",

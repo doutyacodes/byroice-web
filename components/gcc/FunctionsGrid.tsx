@@ -47,7 +47,7 @@ export default function FunctionsGrid({
                 {pad(index + 1)}
               </span>
 
-              <span className="text-[12px] font-bold tracking-[0.2em] text-[#FFE100] transition-colors duration-500 group-hover:text-black/50">
+              <span className="text-[12px] font-bold tracking-[0.2em] text-accent transition-colors duration-500 group-hover:text-black/50">
                 {pad(index + 1)}
               </span>
 
@@ -64,7 +64,7 @@ export default function FunctionsGrid({
                   </p>
                 ))}
                 {item.href && (
-                  <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#FFE100] transition-colors duration-500 group-hover:text-black">
+                  <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent transition-colors duration-500 group-hover:text-black">
                     Explore {item.title} →
                   </span>
                 )}

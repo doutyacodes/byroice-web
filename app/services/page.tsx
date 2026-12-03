@@ -12,6 +12,7 @@ import SolutionsSplitHero from "@/components/solutions/SolutionsSplitHero";
 import SolutionsOverview from "@/components/solutions/SolutionsOverview";
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import { SECTOR_PAGES } from "@/lib/sectors";
+import { pageThemeStyle } from "@/lib/theme";
 import {
   SERVICES_CONTACT,
   SERVICES_HERO,
@@ -42,7 +43,7 @@ export default function ServicesPage() {
   const publishedSlugs = SECTOR_PAGES.map((sector) => sector.slug);
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div style={pageThemeStyle("services")} className="relative min-h-screen bg-black text-white">
       <SmoothScroll />
       <Navbar />
 
@@ -76,7 +77,7 @@ export default function ServicesPage() {
                   className="group inline-flex items-center gap-4 rounded-full bg-black py-2 pl-7 pr-2 text-[12px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-black/85"
                 >
                   Audit
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFE100] text-black transition-transform duration-300 group-hover:translate-x-1">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-black transition-transform duration-300 group-hover:translate-x-1">
                     →
                   </span>
                 </Link>
@@ -85,7 +86,7 @@ export default function ServicesPage() {
                   className="group inline-flex items-center gap-4 rounded-full bg-black py-2 pl-7 pr-2 text-[12px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-black/85"
                 >
                   Advisory
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFE100] text-black transition-transform duration-300 group-hover:translate-x-1">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-black transition-transform duration-300 group-hover:translate-x-1">
                     →
                   </span>
                 </Link>
@@ -104,7 +105,7 @@ export default function ServicesPage() {
                     className="group flex h-full scroll-mt-28 flex-col justify-between rounded-[24px] rounded-tr-[56px] bg-black p-8 text-white shadow-xl shadow-black/20 sm:p-10 lg:scroll-mt-36"
                   >
                     <div>
-                      <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+                      <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <h3 className="mt-6 font-extralight uppercase leading-tight tracking-[0.04em] text-2xl text-white">
@@ -121,7 +122,7 @@ export default function ServicesPage() {
 
                     <Link
                       href={track.href}
-                      className="mt-8 inline-flex items-center justify-between border-t border-white/10 pt-5 text-xs font-bold uppercase tracking-[0.18em] text-[#FFE100] transition-colors hover:text-white"
+                      className="mt-8 inline-flex items-center justify-between border-t border-white/10 pt-5 text-xs font-bold uppercase tracking-[0.18em] text-accent transition-colors hover:text-white"
                     >
                       <span>{track.ctaLabel}</span>
                       <span>→</span>
@@ -176,7 +177,7 @@ export default function ServicesPage() {
                     <Reveal delay={(index % 2) * 0.08} className="h-full">
                       <div className="flex h-full flex-col justify-between rounded-[24px] rounded-tr-[56px] bg-black p-8 text-white shadow-xl shadow-black/15 sm:p-10">
                         <div>
-                          <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+                          <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent">
                             {String(index + 1).padStart(2, "0")}
                           </span>
                           <h3 className="mt-5 font-extralight uppercase leading-tight tracking-[0.04em] text-2xl text-white sm:text-3xl">
@@ -193,7 +194,7 @@ export default function ServicesPage() {
                         <div className="mt-8">
                           <PageLink
                             href={href}
-                            className="group inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#FFE100] transition-colors hover:text-white"
+                            className="group inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-accent transition-colors hover:text-white"
                           >
                             <span>{sector.cta}</span>
                             <span className="transition-transform group-hover:translate-x-1">→</span>
@@ -239,7 +240,7 @@ export default function ServicesPage() {
                     className="group inline-flex items-center gap-3 rounded-full bg-black py-2 pl-7 pr-2 text-[12px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-black/85"
                   >
                     Tell Us What You Have
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFE100] text-black transition-transform group-hover:translate-x-1">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-black transition-transform group-hover:translate-x-1">
                       →
                     </span>
                   </PageLink>

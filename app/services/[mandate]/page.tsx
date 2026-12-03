@@ -9,6 +9,7 @@ import { Reveal, ScrollRevealText, SectionLabel } from "@/components/gcc/Reveal"
 import SolutionsSplitHero from "@/components/solutions/SolutionsSplitHero";
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import { MANDATE_PAGES, getMandatePage } from "@/lib/mandates";
+import { pageThemeStyle, type PageThemeKey } from "@/lib/theme";
 
 // Only mandates with content in lib/mandates.ts exist; any other slug is a 404.
 // (/services/audit and /services/advisory are their own static routes and take precedence.)
@@ -52,7 +53,10 @@ export default async function MandatePage({
   const [lead, ...rest] = page.intro;
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div
+      style={pageThemeStyle(page.slug as PageThemeKey)}
+      className="relative min-h-screen bg-black text-white"
+    >
       <SmoothScroll />
       <Navbar />
 
@@ -115,7 +119,7 @@ export default async function MandatePage({
                         : ""
                     }`}
                   >
-                    <span className="mt-1 font-mono text-xs font-bold tracking-[0.16em] text-[#FFE100]">
+                    <span className="mt-1 font-mono text-xs font-bold tracking-[0.16em] text-accent">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="text-base leading-relaxed text-white/85 lg:text-lg">
@@ -154,7 +158,7 @@ export default async function MandatePage({
                   delay={index * 0.08}
                   className={`border-t pt-6 ${
                     index === page.engagementModel.length - 1
-                      ? "border-[#FFE100]/50"
+                      ? "border-accent/50"
                       : "border-white/15"
                   }`}
                 >

@@ -27,8 +27,8 @@ const RING_2 = Array.from({ length: 9 }, (_, i) => {
 function OrbitIllustration() {
   return (
     <svg viewBox="0 0 600 600" className="h-auto w-full" aria-hidden="true">
-      <circle cx="300" cy="300" r="130" stroke="#FFE100" strokeOpacity="0.12" fill="none" />
-      <circle cx="300" cy="300" r="220" stroke="#FFE100" strokeOpacity="0.08" fill="none" />
+      <circle cx="300" cy="300" r="130" stroke="var(--accent)" strokeOpacity="0.12" fill="none" />
+      <circle cx="300" cy="300" r="220" stroke="var(--accent)" strokeOpacity="0.08" fill="none" />
 
       <g className="animate-orbit-spin">
         {RING_1.map((node, i) => (
@@ -38,19 +38,19 @@ function OrbitIllustration() {
             y1="300"
             x2={node.x}
             y2={node.y}
-            stroke="#FFE100"
+            stroke="var(--accent)"
             strokeOpacity="0.25"
             strokeWidth="1"
           />
         ))}
         {RING_1.map((node, i) => (
-          <circle key={i} cx={node.x} cy={node.y} r="5" fill="#FFE100" fillOpacity="0.85" />
+          <circle key={i} cx={node.x} cy={node.y} r="5" fill="var(--accent)" fillOpacity="0.85" />
         ))}
       </g>
 
       <g className="animate-orbit-spin-reverse">
         {RING_2.map((node, i) => (
-          <circle key={i} cx={node.x} cy={node.y} r="3" fill="#FFE100" fillOpacity="0.45" />
+          <circle key={i} cx={node.x} cy={node.y} r="3" fill="var(--accent)" fillOpacity="0.45" />
         ))}
       </g>
 
@@ -58,11 +58,11 @@ function OrbitIllustration() {
         cx="300"
         cy="300"
         r="22"
-        fill="#FFE100"
+        fill="var(--accent)"
         animate={{ opacity: [0.85, 1, 0.85] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       />
-      <circle cx="300" cy="300" r="34" stroke="#FFE100" strokeOpacity="0.3" fill="none" />
+      <circle cx="300" cy="300" r="34" stroke="var(--accent)" strokeOpacity="0.3" fill="none" />
     </svg>
   );
 }
@@ -78,8 +78,8 @@ export default function CompanyHero() {
           className="flex flex-col items-center text-center lg:items-start lg:text-left"
         >
           <div className="flex items-center gap-4">
-            <span className="h-px w-8 bg-[#FFE100]/50" />
-            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#FFE100]/80">
+            <span className="h-px w-8 bg-accent/50" />
+            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-accent/80">
               Company
             </span>
           </div>
@@ -88,7 +88,7 @@ export default function CompanyHero() {
             The company behind the companies.
           </h1>
 
-          <p className="mt-7 max-w-lg text-lg leading-relaxed text-[#FFE100]/90 sm:text-xl font-medium">
+          <p className="mt-7 max-w-lg text-lg leading-relaxed text-accent/90 sm:text-xl font-medium">
             ByRoice creates new ventures, transforms existing ones and brings valuable ideas and enterprises back to life.
           </p>
 
@@ -104,7 +104,7 @@ export default function CompanyHero() {
             <motion.div whileHover={{ y: -3 }} whileTap={{ scale: 0.98 }}>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 rounded-full bg-[#FFE100] px-8 py-4 text-base font-semibold text-black shadow-lg shadow-[#FFE100]/10 transition-shadow hover:shadow-xl hover:shadow-[#FFE100]/20"
+                className="inline-flex items-center gap-2 rounded-full bg-accent px-8 py-4 text-base font-semibold text-black shadow-lg shadow-accent/10 transition-shadow hover:shadow-xl hover:shadow-accent/20"
               >
                 Work With ByRoice
               </Link>

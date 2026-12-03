@@ -18,18 +18,18 @@ export default function ServicesHero() {
           className="flex flex-col items-center text-center"
         >
           <div className="flex items-center gap-4">
-            <span className="h-px w-8 bg-[#FFE100]/50" />
-            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#FFE100]/80">
+            <span className="h-px w-8 bg-accent/50" />
+            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-accent/80">
               Services
             </span>
-            <span className="h-px w-8 bg-[#FFE100]/50" />
+            <span className="h-px w-8 bg-accent/50" />
           </div>
 
           <h1 className="mt-8 max-w-4xl text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[64px]">
             We build what comes next.
           </h1>
 
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#FFE100]/90 sm:text-xl font-medium">
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-accent/90 sm:text-xl font-medium">
             From the first idea to the full management of a business, asset or project.
           </p>
 
@@ -40,7 +40,7 @@ export default function ServicesHero() {
           <motion.div whileHover={{ y: -3 }} whileTap={{ scale: 0.98 }} className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <PageLink
               href="#cta"
-              className="inline-flex items-center gap-2 rounded-full bg-[#FFE100] px-8 py-4 text-base font-semibold text-black shadow-lg shadow-[#FFE100]/10 transition-shadow hover:shadow-xl hover:shadow-[#FFE100]/20"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-8 py-4 text-base font-semibold text-black shadow-lg shadow-accent/10 transition-shadow hover:shadow-xl hover:shadow-accent/20"
             >
               Discuss a Project
             </PageLink>
@@ -69,11 +69,11 @@ export default function ServicesHero() {
           >
             <defs>
               <linearGradient id="heroPathway" x1="0" y1="0" x2="2120" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FFE100" stopOpacity="0" />
-                <stop offset="15%" stopColor="#FFE100" stopOpacity="0.7" />
-                <stop offset="50%" stopColor="#FFE100" stopOpacity="0.95" />
-                <stop offset="85%" stopColor="#FFE100" stopOpacity="0.7" />
-                <stop offset="100%" stopColor="#FFE100" stopOpacity="0" />
+                <stop offset="0%" stopColor="var(--accent)" stopOpacity="0" />
+                <stop offset="15%" stopColor="var(--accent)" stopOpacity="0.7" />
+                <stop offset="50%" stopColor="var(--accent)" stopOpacity="0.95" />
+                <stop offset="85%" stopColor="var(--accent)" stopOpacity="0.7" />
+                <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
               </linearGradient>
             </defs>
 
@@ -88,14 +88,14 @@ export default function ServicesHero() {
               transition={{ duration: 2.2, ease: "easeInOut" }}
             />
 
-            <circle r="4.5" fill="#FFE100">
+            <circle r="4.5" fill="var(--accent)">
               <animateMotion
                 dur="7s"
                 repeatCount="indefinite"
                 path={PATHWAY_D}
               />
             </circle>
-            <circle r="3" fill="#FFE100" opacity="0.6">
+            <circle r="3" fill="var(--accent)" opacity="0.6">
               <animateMotion
                 dur="7s"
                 begin="3.5s"

@@ -8,6 +8,7 @@ import SmoothScroll from "@/components/gcc/SmoothScroll";
 import ParallaxImage from "@/components/gcc/ParallaxImage";
 import { Reveal, ScrollRevealText, SectionLabel } from "@/components/gcc/Reveal";
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
+import { pageThemeStyle } from "@/lib/theme";
 import {
   HOME_ACCOUNTABILITY,
   HOME_CONTACT,
@@ -30,7 +31,7 @@ const WARM_CORNERS =
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div style={pageThemeStyle("home")} className="relative min-h-screen bg-black text-white">
       <SmoothScroll />
       <Navbar />
 
@@ -163,7 +164,7 @@ export default function Home() {
                       className="group flex h-full flex-col justify-between rounded-[24px] rounded-tr-[56px] bg-black p-8 text-white shadow-xl shadow-black/15 transition-transform duration-300 hover:-translate-y-1"
                     >
                       <div>
-                        <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+                        <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent">
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         <h3 className="mt-8 font-light uppercase leading-tight tracking-[0.04em] text-2xl text-white">
@@ -173,7 +174,7 @@ export default function Home() {
                           {item.description}
                         </p>
                       </div>
-                      <span className="mt-8 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-all duration-300 group-hover:translate-x-1 group-hover:border-[#FFE100] group-hover:bg-[#FFE100] group-hover:text-black">
+                      <span className="mt-8 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-all duration-300 group-hover:translate-x-1 group-hover:border-accent group-hover:bg-accent group-hover:text-black">
                         →
                       </span>
                     </Link>
@@ -203,7 +204,7 @@ export default function Home() {
                         className="group flex h-full flex-col justify-between rounded-[24px] rounded-tr-[56px] border border-black/15 bg-black/[0.04] p-8 text-black transition-colors duration-300 hover:bg-black hover:text-white"
                       >
                         <div>
-                          <span className="font-mono text-xs font-bold tracking-[0.2em] text-black/50 transition-colors group-hover:text-[#FFE100]">
+                          <span className="font-mono text-xs font-bold tracking-[0.2em] text-black/50 transition-colors group-hover:text-accent">
                             {String(index + 1).padStart(2, "0")}
                           </span>
                           <h3 className="mt-8 font-light uppercase leading-tight tracking-[0.04em] text-xl">
@@ -213,7 +214,7 @@ export default function Home() {
                             {item.description}
                           </p>
                         </div>
-                        <span className="mt-8 flex h-11 w-11 items-center justify-center rounded-full border border-black/25 text-black transition-all duration-300 group-hover:translate-x-1 group-hover:border-[#FFE100] group-hover:bg-[#FFE100] group-hover:text-black">
+                        <span className="mt-8 flex h-11 w-11 items-center justify-center rounded-full border border-black/25 text-black transition-all duration-300 group-hover:translate-x-1 group-hover:border-accent group-hover:bg-accent group-hover:text-black">
                           →
                         </span>
                       </Link>

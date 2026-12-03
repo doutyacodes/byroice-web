@@ -168,14 +168,14 @@ function AssetMappingDemo() {
         />
         <div className="relative flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.18em] text-white/45">
           <span>Site & Parcel Grid</span>
-          <span className="text-[#FFE100]">4 Mapped Zones</span>
+          <span className="text-accent">4 Mapped Zones</span>
         </div>
 
         {/* Architectural zone outlines */}
         <svg viewBox="0 0 400 220" className="relative mt-4 h-52 w-full" aria-hidden="true">
           <rect x="24" y="24" width="140" height="84" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" />
           <rect x="196" y="24" width="176" height="84" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" />
-          <rect x="92" y="122" width="170" height="72" rx="14" fill="rgba(255,225,0,0.04)" stroke="rgba(255,225,0,0.28)" strokeDasharray="4 4" />
+          <rect x="92" y="122" width="170" height="72" rx="14" fill="rgba(var(--accent-rgb), 0.04)" stroke="rgba(var(--accent-rgb), 0.28)" strokeDasharray="4 4" />
           <rect x="278" y="126" width="94" height="68" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" />
         </svg>
 
@@ -190,7 +190,7 @@ function AssetMappingDemo() {
               style={{ left: `${zone.x}%`, top: `${zone.y}%` }}
               className={`absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-all ${
                 isActive
-                  ? "z-10 border-[#FFE100] bg-[#FFE100] text-black shadow-lg shadow-[#FFE100]/20"
+                  ? "z-10 border-accent bg-accent text-black shadow-lg shadow-accent/20"
                   : "border-white/20 bg-black/85 text-white/80 hover:border-white/50"
               }`}
             >
@@ -204,7 +204,7 @@ function AssetMappingDemo() {
       <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-6 lg:col-span-5">
         <div>
           <div className="flex items-center justify-between">
-            <span className="font-mono text-xs font-semibold text-[#FFE100]">{selected.code}</span>
+            <span className="font-mono text-xs font-semibold text-accent">{selected.code}</span>
             <span className="rounded-full border border-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white/70">
               {selected.status}
             </span>
@@ -218,7 +218,7 @@ function AssetMappingDemo() {
         <div className="mt-6 space-y-3 border-t border-white/10 pt-5">
           <div className="flex items-center justify-between text-xs uppercase tracking-[0.15em]">
             <span className="text-white/45">Utilisation Snapshot</span>
-            <span className="font-bold text-[#FFE100]">{selected.metric}</span>
+            <span className="font-bold text-accent">{selected.metric}</span>
           </div>
           <div className="flex flex-wrap gap-2 pt-2">
             {MAP_ZONES.map((z) => (
@@ -250,7 +250,7 @@ function LeaseAlertsDemo() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-white/55">
-          <FileText className="h-4 w-4 text-[#FFE100]" />
+          <FileText className="h-4 w-4 text-accent" />
           <span>Lease, Concession & Renewal Registry</span>
         </div>
         <div className="flex gap-2">
@@ -258,7 +258,7 @@ function LeaseAlertsDemo() {
             type="button"
             onClick={() => setFilter("all")}
             className={`rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors ${
-              filter === "all" ? "bg-[#FFE100] text-black" : "border border-white/15 text-white/70 hover:text-white"
+              filter === "all" ? "bg-accent text-black" : "border border-white/15 text-white/70 hover:text-white"
             }`}
           >
             All Contracts
@@ -267,7 +267,7 @@ function LeaseAlertsDemo() {
             type="button"
             onClick={() => setFilter("alert")}
             className={`rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors ${
-              filter === "alert" ? "bg-[#FFE100] text-black" : "border border-white/15 text-white/70 hover:text-white"
+              filter === "alert" ? "bg-accent text-black" : "border border-white/15 text-white/70 hover:text-white"
             }`}
           >
             Expiry Alerts
@@ -289,7 +289,7 @@ function LeaseAlertsDemo() {
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] ${
                   row.state === "alert"
-                    ? "bg-[#FFE100]/15 text-[#FFE100]"
+                    ? "bg-accent/15 text-accent"
                     : "bg-white/10 text-white/75"
                 }`}
               >
@@ -319,11 +319,11 @@ function OperationsAccessDemo() {
             onClick={() => setLayerIdx(idx)}
             className={`rounded-2xl border p-4 text-left transition-colors ${
               idx === layerIdx
-                ? "border-[#FFE100]/60 bg-[#FFE100]/10 text-white"
+                ? "border-accent/60 bg-accent/10 text-white"
                 : "border-white/10 bg-[#080808] text-white/65 hover:border-white/25 hover:text-white"
             }`}
           >
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#FFE100]">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">
               Layer 0{idx + 1}
             </p>
             <p className="mt-1.5 text-sm font-medium">{item.name}</p>
@@ -334,7 +334,7 @@ function OperationsAccessDemo() {
       <div className="grid grid-cols-1 gap-4 rounded-2xl border border-white/10 bg-[#080808] p-6 sm:grid-cols-2 lg:col-span-7">
         <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
           <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-white/45">
-            <Building2 className="h-3.5 w-3.5 text-[#FFE100]" />
+            <Building2 className="h-3.5 w-3.5 text-accent" />
             <span>Occupancy</span>
           </div>
           <p className="mt-3 text-3xl font-extralight text-white">{layer.occupancy}</p>
@@ -342,7 +342,7 @@ function OperationsAccessDemo() {
 
         <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
           <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-white/45">
-            <KeyRound className="h-3.5 w-3.5 text-[#FFE100]" />
+            <KeyRound className="h-3.5 w-3.5 text-accent" />
             <span>Access Control</span>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-white/80">{layer.gates}</p>
@@ -350,7 +350,7 @@ function OperationsAccessDemo() {
 
         <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
           <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-white/45">
-            <Activity className="h-3.5 w-3.5 text-[#FFE100]" />
+            <Activity className="h-3.5 w-3.5 text-accent" />
             <span>Service Queue</span>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-white/80">{layer.requests}</p>
@@ -358,7 +358,7 @@ function OperationsAccessDemo() {
 
         <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
           <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-white/45">
-            <Sparkles className="h-3.5 w-3.5 text-[#FFE100]" />
+            <Sparkles className="h-3.5 w-3.5 text-accent" />
             <span>Community & Activation</span>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-white/80">{layer.community}</p>
@@ -376,7 +376,7 @@ function EnergyAnalyticsDemo() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-white/55">
-          <Zap className="h-4 w-4 text-[#FFE100]" />
+          <Zap className="h-4 w-4 text-accent" />
           <span>
             {mode === "energy"
               ? "Energy & Resource Utilisation Telemetry"
@@ -388,7 +388,7 @@ function EnergyAnalyticsDemo() {
             type="button"
             onClick={() => setMode("energy")}
             className={`rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors ${
-              mode === "energy" ? "bg-[#FFE100] text-black" : "border border-white/15 text-white/70 hover:text-white"
+              mode === "energy" ? "bg-accent text-black" : "border border-white/15 text-white/70 hover:text-white"
             }`}
           >
             Energy Systems
@@ -397,7 +397,7 @@ function EnergyAnalyticsDemo() {
             type="button"
             onClick={() => setMode("yield")}
             className={`rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors ${
-              mode === "yield" ? "bg-[#FFE100] text-black" : "border border-white/15 text-white/70 hover:text-white"
+              mode === "yield" ? "bg-accent text-black" : "border border-white/15 text-white/70 hover:text-white"
             }`}
           >
             AI Performance
@@ -415,7 +415,7 @@ function EnergyAnalyticsDemo() {
                   animate={{ height: `${val}%` }}
                   transition={{ duration: 0.45, delay: i * 0.03 }}
                   className={`w-full rounded-t-md ${
-                    i >= 9 ? "bg-[#FFE100]" : "bg-white/20"
+                    i >= 9 ? "bg-accent" : "bg-white/20"
                   }`}
                 />
               </div>
@@ -432,7 +432,7 @@ function EnergyAnalyticsDemo() {
               ? "AI Advisory: Shift chillers off-peak and evaluate South Block solar array integration."
               : "AI Advisory: Re-tier underutilised atrium kiosks ahead of upcoming Q3 renewal cycle."}
           </span>
-          <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-[#FFE100]">
+          <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
             Live Telemetry Pattern
           </span>
         </div>
@@ -453,7 +453,7 @@ export default function DigitalAssetShowcase() {
       {/* Window chrome bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-black/50 px-6 py-4">
         <div className="flex items-center gap-3">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#FFE100]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-accent" />
           <span className="font-mono text-xs uppercase tracking-[0.16em] text-white/75">
             ByRoice Digital Asset Suite
           </span>
@@ -485,13 +485,13 @@ export default function DigitalAssetShowcase() {
               {isActive && (
                 <motion.span
                   layoutId="re-demo-tab-bar"
-                  className="absolute inset-x-0 top-0 h-[2px] bg-[#FFE100]"
+                  className="absolute inset-x-0 top-0 h-[2px] bg-accent"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
                 />
               )}
               <span
                 className={`block font-mono text-[11px] font-bold tracking-[0.18em] ${
-                  isActive ? "text-[#FFE100]" : "text-white/35"
+                  isActive ? "text-accent" : "text-white/35"
                 }`}
               >
                 {tab.index}

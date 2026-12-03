@@ -9,6 +9,7 @@ import SolutionsSplitHero from "@/components/solutions/SolutionsSplitHero";
 import SolutionsOverview from "@/components/solutions/SolutionsOverview";
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import { FRAMEWORKS_PAGE } from "@/lib/research";
+import { pageThemeStyle } from "@/lib/theme";
 
 export const metadata: Metadata = seoMetadata("/research/frameworks");
 
@@ -25,7 +26,7 @@ export default function FrameworksPage() {
   const { hero, overview, repository, applications, collaboration } = FRAMEWORKS_PAGE;
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div style={pageThemeStyle("frameworks")} className="relative min-h-screen bg-black text-white">
       <SmoothScroll />
       <Navbar />
 
@@ -73,13 +74,13 @@ export default function FrameworksPage() {
                   >
                     <article className="flex h-full flex-col justify-between rounded-[24px] rounded-tr-[56px] bg-black p-8 text-white shadow-xl shadow-black/20 sm:p-10">
                       <div>
-                        <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+                        <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent">
                           {framework.number}
                         </span>
                         <h3 className="mt-5 text-2xl font-light uppercase leading-tight tracking-[0.03em] text-white sm:text-[1.65rem]">
                           {framework.title}
                         </h3>
-                        <p className="mt-2 text-xs font-bold uppercase tracking-[0.16em] text-[#FFE100]/90">
+                        <p className="mt-2 text-xs font-bold uppercase tracking-[0.16em] text-accent/90">
                           {framework.subtitle}
                         </p>
 
@@ -106,7 +107,7 @@ export default function FrameworksPage() {
                               href={framework.link.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="group inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#FFE100] transition-colors hover:text-white"
+                              className="group inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-accent transition-colors hover:text-white"
                             >
                               <span>{framework.link.label}</span>
                               <span className="transition-transform duration-300 group-hover:translate-x-1">

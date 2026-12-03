@@ -14,7 +14,7 @@ export default function Founder() {
             viewport={{ once: true, margin: "-10%" }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#FFE100]/80">
+            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-accent/80">
               Founder
             </span>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
@@ -48,7 +48,7 @@ export default function Founder() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-10%" }}
               transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
-              className="text-lg leading-relaxed text-[#FFE100]/90 font-medium"
+              className="text-lg leading-relaxed text-accent/90 font-medium"
             >
               Through ByRoice, he brings together eighteen years of cross-industry concept development, research, design and business creation under one venture architecture ecosystem.
             </motion.p>

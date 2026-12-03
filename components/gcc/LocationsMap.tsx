@@ -103,7 +103,7 @@ export default function LocationsMap({ locations }: { locations: GccLocation[] }
                   <span>
                     <span
                       className={`block font-extralight uppercase tracking-[0.04em] text-[clamp(1.25rem,1.9vw,1.75rem)] [overflow-wrap:anywhere] transition-colors ${
-                        isActive ? "text-[#FFE100]" : "text-white group-hover:text-white/70"
+                        isActive ? "text-accent" : "text-white group-hover:text-white/70"
                       }`}
                     >
                       {loc.city}
@@ -114,7 +114,7 @@ export default function LocationsMap({ locations }: { locations: GccLocation[] }
                   </span>
                   <span
                     className={`h-2.5 w-2.5 rounded-full transition-all duration-300 ${
-                      isActive ? "scale-125 bg-[#FFE100]" : "bg-white/25 group-hover:bg-white/60"
+                      isActive ? "scale-125 bg-accent" : "bg-white/25 group-hover:bg-white/60"
                     }`}
                   />
                 </button>

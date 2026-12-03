@@ -46,7 +46,7 @@ export default function ExpandList({
               >
                 <span
                   className={`w-8 shrink-0 text-[12px] font-bold tracking-[0.2em] transition-colors duration-300 ${
-                    isOpen ? "text-[#FFE100]" : "text-white/30"
+                    isOpen ? "text-accent" : "text-white/30"
                   }`}
                 >
                   {pad(index + 1)}
@@ -89,7 +89,7 @@ export default function ExpandList({
                       {item.bullets && item.bullets.length > 0 && (
                         <div className="mt-6">
                           {item.bulletsLabel && (
-                            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE100]/80">
+                            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent/80">
                               {item.bulletsLabel}
                             </p>
                           )}
@@ -101,7 +101,7 @@ export default function ExpandList({
                               >
                                 <span
                                   aria-hidden="true"
-                                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFE100]"
+                                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                                 />
                                 <span>{bullet}</span>
                               </li>

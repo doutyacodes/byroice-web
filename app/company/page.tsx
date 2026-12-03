@@ -8,6 +8,7 @@ import { Reveal, ScrollRevealText, SectionLabel } from "@/components/gcc/Reveal"
 import SolutionsSplitHero from "@/components/solutions/SolutionsSplitHero";
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import { ABOUT_PAGE } from "@/lib/company";
+import { pageThemeStyle } from "@/lib/theme";
 
 export const metadata: Metadata = withSocial("/company", {
   title: ABOUT_PAGE.metaTitle,
@@ -27,7 +28,7 @@ export default function CompanyPage() {
   const { hero, advantage, character, foundation, conviction, cta } = ABOUT_PAGE;
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div style={pageThemeStyle("company")} className="relative min-h-screen bg-black text-white">
       <SmoothScroll />
       <Navbar />
 
@@ -87,7 +88,7 @@ export default function CompanyPage() {
                   >
                     <article className="flex h-full flex-col justify-between rounded-[24px] rounded-tr-[56px] bg-black p-8 text-white shadow-xl shadow-black/20 sm:p-10">
                       <div>
-                        <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+                        <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent">
                           {item.number}
                         </span>
                         <h3 className="mt-5 font-light uppercase leading-tight tracking-[0.04em] text-2xl text-white sm:text-3xl">
@@ -140,7 +141,7 @@ export default function CompanyPage() {
                     className="group inline-flex items-center gap-4 rounded-full bg-white py-2 pl-7 pr-2 text-xs font-bold uppercase tracking-[0.18em] text-black transition-colors hover:bg-white/90"
                   >
                     <span>{foundation.ctaLabel}</span>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFE100] text-black transition-transform duration-300 group-hover:translate-x-0.5">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-black transition-transform duration-300 group-hover:translate-x-0.5">
                       →
                     </span>
                   </Link>
@@ -181,7 +182,7 @@ export default function CompanyPage() {
                     className="group inline-flex items-center gap-4 rounded-full bg-black py-2 pl-7 pr-2 text-xs font-bold uppercase tracking-[0.2em] text-white transition-colors hover:bg-black/85"
                   >
                     <span>{conviction.ctaLabel}</span>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFE100] text-sm font-bold text-black transition-transform duration-300 group-hover:translate-x-0.5">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-sm font-bold text-black transition-transform duration-300 group-hover:translate-x-0.5">
                       →
                     </span>
                   </Link>

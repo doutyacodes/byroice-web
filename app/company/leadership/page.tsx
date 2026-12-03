@@ -8,6 +8,7 @@ import { Reveal, ScrollRevealText, SectionLabel } from "@/components/gcc/Reveal"
 import SolutionsSplitHero from "@/components/solutions/SolutionsSplitHero";
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import { LEADERSHIP_PAGE } from "@/lib/company";
+import { pageThemeStyle } from "@/lib/theme";
 
 export const metadata: Metadata = withSocial("/company/leadership", {
   title: LEADERSHIP_PAGE.metaTitle,
@@ -27,7 +28,7 @@ export default function LeadershipPage() {
   const { hero, founder, team, extendedNetwork, workWithUs } = LEADERSHIP_PAGE;
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div style={pageThemeStyle("leadership")} className="relative min-h-screen bg-black text-white">
       <SmoothScroll />
       <Navbar />
 
@@ -69,7 +70,7 @@ export default function LeadershipPage() {
                     className="group inline-flex items-center gap-4 rounded-full bg-black py-2 pl-6 pr-2 text-xs font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-black/85"
                   >
                     <span>{founder.researchLink.label}</span>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFE100] text-black transition-transform duration-300 group-hover:translate-x-0.5">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-black transition-transform duration-300 group-hover:translate-x-0.5">
                       →
                     </span>
                   </Link>
@@ -96,7 +97,7 @@ export default function LeadershipPage() {
                           index === 0
                             ? "text-lg font-light text-white sm:text-xl"
                             : index === founder.paragraphs.length - 1
-                              ? "border-t border-white/15 pt-5 text-base font-medium text-[#FFE100]"
+                              ? "border-t border-white/15 pt-5 text-base font-medium text-accent"
                               : "text-base text-white/75"
                         }`}
                       >
@@ -136,7 +137,7 @@ export default function LeadershipPage() {
             <Reveal delay={0.12} className="mt-16">
               <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/12 bg-white/[0.02] p-8 sm:flex-row sm:items-center">
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#FFE100]">
+                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
                     Team Directory
                   </span>
                   <p className="mt-2 text-lg font-light text-white/80">
@@ -145,7 +146,7 @@ export default function LeadershipPage() {
                 </div>
                 <Link
                   href="/careers"
-                  className="text-xs font-bold uppercase tracking-[0.18em] text-white/60 transition-colors hover:text-[#FFE100]"
+                  className="text-xs font-bold uppercase tracking-[0.18em] text-white/60 transition-colors hover:text-accent"
                 >
                   Open Roles →
                 </Link>

@@ -40,7 +40,7 @@ const ACTIONS: Action[] = [
 
 const ACTION_STYLES: Record<Action["variant"], string> = {
   primary:
-    "bg-[#FFE100] text-black shadow-lg shadow-[#FFE100]/10 transition-shadow hover:shadow-xl hover:shadow-[#FFE100]/20",
+    "bg-accent text-black shadow-lg shadow-accent/10 transition-shadow hover:shadow-xl hover:shadow-accent/20",
   secondary:
     "border border-white/20 bg-white/5 text-white transition-colors hover:bg-white/10 hover:border-white/30",
 };
@@ -78,7 +78,7 @@ export default function WhoShouldApproach({
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
           className={`rounded-3xl border border-white/10 bg-white/[0.03] p-8 sm:p-12 shadow-lg shadow-black/40 backdrop-blur-sm text-left ${intro ? "" : "mt-12"}`}
         >
-          <p className="text-xl text-[#FFE100]/90 mb-8 font-medium">
+          <p className="text-xl text-accent/90 mb-8 font-medium">
             {lead}
           </p>
           <ul className="space-y-6">
@@ -91,7 +91,7 @@ export default function WhoShouldApproach({
                 transition={{ duration: 0.4, delay: i * 0.05 }}
                 className="flex items-start text-lg text-white/80"
               >
-                <span className="mr-5 mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[#FFE100]" />
+                <span className="mr-5 mt-2.5 h-2 w-2 shrink-0 rounded-full bg-accent" />
                 <span className="leading-relaxed">{item}</span>
               </motion.li>
             ))}

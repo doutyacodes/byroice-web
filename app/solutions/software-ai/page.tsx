@@ -15,6 +15,7 @@ import IntegratedCapabilitiesSection from "@/components/solutions/IntegratedCapa
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import EngagementGrid from "@/components/real-estate/EngagementGrid";
 import AppliedTechGrid from "@/components/software-ai/AppliedTechGrid";
+import { pageThemeStyle } from "@/lib/theme";
 import {
   SW_AI_READINESS,
   SW_APPLIED_TECH,
@@ -44,7 +45,7 @@ const WARM_CORNERS =
 
 export default function SoftwareAiSolutionsPage() {
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div style={pageThemeStyle("software-ai")} className="relative min-h-screen bg-black text-white">
       <SmoothScroll />
       <Navbar />
 
@@ -103,7 +104,7 @@ export default function SoftwareAiSolutionsPage() {
                     className="flex h-full flex-col justify-between rounded-[24px] rounded-tr-[56px] bg-black p-8 text-white shadow-xl shadow-black/15 lg:p-10"
                   >
                     <div>
-                      <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+                      <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <h3 className="mt-5 font-extralight uppercase leading-tight tracking-[0.04em] text-2xl text-white sm:text-3xl">
@@ -197,7 +198,7 @@ export default function SoftwareAiSolutionsPage() {
             </div>
 
             <Reveal className="mt-14">
-              <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#FFE100]">
+              <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-accent">
                 {SW_PRIVATE_CAPITAL.strategyLead}
               </p>
               <ul className="mt-6 grid grid-cols-1 border-l border-t border-white/10 sm:grid-cols-2">
@@ -206,7 +207,7 @@ export default function SoftwareAiSolutionsPage() {
                     key={item}
                     className="flex items-center gap-4 border-b border-r border-white/10 px-6 py-4"
                   >
-                    <span className="font-mono text-xs font-bold tracking-[0.16em] text-[#FFE100]/75">
+                    <span className="font-mono text-xs font-bold tracking-[0.16em] text-accent/75">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="text-base text-white/85">{item}</span>
@@ -224,7 +225,7 @@ export default function SoftwareAiSolutionsPage() {
                 className="group inline-flex shrink-0 items-center gap-4 text-[13px] font-bold uppercase tracking-[0.2em] text-white"
               >
                 {SW_PRIVATE_CAPITAL.link.label}
-                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 transition-all duration-300 group-hover:border-[#FFE100] group-hover:bg-[#FFE100] group-hover:text-black">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-black">
                   →
                 </span>
               </Link>
@@ -288,7 +289,7 @@ export default function SoftwareAiSolutionsPage() {
                     className="group inline-flex items-center gap-4 rounded-full bg-black py-2 pl-7 pr-2 text-[13px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-black/85"
                   >
                     {SW_GCC.link.label}
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFE100] text-black transition-transform duration-300 group-hover:translate-x-1">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-black transition-transform duration-300 group-hover:translate-x-1">
                       →
                     </span>
                   </Link>
@@ -311,7 +312,7 @@ export default function SoftwareAiSolutionsPage() {
                     className="group inline-flex items-center gap-4 text-[13px] font-bold uppercase tracking-[0.2em] text-white"
                   >
                     {SW_PROPRIETARY.link.label}
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 transition-all duration-300 group-hover:border-[#FFE100] group-hover:bg-[#FFE100] group-hover:text-black">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-black">
                       →
                     </span>
                   </Link>
@@ -333,15 +334,15 @@ export default function SoftwareAiSolutionsPage() {
                   <Reveal delay={index * 0.08} className="h-full">
                     <Link
                       href={product.href}
-                      className="group flex h-full flex-col justify-between rounded-[24px] rounded-tr-[56px] border border-white/10 bg-white/[0.03] p-8 transition-colors duration-300 hover:border-[#FFE100]/45 hover:bg-white/[0.05]"
+                      className="group flex h-full flex-col justify-between rounded-[24px] rounded-tr-[56px] border border-white/10 bg-white/[0.03] p-8 transition-colors duration-300 hover:border-accent/45 hover:bg-white/[0.05]"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-4">
-                          <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#FFE100]">
+                          <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent">
                             {String(index + 1).padStart(2, "0")}
                           </span>
                           {product.ongoing && (
-                            <span className="rounded-full border border-[#FFE100]/35 bg-[#FFE100]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#FFE100]">
+                            <span className="rounded-full border border-accent/35 bg-accent/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-accent">
                               Ongoing
                             </span>
                           )}
@@ -371,7 +372,7 @@ export default function SoftwareAiSolutionsPage() {
                         </p>
                       </div>
 
-                      <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5 text-xs font-bold uppercase tracking-[0.16em] text-white/60 transition-colors group-hover:text-[#FFE100]">
+                      <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5 text-xs font-bold uppercase tracking-[0.16em] text-white/60 transition-colors group-hover:text-accent">
                         <span>View in Our Work</span>
                         <span>→</span>
                       </div>

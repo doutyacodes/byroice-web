@@ -33,11 +33,11 @@ export default function FocusAreas({ heading, areas }: FocusAreasProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-10%" }}
               transition={{ duration: 0.5, ease: "easeOut", delay: (index % 3) * 0.1 }}
-              className={`${grid.item(index)} group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 shadow-lg shadow-black/40 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:border-[#FFE100]/35 hover:shadow-2xl hover:shadow-[#FFE100]/5`}
+              className={`${grid.item(index)} group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 shadow-lg shadow-black/40 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:border-accent/35 hover:shadow-2xl hover:shadow-accent/5`}
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#FFE100]/10 opacity-40 blur-3xl transition-opacity duration-300 group-hover:opacity-80"
+                className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-accent/10 opacity-40 blur-3xl transition-opacity duration-300 group-hover:opacity-80"
               />
 
               <h3 className="relative text-2xl font-semibold text-white">
@@ -48,7 +48,7 @@ export default function FocusAreas({ heading, areas }: FocusAreasProps) {
               </p>
               <span
                 aria-hidden="true"
-                className="relative my-6 block h-px w-12 bg-[#FFE100]/50"
+                className="relative my-6 block h-px w-12 bg-accent/50"
               />
               <p className="relative text-[15px] leading-relaxed text-white/60">
                 {area.approach}
