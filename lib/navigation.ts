@@ -84,7 +84,7 @@ const ALL_SECTIONS: NavSection[] = [
   {
     label: "Company",
     href: "/company",
-    gridRows: 3,
+    gridRows: 2,
     children: [
       { label: "About Us", href: "/company" },
       { label: "Our Approach", href: "/company/approach" },

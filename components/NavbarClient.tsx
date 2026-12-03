@@ -67,7 +67,7 @@ function MegaPanel({ section, onNavigate }: { section: NavSection; onNavigate: (
     >
       <div className="mx-auto grid max-w-[1600px] grid-cols-12 gap-8 border-t border-black/10 px-24 pb-16 pt-10">
         <div className="col-span-4 flex items-end">
-          <OutlineWordmark className="text-[96px] xl:text-[120px]" />
+          <OutlineWordmark className="text-[76px] xl:text-[120px]" />
         </div>
 
         <div className="col-span-8">
@@ -100,7 +100,7 @@ function MegaPanel({ section, onNavigate }: { section: NavSection; onNavigate: (
                 {section.label}
               </p>
               {/* Each column holds sub-links top to bottom; overflow starts the next column. */}
-              <ul className={`mt-6 grid grid-flow-col ${rowClass} auto-cols-max gap-x-20 gap-y-5`}>
+              <ul className={`mt-6 grid grid-flow-col ${rowClass} auto-cols-max gap-x-10 gap-y-5 xl:gap-x-20`}>
                 {section.children?.map((item) => (
                   <li key={item.label}>
                     <PanelItem item={item} onNavigate={onNavigate} />
