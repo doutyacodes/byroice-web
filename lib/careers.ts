@@ -15,10 +15,6 @@ export const CAREERS_HERO = {
   subtitle: "Independent thinkers. Relentless builders.",
   image: unsplash("photo-1521737604893-d14cc237f11d"),
   imageAlt: "Multidisciplinary builders collaborating in an architectural studio workspace",
-  actions: [
-    { label: "Explore Pathways", href: "#pathways", variant: "primary" as const },
-    { label: "Introduce Yourself", href: "#expressions-of-interest", variant: "secondary" as const },
-  ],
 };
 
 export const CAREERS_INTRO = {

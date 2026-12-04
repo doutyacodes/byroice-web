@@ -44,7 +44,6 @@ export default function CareersPage() {
           subtitle={CAREERS_HERO.subtitle}
           image={CAREERS_HERO.image}
           imageAlt={CAREERS_HERO.imageAlt}
-          actions={CAREERS_HERO.actions}
         />
 
         {/* 2. Overview & Working at ByRoice (Black) */}

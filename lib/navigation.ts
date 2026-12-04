@@ -77,8 +77,8 @@ const ALL_SECTIONS: NavSection[] = [
     label: "Our Work",
     gridRows: 2,
     children: [
-      { label: "Client Mandate", href: "/our-work/client-mandate" },
-      { label: "Independent Mandate", href: "/our-work/independent-mandate" },
+      { label: "Client Mandates", href: "/our-work/client-mandate" },
+      { label: "Independent Mandates", href: "/our-work/independent-mandate" },
     ],
   },
   {

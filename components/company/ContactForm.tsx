@@ -98,13 +98,20 @@ export default function ContactForm() {
                   <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
                     Email
                   </dt>
-                  <dd className="mt-2">
-                    <a
-                      href={`mailto:${CONTACT_DETAILS.email}`}
-                      className="text-base text-white/90 underline-offset-4 transition-colors hover:text-accent hover:underline"
-                    >
-                      {CONTACT_DETAILS.email}
-                    </a>
+                  <dd className="mt-3 space-y-3.5">
+                    {CONTACT_DETAILS.emails.map((entry) => (
+                      <div key={entry.address} className="space-y-0.5">
+                        <a
+                          href={`mailto:${entry.address}`}
+                          className="block w-fit text-base font-medium text-white/95 underline-offset-4 transition-colors hover:text-accent hover:underline"
+                        >
+                          {entry.address}
+                        </a>
+                        <p className="text-xs leading-relaxed text-white/60 sm:text-[13px]">
+                          {entry.description}
+                        </p>
+                      </div>
+                    ))}
                   </dd>
                 </div>
 

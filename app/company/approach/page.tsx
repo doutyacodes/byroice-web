@@ -48,7 +48,6 @@ export default function ApproachPage() {
           subtitle={hero.subtitle}
           image={hero.image}
           imageAlt={hero.imageAlt}
-          actions={hero.actions}
         />
 
         {/* 2. Methodology: Audit. Strategy. Execution. (Black) */}

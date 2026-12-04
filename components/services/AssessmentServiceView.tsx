@@ -37,14 +37,6 @@ export default function AssessmentServiceView({
           subtitle={page.subtitle}
           image={page.image}
           imageAlt={page.imageAlt}
-          actions={[
-            { label: "Discuss a Mandate", href: "#engagement", variant: "primary" },
-            {
-              label: page.companionLink.label,
-              href: page.companionLink.href,
-              variant: "secondary",
-            },
-          ]}
         />
 
         {/* 2. Analytical / Strategic Intelligence Overview (Black) */}

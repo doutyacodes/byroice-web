@@ -45,16 +45,12 @@ export default function Home() {
             <Reveal>
               <SectionLabel>{HOME_PHILOSOPHY.eyebrow}</SectionLabel>
             </Reveal>
-            {/* One continuous text: every paragraph is styled alike and justified. */}
-            <div className="mt-10 max-w-5xl space-y-8 lg:space-y-10">
-              {HOME_PHILOSOPHY.paragraphs.map((paragraph) => (
-                <ScrollRevealText
-                  key={paragraph}
-                  text={paragraph}
-                  className="text-justify font-extralight leading-[1.32] text-white text-[clamp(1.4rem,2.5vw,2.3rem)]"
-                />
-              ))}
-            </div>
+            {/* One continuous sequence: wrapped lines across all paragraphs highlight line by line. */}
+            <ScrollRevealText
+              paragraphs={HOME_PHILOSOPHY.paragraphs}
+              className="mt-10 max-w-5xl space-y-8 lg:space-y-10"
+              paragraphClassName="font-extralight leading-[1.32] text-white text-[clamp(1.4rem,2.5vw,2.3rem)]"
+            />
           </div>
         </section>
 

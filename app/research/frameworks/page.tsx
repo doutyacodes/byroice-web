@@ -37,10 +37,6 @@ export default function FrameworksPage() {
           subtitle={hero.subtitle}
           image={hero.image}
           imageAlt={hero.imageAlt}
-          actions={[
-            { label: "Our Frameworks", href: "#frameworks", variant: "primary" },
-            { label: "View Publications", href: "/research/publications", variant: "secondary" },
-          ]}
         />
 
         {/* 2. Structured Thinking (Black) */}

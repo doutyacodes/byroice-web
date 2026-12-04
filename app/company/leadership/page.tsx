@@ -39,50 +39,69 @@ export default function LeadershipPage() {
           subtitle={hero.subtitle}
           image={hero.image}
           imageAlt={hero.imageAlt}
-          actions={hero.actions}
         />
 
         {/* 2. Founder & Leadership — Kiran Roice (Warm Grey) */}
         <section className={`${WARM} ${WARM_CORNERS} overflow-hidden py-24 lg:py-32`}>
           <div className={`${SECTION} mx-auto max-w-[1600px]`}>
-            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-              <Reveal className="lg:col-span-5">
-                <SectionLabel tone="dark">{founder.eyebrow}</SectionLabel>
-                <h2 className={`${H2} mt-6 text-black`}>{founder.name}</h2>
-                <p className="mt-4 text-sm font-bold uppercase tracking-[0.18em] text-black/75">
-                  {founder.role}
-                </p>
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-stretch lg:gap-16">
+              <Reveal className="flex flex-col justify-between lg:col-span-5">
+                <div>
+                  <SectionLabel tone="dark">{founder.eyebrow}</SectionLabel>
+                  <h2 className={`${H2} mt-5 text-black`}>{founder.name}</h2>
+                  <p className="mt-3 text-base font-light tracking-wide text-black/75 sm:text-lg">
+                    {founder.role}
+                  </p>
 
-                <div className="mt-8 space-y-3 border-t border-black/15 pt-6">
-                  {founder.recognitions.map((badge) => (
-                    <div
-                      key={badge}
-                      className="rounded-xl border border-black/15 bg-black/5 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-black/80"
-                    >
-                      {badge}
-                    </div>
-                  ))}
+                  <div className="mt-10">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-black/55">
+                      Recognitions
+                    </p>
+                    <dl className="mt-3 divide-y divide-black/15 border-y border-black/15">
+                      {founder.recognitions.map((item) => (
+                        <div
+                          key={item.title}
+                          className="flex items-baseline justify-between gap-6 py-4"
+                        >
+                          <dt className="text-[15px] leading-snug text-black/85">
+                            {item.title}
+                          </dt>
+                          <dd className="shrink-0 font-mono text-xs tabular-nums tracking-[0.12em] text-black/55">
+                            {item.year}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
                 </div>
 
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-black/15 pt-6">
                   <Link
                     href={founder.researchLink.href}
-                    className="group inline-flex items-center gap-4 rounded-full bg-black py-2 pl-6 pr-2 text-xs font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-black/85"
+                    className="group inline-flex items-center gap-2.5 border-b border-black/30 pb-1 text-xs font-bold uppercase tracking-[0.18em] text-black transition-colors hover:border-black"
                   >
                     <span>{founder.researchLink.label}</span>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-black transition-transform duration-300 group-hover:translate-x-0.5">
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-300 group-hover:translate-x-1"
+                    >
                       →
                     </span>
                   </Link>
 
                   <a
-                    href="https://www.linkedin.com/company/byroice"
+                    href={founder.linkedInHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-black/25 px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-black transition-colors hover:border-black"
+                    className="group inline-flex items-center gap-2 border-b border-black/25 pb-1 text-xs font-bold uppercase tracking-[0.18em] text-black/75 transition-colors hover:border-black hover:text-black"
                   >
                     <span>{founder.linkedInLabel}</span>
-                    <span aria-hidden="true">↗</span>
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    >
+                      ↗
+                    </span>
                   </a>
                 </div>
               </Reveal>

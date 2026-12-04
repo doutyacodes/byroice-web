@@ -51,24 +51,6 @@ export const WORK_SECTIONS: WorkSection[] = [
     },
     projects: [
       {
-        title: "Botanics",
-        category: "Food & Beverage",
-        description:
-          "A non-alcoholic sparkling beverage concept centred on botanical ingredients, developed as an alternative to conventional carbonated beverages.",
-        mandate:
-          "Conceptualisation and development of the beverage, including product formulation, brand architecture, packaging, commercial positioning and market-entry strategy.",
-        ongoing: true,
-      },
-      {
-        title: "Institutional Modernisation",
-        category: "Institutional & Technology",
-        description:
-          "A longstanding religious institution in Kerala with an established community, rich cultural heritage and an extensive institutional network.",
-        mandate:
-          "Modernisation of the institution's brand identity, digital infrastructure and community engagement mechanisms while preserving its heritage, traditions and institutional identity.",
-        ongoing: true,
-      },
-      {
         title: "AI-Enabled Energy Management System",
         category: "Software & AI | Energy | United Kingdom",
         description:
@@ -78,66 +60,57 @@ export const WORK_SECTIONS: WorkSection[] = [
         ongoing: true,
       },
       {
-        title: "Medical Equipment Business",
-        category: "Healthcare | Medical Equipment | Oman",
+        title: "Apartment and Housing Society Management",
+        category: "Community | Residential Management | India",
         description:
-          "An established medical equipment trading business operating in Oman seeking strategic transformation.",
+          "A residential apartment and housing society management application integrating community administration, resident approvals and app-based access management.",
         mandate:
-          "Strategic transformation through product portfolio assessment, international sourcing, supplier identification and supply-chain development.",
-        ongoing: true,
-      },
-      {
-        title: "Restaurant Development",
-        category: "Food & Beverage | Kerala, India",
-        description:
-          "A new restaurant business initiative established for the hospitality market in Kerala, India.",
-        mandate:
-          "Development of the restaurant proposition encompassing commercial feasibility, concept development, positioning, brand development, business modelling and launch planning.",
+          "Product architecture, community workflow design, interface development planning and commercial positioning.",
         completed: true,
       },
       {
-        title: "Plant-Based Chicken Alternative",
-        category: "Food & Beverage | Consumer Products",
+        title: "AssetsOnMap",
+        category: "Technology | Geospatial Systems | India",
         description:
-          "A plant-based chicken alternative concept developed around breadfruit as a primary culinary base.",
+          "A live, map-based dashboard enabling enterprises across real estate, logistics and manufacturing to track physical assets and monitor asset condition in real time from a single visual interface.",
         mandate:
-          "Product formulation exploration, consumer positioning, commercial feasibility assessment and evaluation of market opportunities.",
+          "Product conceptualisation, geospatial dashboard architecture, user interface design and enterprise commercial positioning.",
         completed: true,
       },
       {
-        title: "Probiotic Beverage",
-        category: "Food & Beverage | Consumer Products",
+        title: "Bespoke Footwear",
+        category: "Consumer & Retail | Footwear | India",
         description:
-          "A fermented, tepache-inspired probiotic beverage proposition designed for the contemporary functional beverage market.",
+          "A made-to-order footwear label for women and men engineered around individual sizing, personal styling and direct-to-consumer fulfilment rather than mass production.",
         mandate:
-          "Product conceptualisation and commercial positioning aligned with contemporary consumer channels.",
+          "Brand architecture, bespoke ordering workflow design, product positioning and direct-to-consumer commercial strategy.",
         completed: true,
       },
       {
-        title: "Packaged Herbal Tea",
-        category: "Food & Beverage | Consumer Products",
+        title: "Bespoke Men's Formal Wear",
+        category: "Consumer & Retail | Menswear | India",
         description:
-          "A packaged herbal tea consumer proposition developed for retail and consumer distribution.",
+          "A web-based custom formal wear proposition enabling made-to-measure tailoring across fabric selection and fit with direct doorstep delivery.",
         mandate:
-          "Product selection, brand development, packaging architecture and market positioning.",
+          "Digital service blueprint, measurement and ordering workflow design, brand development and market-entry strategy.",
         completed: true,
       },
       {
-        title: "Water Purification & Commercialisation",
-        category: "Real Estate | Water & Utilities | Kerala, India",
+        title: "Herbal Steam Inhalation Concentrate",
+        category: "Healthcare | Botanical Wellness | India",
         description:
-          "A low-lying real estate property in Kerala possessing abundant water resources that was unsuitable for conventional real estate development.",
+          "An herbal steam inhalation concentrate derived from the Coleus barbatus plant, rooted in traditional remedies for everyday congestion and common cold relief.",
         mandate:
-          "Identification of an alternative commercial use through evaluation of water resources and development of a water purification and commercial distribution business proposition.",
+          "Product conceptualisation, formulation positioning, packaging identity and consumer health channel strategy.",
         completed: true,
       },
       {
-        title: "Private Retreat to Hospitality Asset",
-        category: "Real Estate | Hospitality | Kerala, India",
+        title: "Herbal Topical Concentrate for Wound Care",
+        category: "Healthcare | Botanical Formulations | India",
         description:
-          "A privately maintained getaway property in Kerala evaluated for commercial conversion.",
+          "An herbal topical concentrate derived from the Strobilanthes alternata plant, developed around traditional botanical practices supporting natural wound care.",
         mandate:
-          "Transformation into a commercially viable hospitality asset through repositioning, experience development and commercial strategy.",
+          "Formulation positioning, brand identity, packaging strategy and consumer wellness commercialisation planning.",
         completed: true,
       },
       {
@@ -150,17 +123,8 @@ export const WORK_SECTIONS: WorkSection[] = [
         completed: true,
       },
       {
-        title: "Heritage Industrial Engineering Brand",
-        category: "Engineering | Industrial Technology | Europe",
-        description:
-          "A historic European industrial engineering brand targeted for strategic reconstitution across modern industrial domains.",
-        mandate:
-          "Revival and strategic reconstitution with a renewed focus on contemporary engineering, electronics and technology applications.",
-        completed: true,
-      },
-      {
         title: "Heritage Coffee Brand",
-        category: "Food & Beverage | Kerala, India",
+        category: "Food & Beverage | India",
         description:
           "A historic Kerala coffee brand that ceased operations in the 1970s.",
         mandate:
@@ -168,107 +132,8 @@ export const WORK_SECTIONS: WorkSection[] = [
         completed: true,
       },
       {
-        title: "AssetsOnMap",
-        category: "Technology | Geospatial Systems",
-        description:
-          "A live, map-based dashboard enabling enterprises across real estate, logistics and manufacturing to track physical assets and monitor asset condition in real time from a single visual interface.",
-        mandate:
-          "Product conceptualisation, geospatial dashboard architecture, user interface design and enterprise commercial positioning.",
-        completed: true,
-      },
-      {
-        title: "Atheleto",
-        category: "Sports & Athletics | Competition Formats",
-        description:
-          "A reimagined track and field competition proposition formulated to introduce updated event formats and heightened spectator engagement to traditional athletics.",
-        mandate:
-          "Competition format architecture, brand positioning, event proposition design and stakeholder engagement strategy.",
-        completed: true,
-      },
-      {
-        title: "Bespoke Footwear",
-        category: "Consumer & Retail | Footwear",
-        description:
-          "A made-to-order footwear label for women and men engineered around individual sizing, personal styling and direct-to-consumer fulfilment rather than mass production.",
-        mandate:
-          "Brand architecture, bespoke ordering workflow design, product positioning and direct-to-consumer commercial strategy.",
-        completed: true,
-      },
-      {
-        title: "Bespoke Men's Formal Wear",
-        category: "Consumer & Retail | Menswear",
-        description:
-          "A web-based custom formal wear proposition enabling made-to-measure tailoring across fabric selection and fit with direct doorstep delivery.",
-        mandate:
-          "Digital service blueprint, measurement and ordering workflow design, brand development and market-entry strategy.",
-        completed: true,
-      },
-      {
-        title: "BlueBox",
-        category: "Mobility & Clean Technology",
-        description:
-          "A bolt-on conversion kit engineered to retrofit existing petrol two- and three-wheelers into electric or hybrid vehicles as an affordable alternative to full vehicle replacement.",
-        mandate:
-          "Product conceptualisation, conversion proposition framing, commercial feasibility and target-market positioning.",
-        completed: true,
-      },
-      {
-        title: "ChanceTrade",
-        category: "Digital Platforms | Probability Exchanges",
-        description:
-          "A skill-based probability exchange allowing participants to trade shares priced between 0% and 100% reflecting real-time outcome probabilities across sports and other events.",
-        mandate:
-          "Exchange mechanics design, platform architecture, user experience structuring and product positioning.",
-        completed: true,
-      },
-      {
-        title: "Coleus",
-        category: "Healthcare | Botanical Wellness",
-        description:
-          "An herbal steam inhalation concentrate derived from the Coleus barbatus plant, rooted in traditional remedies for everyday congestion and common cold relief.",
-        mandate:
-          "Product conceptualisation, formulation positioning, packaging identity and consumer health channel strategy.",
-        completed: true,
-      },
-      {
-        title: "ComplaintsOnMap",
-        category: "Technology | Spatial Service Intelligence",
-        description:
-          "A geolocation-enabled customer service tool that allows issues to be logged against exact coordinates, providing businesses with live spatial visibility and trend tracking.",
-        mandate:
-          "Product architecture, location-tagging workflow design, reporting interface and enterprise positioning.",
-        completed: true,
-      },
-      {
-        title: "Dua 2 Wheelers",
-        category: "Mobility | Electric Vehicles",
-        description:
-          "An electric two-wheeler enterprise proposition developed around efficiency, affordability and everyday urban commuting requirements.",
-        mandate:
-          "Brand development, product positioning, commercial modelling and urban mobility market-entry strategy.",
-        completed: true,
-      },
-      {
-        title: "ECIOR",
-        category: "Consumer Luxury | Horology",
-        description:
-          "A luxury watch enterprise rooted in precision, traditional horological heritage and enduring industrial design for contemporary collectors.",
-        mandate:
-          "Brand architecture, design philosophy, luxury product positioning and commercial launch strategy.",
-        completed: true,
-      },
-      {
-        title: "Gigstar",
-        category: "Marketplace | Workforce Platforms",
-        description:
-          "A direct gig marketplace connecting workers and job-givers to post short-term requirements, accept assignments and build verifiable profiles and reputations over time.",
-        mandate:
-          "Marketplace architecture, reputation system design, user journey mapping and platform commercialisation strategy.",
-        completed: true,
-      },
-      {
-        title: "Homedel",
-        category: "Hospitality & Logistics | Delivery Technology",
+        title: "Home Delivery Platform",
+        category: "Hospitality & Logistics | Delivery Technology | India",
         description:
           "A dedicated in-house delivery logistics platform engineered for hotels and restaurants to manage fulfilment independently of third-party aggregators.",
         mandate:
@@ -276,35 +141,8 @@ export const WORK_SECTIONS: WorkSection[] = [
         completed: true,
       },
       {
-        title: "Hommunity",
-        category: "Community | Residential Management",
-        description:
-          "A residential apartment and housing society management application integrating community administration, resident approvals and app-based access management.",
-        mandate:
-          "Product architecture, community workflow design, interface development planning and commercial positioning.",
-        completed: true,
-      },
-      {
-        title: "Hourloom",
-        category: "Horology & Marketplace | Independent Design",
-        description:
-          "A bespoke watch enterprise paired with an integrated creator marketplace allowing independent horology designers to showcase and commercialise original watch designs.",
-        mandate:
-          "Hybrid brand and marketplace architecture, designer ecosystem structuring, brand identity and platform positioning.",
-        completed: true,
-      },
-      {
-        title: "Imhof & Mukle",
-        category: "Consumer Electronics | Heritage Audio",
-        description:
-          "A revived nineteenth-century high-end audio brand bridging historical acoustic engineering with contemporary sound reproduction for a new generation of listeners.",
-        mandate:
-          "Heritage brand reconstitution, brand identity architecture, acoustic product positioning and market re-entry strategy.",
-        completed: true,
-      },
-      {
         title: "Infused Botanicals",
-        category: "Food & Beverage | Functional Beverages",
+        category: "Food & Beverage | India",
         description:
           "A portfolio of non-alcoholic, botanically infused beverages formulated to offer structured complexity and social ritual without alcohol.",
         mandate:
@@ -312,26 +150,17 @@ export const WORK_SECTIONS: WorkSection[] = [
         completed: true,
       },
       {
-        title: "JB Beha",
-        category: "Luxury Horology | Heritage Clocks",
+        title: "Institutional Modernisation",
+        category: "Institution | Technology | India",
         description:
-          "A revived nineteenth-century luxury clockmaker restoring historical timepiece craft for contemporary collectors and horological enthusiasts.",
+          "A longstanding religious institution in Kerala with an established community, rich cultural heritage and an extensive institutional network.",
         mandate:
-          "Heritage research, brand reconstitution, collector product positioning and bespoke commercial strategy.",
+          "Modernisation of the institution's brand identity, digital infrastructure and community engagement mechanisms while preserving its heritage, traditions and institutional identity.",
         completed: true,
       },
       {
-        title: "Judge (Zero Court)",
-        category: "Software & AI | Legal Technology",
-        description:
-          "An AI-assisted dispute assessment platform that reviews recorded facts and conditions to issue structured initial rulings, supporting up to ten appeal rounds as new facts emerge for rapid first-layer resolution at police stations during FIR filing.",
-        mandate:
-          "AI decision-workflow design, multi-round appeal architecture, product specification and institutional deployment strategy.",
-        completed: true,
-      },
-      {
-        title: "Lawyer (FriendInLaw)",
-        category: "Software & AI | Legal Advisory Platforms",
+        title: "Legal",
+        category: "Software & AI | Legal Advisory Platforms | India",
         description:
           "An AI-enabled legal companion platform enabling individuals to submit legal issues and receive structured strategy guidance and procedural next steps.",
         mandate:
@@ -339,80 +168,26 @@ export const WORK_SECTIONS: WorkSection[] = [
         completed: true,
       },
       {
-        title: "Mapogram Social",
-        category: "Media & Social | Spatial Platforms",
+        title: "Medical Equipment Business",
+        category: "Healthcare | Oman",
         description:
-          "A social networking platform structured around an interactive map interface connecting people through shared physical locations rather than chronological feeds.",
+          "An established medical equipment trading business operating in Oman seeking strategic transformation.",
         mandate:
-          "Spatial social architecture, interactive map experience design, brand identity and platform development strategy.",
+          "Strategic transformation through product portfolio assessment, international sourcing, supplier identification and supply-chain development.",
         completed: true,
       },
       {
-        title: "Multi Perspective News",
-        category: "Media & Publishing | Journalism Formats",
+        title: "Packaged Herbal Tea",
+        category: "Food & Beverage | Consumer Products | India",
         description:
-          "An editorial news format designed to present each story simultaneously through the viewpoints of all involved parties to deliver balanced public context.",
+          "A packaged herbal tea consumer proposition developed for retail and consumer distribution.",
         mandate:
-          "Editorial format architecture, multi-angle content structure, publishing workflow design and reader positioning.",
+          "Product selection, brand development, packaging architecture and market positioning.",
         completed: true,
       },
       {
-        title: "Near-Expiry Discount Marketplace",
-        category: "Marketplace | Retail & Sustainability",
-        description:
-          "A commerce marketplace connecting consumers with brands and retailers offering verified price reductions on products approaching their expiry dates to curb inventory waste.",
-        mandate:
-          "Marketplace business modelling, retailer onboarding structure, trust mechanics and commercial launch strategy.",
-        completed: true,
-      },
-      {
-        title: "NewsOnMap",
-        category: "Media & Technology | Spatial Journalism",
-        description:
-          "A digital news discovery platform plotting current reporting directly onto geographic coordinates at the locations where events unfold.",
-        mandate:
-          "Concept architecture, geo-indexed publishing system design, user interface framework and commercial positioning.",
-        completed: true,
-      },
-      {
-        title: "NewsPrep",
-        category: "Education & AI | Test Preparation",
-        description:
-          "An AI-enabled current-affairs examination preparation platform integrating multi-perspective briefings, structured debates and guided practice for news-intensive assessments.",
-        mandate:
-          "Curriculum AI integration, structured practice architecture, student UX design and go-to-market positioning.",
-        completed: true,
-      },
-      {
-        title: "NewsTech",
-        category: "Software & AI | Media Infrastructure",
-        description:
-          "An AI-enabled operational software suite built specifically for newspapers and media organisations to streamline newsroom workflows and editorial output.",
-        mandate:
-          "Newsroom workflow assessment, AI toolset architecture, enterprise product positioning and B2B commercial strategy.",
-        completed: true,
-      },
-      {
-        title: "OarWars",
-        category: "Sports & Entertainment | Competitive Formats",
-        description:
-          "An original competitive boat-based sport formulated from the ground up to bring structured competition formats and spectator appeal to water sports.",
-        mandate:
-          "Sporting format design, competition ruleset architecture, brand creation and commercial property strategy.",
-        completed: true,
-      },
-      {
-        title: "OpsOnMap",
-        category: "Technology | Field Operations",
-        description:
-          "A real-time geospatial operations dashboard giving businesses live visibility into field staff positioning and active operational issues across territories.",
-        mandate:
-          "Operational tracking architecture, live telemetry dashboard design and B2B SaaS commercial positioning.",
-        completed: true,
-      },
-      {
-        title: "PersAnalytics",
-        category: "Technology | Assessment Platforms",
+        title: "Personality Analytics Platform",
+        category: "Technology | Assessment Platforms | India",
         description:
           "A unified personality analytics platform consolidating established global assessment frameworks across personal discovery, organisational evaluation and clinical practice.",
         mandate:
@@ -420,80 +195,53 @@ export const WORK_SECTIONS: WorkSection[] = [
         completed: true,
       },
       {
-        title: "Petrichor XP",
-        category: "Community & Lifestyle | Experiential Commerce",
+        title: "Plant-Based Chicken Alternative",
+        category: "Food & Beverage | Consumer Products | India",
         description:
-          "A curated experiential platform offering ticketed hands-on recreational workshops and guided group activities.",
+          "A plant-based chicken alternative concept developed around breadfruit as a primary culinary base.",
         mandate:
-          "Concept architecture, workshop curation model, ticketing platform design and consumer brand positioning.",
+          "Product formulation exploration, consumer positioning, commercial feasibility assessment and evaluation of market opportunities.",
         completed: true,
       },
       {
-        title: "PingTales",
-        category: "Media & Entertainment | Mobile Storytelling",
+        title: "Private Retreat to Hospitality Asset",
+        category: "Real Estate | Hospitality | India",
         description:
-          "A mobile storytelling application structured around text and chat-style conversational narratives, combining catalogue-led discovery with creator publishing tools.",
+          "A privately maintained getaway property in Kerala evaluated for commercial conversion.",
         mandate:
-          "Chat-narrative format design, content discovery architecture, creator workflow specification and brand positioning.",
+          "Transformation into a commercially viable hospitality asset through repositioning, experience development and commercial strategy.",
         completed: true,
       },
       {
-        title: "Qatha",
-        category: "Media & Entertainment | Interactive Fiction",
+        title: "Probiotic Beverage",
+        category: "Food & Beverage | Consumer Products | India",
         description:
-          "An interactive multi-format storytelling platform combining chat threads, visual imagery, audio, video, games, quizzes and real-world challenges for creators and readers.",
+          "A fermented, tepache-inspired probiotic beverage proposition designed for the contemporary functional beverage market.",
         mandate:
-          "Interactive story engine concept, multi-media format architecture, creator tooling strategy and brand identity.",
+          "Product conceptualisation and commercial positioning aligned with contemporary consumer channels.",
         completed: true,
       },
       {
-        title: "Qoupled",
-        category: "Community & AI | Matchmaking Platforms",
+        title: "Restaurant Development",
+        category: "Food & Beverage | India",
         description:
-          "A matrimony, matchmaking and dating platform centred on personality compatibility and shared interests, supported throughout by an integrated AI companion.",
+          "A new restaurant business initiative established for the hospitality market in Kerala, India.",
         mandate:
-          "Compatibility matching architecture, AI companion workflow design, trust framework and brand positioning.",
+          "Development of the restaurant proposition encompassing commercial feasibility, concept development, positioning, brand development, business modelling and launch planning.",
         completed: true,
       },
       {
-        title: "Roice Manta / W-I-G Craft",
-        category: "Engineering | Aerospace & Marine Mobility",
+        title: "Rowing Competition",
+        category: "Sports & Entertainment | Competitive Formats | India",
         description:
-          "A wing-in-ground-effect craft engineering initiative formulated for both military and personal or manned transport applications.",
+          "An original competitive boat-based sport formulated from the ground up to bring structured competition formats and spectator appeal to water sports.",
         mandate:
-          "Technical concept positioning, dual-use market evaluation, programme architecture and commercialisation strategy.",
+          "Sporting format design, competition ruleset architecture, brand creation and commercial property strategy.",
         completed: true,
       },
       {
-        title: "Roice Ratings",
-        category: "Research & Advisory | Institutional Benchmarks",
-        description:
-          "A proprietary institutional ratings and benchmarking system producing hotel compatibility scores, tourism viability indices and language power rankings.",
-        mandate:
-          "Evaluation methodology architecture, scoring framework design, institutional positioning and governance model.",
-        completed: true,
-      },
-      {
-        title: "SalesOnMap",
-        category: "Technology | Commercial Territory Intelligence",
-        description:
-          "A real-time geospatial sales intelligence dashboard mapping prospective customer locations to turn fragmented lead lists into visual field territories.",
-        mandate:
-          "Spatial CRM workflow design, territory mapping architecture and B2B sales enablement positioning.",
-        completed: true,
-      },
-      {
-        title: "Silent Prayer",
-        category: "Community & AI | Devotional Platforms",
-        description:
-          "A spiritual and religious application pairing map-based discovery of places of worship with an AI prayer companion providing structured guidance and digital pooja support.",
-        mandate:
-          "Product architecture, location directory design, conversational devotional workflow and brand identity.",
-        completed: true,
-      },
-      {
-        title: "SpellBee",
-        category: "Education & Community | Competition Platforms",
+        title: "Spelling Bee",
+        category: "Education & Community | Competition Platforms | India",
         description:
           "An institutional spelling competition platform designed for schools to organise, administer and run structured academic spelling programmes.",
         mandate:
@@ -501,93 +249,30 @@ export const WORK_SECTIONS: WorkSection[] = [
         completed: true,
       },
       {
-        title: "Strobilanthes",
-        category: "Healthcare | Botanical Formulations",
+        title: "Track and Field Competition",
+        category: "Sports & Athletics | Competition Formats | India",
         description:
-          "An herbal topical concentrate derived from the Strobilanthes alternata plant, developed around traditional botanical practices supporting natural wound care.",
+          "A reimagined track and field competition proposition formulated to introduce updated event formats and heightened spectator engagement to traditional athletics.",
         mandate:
-          "Formulation positioning, brand identity, packaging strategy and consumer wellness commercialisation planning.",
+          "Competition format architecture, brand positioning, event proposition design and stakeholder engagement strategy.",
         completed: true,
       },
       {
-        title: "Tenman App",
-        category: "Real Estate & Proptech | Tenancy Management",
+        title: "Water Purification & Commercialisation",
+        category: "Real Estate | Water & Utilities | India",
         description:
-          "A landlord-and-tenant management application implementing a mandatory double-approval transaction system designed to safeguard transparency across rental operations.",
+          "A low-lying real estate property in Kerala possessing abundant water resources that was unsuitable for conventional real estate development.",
         mandate:
-          "Dual-approval transaction architecture, tenancy workflow design, product UI specification and positioning.",
+          "Identification of an alternative commercial use through evaluation of water resources and development of a water purification and commercial distribution business proposition.",
         completed: true,
       },
       {
-        title: "Tepache",
-        category: "Food & Beverage | Craft Beverages",
-        description:
-          "A fermented pineapple-based beverage enterprise adapting a traditional botanical fermentation craft for contemporary packaged retail.",
-        mandate:
-          "Product conceptualisation, fermentation positioning, brand creation, packaging strategy and retail go-to-market plan.",
-        completed: true,
-      },
-      {
-        title: "Tritwa Trikes",
-        category: "Mobility | Three-Wheeler Engineering",
-        description:
-          "An electric and non-electric three-wheeler mobility company developed around the reverse-trike chassis format for efficient personal transport.",
-        mandate:
-          "Vehicle concept positioning, brand architecture, industrial design direction and personal mobility strategy.",
-        completed: true,
-      },
-      {
-        title: "WomSafe",
-        category: "Community | Personal Safety",
+        title: "Women Safety",
+        category: "Community | Personal Safety | India",
         description:
           "A scheduled check-in safety application for women, children and individual users featuring dual safe and silent distress PIN verification during timed check-ins.",
         mandate:
           "Safety check-in workflow architecture, dual-PIN escalation logic, mobile experience design and brand positioning.",
-        completed: true,
-      },
-      {
-        title: "Wowfy Social / ChallengesOnMap",
-        category: "Media & Engagement | Challenge Platforms",
-        description:
-          "A challenge-driven audience engagement platform enabling brands and public figures to connect with followers through participatory interactive challenges.",
-        mandate:
-          "Engagement mechanic architecture, spatial challenge format design, brand identity and partner positioning.",
-        completed: true,
-      },
-      {
-        title: "Wowffice",
-        category: "Enterprise Culture | Team Engagement",
-        description:
-          "A workplace engagement platform structured around lightweight interactive team challenges designed to strengthen internal connection and participation.",
-        mandate:
-          "Corporate challenge framework design, engagement product architecture and B2B enterprise positioning.",
-        completed: true,
-      },
-      {
-        title: "WowSchool",
-        category: "Education & Community | Student Engagement",
-        description:
-          "A campus engagement platform built around structured interactive challenges to boost student spirit and institutional participation.",
-        mandate:
-          "Campus challenge architecture, student participation workflow design and educational sector positioning.",
-        completed: true,
-      },
-      {
-        title: "Wowgage",
-        category: "Hospitality & Retail | Guest Engagement",
-        description:
-          "A short-cycle interactive challenge platform engineered for hotels, restaurants and venues to run time-bound guest participation campaigns.",
-        mandate:
-          "Campaign template design, venue deployment workflow, hospitality UX specification and positioning.",
-        completed: true,
-      },
-      {
-        title: "Xertify",
-        category: "Education & AI | Credentialing Platforms",
-        description:
-          "An AI-enabled self-testing and credentialing platform allowing learners to validate subject-matter knowledge across mainstream and niche disciplines.",
-        mandate:
-          "Adaptive assessment architecture, verification workflow design, platform identity and commercial positioning.",
         completed: true,
       },
     ],
@@ -595,7 +280,7 @@ export const WORK_SECTIONS: WorkSection[] = [
   {
     id: "independent",
     anchor: "independent-mandates",
-    heading: "Independent Mandate",
+    heading: "Independent Mandates",
     href: "/our-work/independent-mandate",
     intro:
       "A selection of independently originated projects undertaken by ByRoice across industries.",

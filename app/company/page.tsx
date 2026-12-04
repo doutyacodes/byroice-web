@@ -39,7 +39,6 @@ export default function CompanyPage() {
           subtitle={hero.subtitle}
           image={hero.image}
           imageAlt={hero.imageAlt}
-          actions={hero.actions}
         />
 
         {/* 2. Our Intellectual Advantage — Knowledge Without Industry Boundaries (Black) */}

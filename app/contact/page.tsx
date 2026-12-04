@@ -26,10 +26,6 @@ export default function ContactPage() {
           subtitle="Connect with ByRoice to discuss new mandates, asset opportunities, research collaborations or strategic partnerships."
           image={CONTACT_DETAILS.heroImage}
           imageAlt={CONTACT_DETAILS.heroImageAlt}
-          actions={[
-            { label: "Send a Message", href: "#contact", variant: "primary" },
-            { label: "About ByRoice", href: "/company", variant: "secondary" },
-          ]}
         />
 
         <ContactForm />

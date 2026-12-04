@@ -10,7 +10,6 @@ import { pageThemeStyle } from "@/lib/theme";
 /** The page for one group of mandates, listed under "Our Work" in the menus. */
 export default function MandatePage({ sectionId }: { sectionId: MandateGroupId }) {
   const section = getWorkSection(sectionId);
-  const other = getWorkSection(sectionId === "client" ? "independent" : "client");
 
   return (
     <div
@@ -26,14 +25,6 @@ export default function MandatePage({ sectionId }: { sectionId: MandateGroupId }
           subtitle={section.intro}
           image={section.hero.image}
           imageAlt={section.hero.imageAlt}
-          actions={
-            sectionId === "client"
-              ? undefined
-              : [
-                  { label: "Explore Mandates", href: "#mandates", variant: "primary" },
-                  { label: other.heading, href: other.href, variant: "secondary" },
-                ]
-          }
         />
 
         <WorkShowcase sectionId={sectionId} />

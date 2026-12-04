@@ -34,10 +34,6 @@ export default function PublicationsPage() {
           subtitle={hero.subtitle}
           image={hero.image}
           imageAlt={hero.imageAlt}
-          actions={[
-            { label: "View Publications", href: "#publications", variant: "primary" },
-            { label: "Explore Frameworks", href: "/research/frameworks", variant: "secondary" },
-          ]}
         />
 
         {/* 2. Research & Inquiry (Black) */}

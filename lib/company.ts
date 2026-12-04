@@ -8,7 +8,21 @@ export const CONTACT_DETAILS = {
     "Bengaluru, Karnataka",
     "India – 560067",
   ],
-  email: "contact@byroice.com",
+  emails: [
+    {
+      address: "business@byroice.com",
+      description:
+        "All commercial enquiries, client mandates, investments, acquisitions and partnerships",
+    },
+    {
+      address: "careers@byroice.com",
+      description: "Recruitment and internships",
+    },
+    {
+      address: "contact@byroice.com",
+      description: "General and non-commercial enquiries",
+    },
+  ],
   phones: ["+91 8921600800", "+91 9633738938"],
   heroImage: unsplash("photo-1519389950473-47ba0277781c"),
   heroImageAlt: "Contemporary architectural workspace representing ByRoice client engagement",
@@ -24,10 +38,6 @@ export const ABOUT_PAGE = {
       "ByRoice is an independent multidisciplinary firm defined by intellectual curiosity, cross-industry thinking, uncompromising integrity and a relentless drive to explore and realise commercial potential.",
     image: unsplash("photo-1497215728101-856f4ea42174"),
     imageAlt: "Modern architectural workspace reflecting multidisciplinary commercial curiosity",
-    actions: [
-      { label: "Discover Our Approach", href: "/company/approach", variant: "primary" as const },
-      { label: "Contact Us", href: "/contact", variant: "secondary" as const },
-    ],
   },
   advantage: {
     eyebrow: "Our Intellectual Advantage",
@@ -129,10 +139,6 @@ export const APPROACH_PAGE = {
       "Independent assessment, informed strategy and disciplined execution, supported by enduring relationships, discretion and accountability.",
     image: unsplash("photo-1542621334-a254cf47733d"),
     imageAlt: "Architect’s plans and a pencil representing structured, disciplined planning",
-    actions: [
-      { label: "Discuss a Mandate", href: "/contact", variant: "primary" as const },
-      { label: "About ByRoice", href: "/company", variant: "secondary" as const },
-    ],
   },
   methodology: {
     eyebrow: "Our Methodology",
@@ -285,18 +291,14 @@ export const LEADERSHIP_PAGE = {
       "Independent thinkers, multidisciplinary professionals and specialist practitioners brought together by a shared commitment to intellectual curiosity, integrity and commercial excellence.",
     image: unsplash("photo-1431540015161-0bf868a2d407"),
     imageAlt: "Sunlit boardroom table and chairs representing ByRoice leadership",
-    actions: [
-      { label: "Explore Careers", href: "/careers", variant: "primary" as const },
-      { label: "About ByRoice", href: "/company", variant: "secondary" as const },
-    ],
   },
   founder: {
     eyebrow: "Founder & Leadership",
     name: "Kiran Roice",
     role: "Founder & Chief Venture Architect",
     recognitions: [
-      "UNCTAD Empretec (2016)",
-      "The Times of India–Maruti Suzuki Think Big (2012)",
+      { year: "2016", title: "UNCTAD Empretec" },
+      { year: "2012", title: "The Times of India–Maruti Suzuki Think Big" },
     ],
     paragraphs: [
       "Kiran Roice is an author, entrepreneur, researcher and venture architect with a multidisciplinary background spanning business development, technology, commercial strategy and venture creation.",
@@ -308,6 +310,7 @@ export const LEADERSHIP_PAGE = {
     ],
     researchLink: { label: "Explore Research", href: "/research/publications" },
     linkedInLabel: "LinkedIn",
+    linkedInHref: "https://www.linkedin.com/in/kiranroice/",
   },
   team: {
     eyebrow: "Our Team",
