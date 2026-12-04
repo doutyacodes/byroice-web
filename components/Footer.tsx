@@ -70,7 +70,7 @@ export default function Footer() {
                 className="h-8 w-auto"
               />
               <p className="mt-3 text-sm text-black/70">
-                From Concept to Company. For Our Clients. For Ourselves.
+                Independent thinking. Relentless execution.
               </p>
             </div>
 

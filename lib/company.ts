@@ -9,7 +9,7 @@ export const CONTACT_DETAILS = {
     "India – 560067",
   ],
   email: "contact@byroice.com",
-  phones: ["8921600800", "9633738938"],
+  phones: ["+91 8921600800", "+91 9633738938"],
   heroImage: unsplash("photo-1519389950473-47ba0277781c"),
   heroImageAlt: "Contemporary architectural workspace representing ByRoice client engagement",
 };

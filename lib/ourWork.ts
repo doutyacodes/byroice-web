@@ -41,7 +41,7 @@ export const WORK_SECTIONS: WorkSection[] = [
   {
     id: "client",
     anchor: "client-mandates",
-    heading: "Client Mandate",
+    heading: "Client Mandates",
     href: "/our-work/client-mandate",
     intro:
       "A selection of client-commissioned mandates undertaken by ByRoice across industries. Certain project identities remain undisclosed due to commercial confidentiality.",
@@ -613,7 +613,7 @@ export const WORK_SECTIONS: WorkSection[] = [
           "Proprietary venture origination, product architecture, brand identity and software platform development.",
         logo: "/assets/logos/zuppgate.png",
         logoTheme: "dark",
-        website: "https://knockster-website.vercel.app/",
+        website: "https://www.zuppgate.com/",
       },
       {
         title: "Zuppdate",
@@ -645,7 +645,7 @@ export const WORK_SECTIONS: WorkSection[] = [
         mandate:
           "Proprietary venture architecture covering competition formats, brand identity and multi-format engagement development.",
         logo: "/assets/logos/keekkoo.png",
-        logoTheme: "light",
+        logoTheme: "dark",
         website: "https://www.keekkoo.com/",
       },
     ],

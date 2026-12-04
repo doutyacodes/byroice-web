@@ -26,10 +26,14 @@ export default function MandatePage({ sectionId }: { sectionId: MandateGroupId }
           subtitle={section.intro}
           image={section.hero.image}
           imageAlt={section.hero.imageAlt}
-          actions={[
-            { label: "Explore Mandates", href: "#mandates", variant: "primary" },
-            { label: other.heading, href: other.href, variant: "secondary" },
-          ]}
+          actions={
+            sectionId === "client"
+              ? undefined
+              : [
+                  { label: "Explore Mandates", href: "#mandates", variant: "primary" },
+                  { label: other.heading, href: other.href, variant: "secondary" },
+                ]
+          }
         />
 
         <WorkShowcase sectionId={sectionId} />

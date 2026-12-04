@@ -96,7 +96,7 @@ export default function ContactForm() {
                     {CONTACT_DETAILS.phones.map((phone) => (
                       <a
                         key={phone}
-                        href={`tel:${phone}`}
+                        href={`tel:${phone.replace(/\s+/g, "")}`}
                         className="w-fit font-mono text-base text-white/90 underline-offset-4 transition-colors hover:text-accent hover:underline"
                       >
                         {phone}
