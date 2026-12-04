@@ -115,20 +115,20 @@ export const WORK_SECTIONS: WorkSection[] = [
       },
       {
         title: "Heritage Audio Brand",
-        category: "Consumer Electronics | Luxury Audio | Europe",
+        category: "Premium Audio | Consumer Electronics | Europe",
         description:
-          "A historic European audio brand positioned for contemporary revival within the premium electronics market.",
+          "The strategic repositioning of a heritage Anglo-German audio business into an independent premium audio brand, carrying forward its established legacy while defining a distinct identity for the contemporary market.",
         mandate:
-          "Heritage research, brand architecture, product strategy and commercial repositioning.",
+          "Brand separation strategy, heritage research, brand architecture, identity development and premium market positioning.",
         completed: true,
       },
       {
         title: "Heritage Industrial Engineering Brand",
-        category: "Industrial Engineering | Manufacturing | Industrial Solutions",
+        category: "Industrial Engineering | Manufacturing | Europe",
         description:
-          "An established industrial engineering brand focused on delivering engineering expertise and industrial solutions, positioned for a contemporary market presence.",
+          "The strategic transition of a legacy Anglo-German industrial engineering business into an independent company, establishing a distinct corporate identity while preserving its industrial heritage and engineering legacy.",
         mandate:
-          "Brand research, identity development, strategic positioning and commercial brand refinement.",
+          "Corporate brand separation, heritage positioning, brand architecture, identity development and independent market positioning.",
         completed: true,
       },
       {
