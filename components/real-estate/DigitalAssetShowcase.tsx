@@ -2,18 +2,9 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  Activity,
-  BellRing,
-  Building2,
-  FileText,
-  KeyRound,
-  MapPin,
-  Sparkles,
-  Zap,
-} from "lucide-react";
+import { ExternalLink, KeyRound, MapPin, ShieldCheck, Users } from "lucide-react";
 
-type DemoTabId = "mapping" | "leases" | "operations" | "analytics";
+type DemoTabId = "mapping" | "opsonmap" | "zuppgate";
 
 interface DemoTab {
   id: DemoTabId;
@@ -30,22 +21,16 @@ const DEMO_TABS: DemoTab[] = [
     caption: "Spatial inventory & utilisation layers",
   },
   {
-    id: "leases",
+    id: "opsonmap",
     index: "02",
-    label: "Lease & Alerts",
-    caption: "Contract tracking & expiry monitoring",
+    label: "OpsOnMap",
+    caption: "Live field operations & issue monitoring",
   },
   {
-    id: "operations",
+    id: "zuppgate",
     index: "03",
-    label: "Access & Community",
-    caption: "Occupancy, gates & service coordination",
-  },
-  {
-    id: "analytics",
-    index: "04",
-    label: "Energy & AI",
-    caption: "Resource telemetry & performance insights",
+    label: "Zuppgate",
+    caption: "Digital access & visitor management",
   },
 ];
 
@@ -92,63 +77,169 @@ const MAP_ZONES = [
   },
 ];
 
-const SAMPLE_LEASES = [
+const OPS_PINS = [
   {
-    unit: "Atrium Pavilion A-04",
-    category: "Specialty F&B",
-    expiry: "45 Days",
-    state: "alert",
-    action: "Renewal terms under review",
+    id: "ops-1",
+    code: "OPS-01",
+    zone: "North Concourse",
+    staff: "Facility Engineering Unit · 2 On-Site",
+    issue: "Chiller Plant Preventive Check",
+    status: "In Progress",
+    kind: "issue" as const,
+    x: 26,
+    y: 28,
   },
   {
-    unit: "Tower Floor 06–07",
-    category: "GCC Workspace",
-    expiry: "34 Months",
-    state: "active",
-    action: "Escalation schedule active",
+    id: "ops-2",
+    code: "OPS-02",
+    zone: "East Commercial Block",
+    staff: "Field Supervisor · Floor 04",
+    issue: "Routine Floor Walkthrough Complete",
+    status: "Verified",
+    kind: "active" as const,
+    x: 68,
+    y: 32,
   },
   {
-    unit: "South Plaza Kiosk Band",
-    category: "Outdoor Concession",
-    expiry: "18 Days",
-    state: "alert",
-    action: "Expiry alert triggered",
+    id: "ops-3",
+    code: "OPS-03",
+    zone: "Service & Utility Core",
+    staff: "Electrical Response Team · Assigned",
+    issue: "Backup Breaker Inspection",
+    status: "Open Issue",
+    kind: "issue" as const,
+    x: 44,
+    y: 58,
   },
   {
-    unit: "Logistics Annex B-02",
-    category: "Urban Fulfilment",
-    expiry: "22 Months",
-    state: "active",
-    action: "Fit-out & SLA compliant",
-  },
-];
-
-const BUILDING_LAYERS = [
-  {
-    name: "Retail & Public Concourse",
-    occupancy: "92%",
-    gates: "14 / 14 Access Points Online",
-    requests: "3 Active Vendor Tickets",
-    community: "Weekend Pop-up Market Scheduled",
-  },
-  {
-    name: "Commercial & Workspace Floors",
-    occupancy: "86%",
-    gates: "Biometric & QR Turnstiles Active",
-    requests: "1 Preventive HVAC Check",
-    community: "Tenant Portal Onboarding Live",
-  },
-  {
-    name: "Parking & Service Bays",
-    occupancy: "74%",
-    gates: "ANPR Barrier Integration Online",
-    requests: "0 Open Maintenance Alerts",
-    community: "Dynamic Tariff Window Enabled",
+    id: "ops-4",
+    code: "OPS-04",
+    zone: "South Parking & Bays",
+    staff: "Site Operations Officer · Patrol",
+    issue: "Loading Bay Signage & Clearance",
+    status: "Verified",
+    kind: "active" as const,
+    x: 74,
+    y: 74,
   },
 ];
 
-const ENERGY_SERIES = [38, 44, 41, 52, 49, 64, 71, 68, 79, 84, 82, 91];
-const YIELD_SERIES = [42, 45, 50, 48, 57, 61, 65, 70, 74, 78, 83, 88];
+const ZUPPGATE_GATES = [
+  {
+    name: "Residential Communities",
+    verification: "Resident Approval + QR Visitor Pass",
+    accessFlow: "Pre-authorised guests, deliveries & domestic staff verification",
+    gates: "Perimeter Gates & Tower Lobbies Synchronised",
+    securityMode: "Community Security Policy Active",
+  },
+  {
+    name: "Commercial Establishments",
+    verification: "Host-Confirmed Digital Check-In",
+    accessFlow: "Multi-tenant visitor badge issuance & turnstile integration",
+    gates: "Main Reception & Lift Banks Connected",
+    securityMode: "Enterprise Access Logging Live",
+  },
+  {
+    name: "Tech & Business Parks",
+    verification: "Multi-Layer Credentialing",
+    accessFlow: "Vehicle, contractor & zone-restricted personnel screening",
+    gates: "Entry Checkpoints & Building Cores Active",
+    securityMode: "Strict Zone Clearance Enforced",
+  },
+];
+
+interface SpatialRect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  rx: number;
+  accent?: boolean;
+}
+
+const ASSET_MAP_RECTS: SpatialRect[] = [
+  { x: 24, y: 24, width: 140, height: 84, rx: 10 },
+  { x: 196, y: 24, width: 176, height: 84, rx: 10 },
+  { x: 92, y: 122, width: 170, height: 72, rx: 14, accent: true },
+  { x: 278, y: 126, width: 94, height: 68, rx: 10 },
+];
+
+const OPS_MAP_RECTS: SpatialRect[] = [
+  { x: 28, y: 22, width: 148, height: 82, rx: 10 },
+  { x: 198, y: 22, width: 174, height: 82, rx: 10 },
+  { x: 76, y: 124, width: 180, height: 72, rx: 12, accent: true },
+  { x: 276, y: 124, width: 96, height: 72, rx: 10 },
+];
+
+function SpatialPinMap<T extends { id: string; code: string; x: number; y: number }>({
+  heading,
+  badge,
+  items,
+  selectedId,
+  onSelect,
+  rects,
+}: {
+  heading: string;
+  badge: string;
+  items: T[];
+  selectedId: string;
+  onSelect: (id: string) => void;
+  rects: SpatialRect[];
+}) {
+  return (
+    <div className="relative min-h-[280px] overflow-hidden rounded-2xl border border-white/10 bg-[#080808] p-5 lg:col-span-7">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-25"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)",
+          backgroundSize: "36px 36px",
+        }}
+      />
+      <div className="relative flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.18em] text-white/45">
+        <span>{heading}</span>
+        <span className="text-accent">{badge}</span>
+      </div>
+
+      <svg viewBox="0 0 400 220" className="relative mt-4 h-52 w-full" aria-hidden="true">
+        {rects.map((rect, index) => (
+          <rect
+            key={index}
+            x={rect.x}
+            y={rect.y}
+            width={rect.width}
+            height={rect.height}
+            rx={rect.rx}
+            fill={rect.accent ? "rgba(var(--accent-rgb), 0.04)" : "rgba(255,255,255,0.03)"}
+            stroke={rect.accent ? "rgba(var(--accent-rgb), 0.28)" : "rgba(255,255,255,0.16)"}
+            strokeDasharray={rect.accent ? "4 4" : undefined}
+          />
+        ))}
+      </svg>
+
+      {items.map((item) => {
+        const isActive = item.id === selectedId;
+        return (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => onSelect(item.id)}
+            style={{ left: `${item.x}%`, top: `${item.y}%` }}
+            className={`absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-all ${
+              isActive
+                ? "z-10 border-accent bg-accent text-black shadow-lg shadow-accent/20"
+                : "border-white/20 bg-black/85 text-white/80 hover:border-white/50"
+            }`}
+          >
+            <MapPin className="h-3 w-3" />
+            <span>{item.code}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 function AssetMappingDemo() {
   const [selectedId, setSelectedId] = useState(MAP_ZONES[0].id);
@@ -156,50 +247,14 @@ function AssetMappingDemo() {
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <div className="relative min-h-[280px] overflow-hidden rounded-2xl border border-white/10 bg-[#080808] p-5 lg:col-span-7">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 opacity-25"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)",
-            backgroundSize: "36px 36px",
-          }}
-        />
-        <div className="relative flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.18em] text-white/45">
-          <span>Site & Parcel Grid</span>
-          <span className="text-accent">4 Mapped Zones</span>
-        </div>
-
-        {/* Architectural zone outlines */}
-        <svg viewBox="0 0 400 220" className="relative mt-4 h-52 w-full" aria-hidden="true">
-          <rect x="24" y="24" width="140" height="84" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" />
-          <rect x="196" y="24" width="176" height="84" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" />
-          <rect x="92" y="122" width="170" height="72" rx="14" fill="rgba(var(--accent-rgb), 0.04)" stroke="rgba(var(--accent-rgb), 0.28)" strokeDasharray="4 4" />
-          <rect x="278" y="126" width="94" height="68" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" />
-        </svg>
-
-        {/* Interactive pins */}
-        {MAP_ZONES.map((zone) => {
-          const isActive = zone.id === selected.id;
-          return (
-            <button
-              key={zone.id}
-              type="button"
-              onClick={() => setSelectedId(zone.id)}
-              style={{ left: `${zone.x}%`, top: `${zone.y}%` }}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-all ${
-                isActive
-                  ? "z-10 border-accent bg-accent text-black shadow-lg shadow-accent/20"
-                  : "border-white/20 bg-black/85 text-white/80 hover:border-white/50"
-              }`}
-            >
-              <MapPin className="h-3 w-3" />
-              <span>{zone.code}</span>
-            </button>
-          );
-        })}
-      </div>
+      <SpatialPinMap
+        heading="Site & Parcel Grid"
+        badge="4 Mapped Zones"
+        items={MAP_ZONES}
+        selectedId={selected.id}
+        onSelect={setSelectedId}
+        rects={ASSET_MAP_RECTS}
+      />
 
       <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-6 lg:col-span-5">
         <div>
@@ -242,16 +297,18 @@ function AssetMappingDemo() {
   );
 }
 
-function LeaseAlertsDemo() {
-  const [filter, setFilter] = useState<"all" | "alert">("all");
-  const visible = filter === "all" ? SAMPLE_LEASES : SAMPLE_LEASES.filter((l) => l.state === "alert");
+function OpsOnMapDemo() {
+  const [selectedId, setSelectedId] = useState(OPS_PINS[0].id);
+  const [filter, setFilter] = useState<"all" | "issue">("all");
+  const visible = filter === "all" ? OPS_PINS : OPS_PINS.filter((pin) => pin.kind === "issue");
+  const selected = visible.find((p) => p.id === selectedId) ?? visible[0];
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-white/55">
-          <FileText className="h-4 w-4 text-accent" />
-          <span>Lease, Concession & Renewal Registry</span>
+          <MapPin className="h-4 w-4 text-accent" />
+          <span>OpsOnMap · Live Field Staff & Issue Board</span>
         </div>
         <div className="flex gap-2">
           <button
@@ -261,180 +318,136 @@ function LeaseAlertsDemo() {
               filter === "all" ? "bg-accent text-black" : "border border-white/15 text-white/70 hover:text-white"
             }`}
           >
-            All Contracts
+            All Activity
           </button>
           <button
             type="button"
-            onClick={() => setFilter("alert")}
+            onClick={() => setFilter("issue")}
             className={`rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors ${
-              filter === "alert" ? "bg-accent text-black" : "border border-white/15 text-white/70 hover:text-white"
+              filter === "issue" ? "bg-accent text-black" : "border border-white/15 text-white/70 hover:text-white"
             }`}
           >
-            Expiry Alerts
+            Open Issues
           </button>
         </div>
       </div>
 
-      <div className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#080808]">
-        {visible.map((row) => (
-          <div
-            key={row.unit}
-            className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-12 sm:items-center"
-          >
-            <div className="sm:col-span-4">
-              <p className="text-sm font-medium text-white">{row.unit}</p>
-              <p className="text-xs text-white/50">{row.category}</p>
-            </div>
-            <div className="sm:col-span-3">
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] ${
-                  row.state === "alert"
-                    ? "bg-accent/15 text-accent"
-                    : "bg-white/10 text-white/75"
-                }`}
-              >
-                <BellRing className="h-3 w-3" />
-                {row.expiry}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <SpatialPinMap
+          heading="Territory Field Map"
+          badge={`${visible.length} Active Pins`}
+          items={visible}
+          selectedId={selected.id}
+          onSelect={setSelectedId}
+          rects={OPS_MAP_RECTS}
+        />
+
+        <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-6 lg:col-span-5">
+          <div>
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-xs font-semibold text-accent">{selected.code}</span>
+              <span className="rounded-full border border-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white/70">
+                {selected.status}
               </span>
             </div>
-            <p className="text-xs text-white/65 sm:col-span-5 sm:text-right">{row.action}</p>
+            <h4 className="mt-4 text-xl font-light uppercase tracking-[0.04em] text-white">
+              {selected.zone}
+            </h4>
+            <p className="mt-2 text-sm text-white/80">{selected.issue}</p>
+            <p className="mt-3 text-xs text-white/55">{selected.staff}</p>
           </div>
-        ))}
+
+          <div className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-5">
+            {visible.map((pin) => (
+              <button
+                key={pin.id}
+                type="button"
+                onClick={() => setSelectedId(pin.id)}
+                className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
+                  pin.id === selected.id
+                    ? "bg-white text-black"
+                    : "border border-white/15 text-white/60 hover:text-white"
+                }`}
+              >
+                {pin.code}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );
 }
 
-function OperationsAccessDemo() {
+function ZuppgateDemo() {
   const [layerIdx, setLayerIdx] = useState(0);
-  const layer = BUILDING_LAYERS[layerIdx];
+  const layer = ZUPPGATE_GATES[layerIdx];
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <div className="flex flex-col gap-2.5 lg:col-span-5">
-        {BUILDING_LAYERS.map((item, idx) => (
-          <button
-            key={item.name}
-            type="button"
-            onClick={() => setLayerIdx(idx)}
-            className={`rounded-2xl border p-4 text-left transition-colors ${
-              idx === layerIdx
-                ? "border-accent/60 bg-accent/10 text-white"
-                : "border-white/10 bg-[#080808] text-white/65 hover:border-white/25 hover:text-white"
-            }`}
-          >
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">
-              Layer 0{idx + 1}
-            </p>
-            <p className="mt-1.5 text-sm font-medium">{item.name}</p>
-          </button>
-        ))}
+      <div className="flex flex-col justify-between gap-4 lg:col-span-5">
+        <div className="flex flex-col gap-2.5">
+          {ZUPPGATE_GATES.map((item, idx) => (
+            <button
+              key={item.name}
+              type="button"
+              onClick={() => setLayerIdx(idx)}
+              className={`rounded-2xl border p-4 text-left transition-colors ${
+                idx === layerIdx
+                  ? "border-accent/60 bg-accent/10 text-white"
+                  : "border-white/10 bg-[#080808] text-white/65 hover:border-white/25 hover:text-white"
+              }`}
+            >
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">
+                Deployment 0{idx + 1}
+              </p>
+              <p className="mt-1.5 text-sm font-medium">{item.name}</p>
+            </button>
+          ))}
+        </div>
+
+        <a
+          href="https://www.zuppgate.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex w-fit items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white/80 transition-colors hover:text-accent"
+        >
+          <span>Visit zuppgate.com</span>
+          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
       </div>
 
       <div className="grid grid-cols-1 gap-4 rounded-2xl border border-white/10 bg-[#080808] p-6 sm:grid-cols-2 lg:col-span-7">
         <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
           <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-white/45">
-            <Building2 className="h-3.5 w-3.5 text-accent" />
-            <span>Occupancy</span>
+            <KeyRound className="h-3.5 w-3.5 text-accent" />
+            <span>Verification Layer</span>
           </div>
-          <p className="mt-3 text-3xl font-extralight text-white">{layer.occupancy}</p>
+          <p className="mt-3 text-sm leading-relaxed text-white/90">{layer.verification}</p>
         </div>
 
         <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
           <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-white/45">
-            <KeyRound className="h-3.5 w-3.5 text-accent" />
-            <span>Access Control</span>
+            <Users className="h-3.5 w-3.5 text-accent" />
+            <span>Visitor & Entry Flow</span>
+          </div>
+          <p className="mt-3 text-sm leading-relaxed text-white/80">{layer.accessFlow}</p>
+        </div>
+
+        <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
+          <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-white/45">
+            <MapPin className="h-3.5 w-3.5 text-accent" />
+            <span>Checkpoint Coverage</span>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-white/80">{layer.gates}</p>
         </div>
 
         <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
           <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-white/45">
-            <Activity className="h-3.5 w-3.5 text-accent" />
-            <span>Service Queue</span>
+            <ShieldCheck className="h-3.5 w-3.5 text-accent" />
+            <span>Access Governance</span>
           </div>
-          <p className="mt-3 text-sm leading-relaxed text-white/80">{layer.requests}</p>
-        </div>
-
-        <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
-          <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-white/45">
-            <Sparkles className="h-3.5 w-3.5 text-accent" />
-            <span>Community & Activation</span>
-          </div>
-          <p className="mt-3 text-sm leading-relaxed text-white/80">{layer.community}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function EnergyAnalyticsDemo() {
-  const [mode, setMode] = useState<"energy" | "yield">("energy");
-  const series = mode === "energy" ? ENERGY_SERIES : YIELD_SERIES;
-
-  return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-white/55">
-          <Zap className="h-4 w-4 text-accent" />
-          <span>
-            {mode === "energy"
-              ? "Energy & Resource Utilisation Telemetry"
-              : "Commercial Yield & AI Insights"}
-          </span>
-        </div>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => setMode("energy")}
-            className={`rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors ${
-              mode === "energy" ? "bg-accent text-black" : "border border-white/15 text-white/70 hover:text-white"
-            }`}
-          >
-            Energy Systems
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode("yield")}
-            className={`rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors ${
-              mode === "yield" ? "bg-accent text-black" : "border border-white/15 text-white/70 hover:text-white"
-            }`}
-          >
-            AI Performance
-          </button>
-        </div>
-      </div>
-
-      <div className="rounded-2xl border border-white/10 bg-[#080808] p-6">
-        <div className="flex h-36 items-end gap-2 sm:gap-3">
-          {series.map((val, i) => (
-            <div key={i} className="flex h-full flex-1 flex-col items-center gap-2">
-              <div className="flex w-full flex-1 items-end">
-                <motion.div
-                  initial={{ height: 0 }}
-                  animate={{ height: `${val}%` }}
-                  transition={{ duration: 0.45, delay: i * 0.03 }}
-                  className={`w-full rounded-t-md ${
-                    i >= 9 ? "bg-accent" : "bg-white/20"
-                  }`}
-                />
-              </div>
-              <span className="font-mono text-[10px] text-white/40">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-5 flex flex-col gap-2 border-t border-white/10 pt-4 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
-          <span>
-            {mode === "energy"
-              ? "AI Advisory: Shift chillers off-peak and evaluate South Block solar array integration."
-              : "AI Advisory: Re-tier underutilised atrium kiosks ahead of upcoming Q3 renewal cycle."}
-          </span>
-          <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-            Live Telemetry Pattern
-          </span>
+          <p className="mt-3 text-sm leading-relaxed text-white/80">{layer.securityMode}</p>
         </div>
       </div>
     </div>
@@ -442,8 +455,8 @@ function EnergyAnalyticsDemo() {
 }
 
 /**
- * Interactive product demonstration showcase representing ByRoice's
- * Software & AI modules for Real Estate Digital Asset Management.
+ * Interactive product demonstration showcase featuring Asset Mapping,
+ * OpsOnMap, and Zuppgate for Real Estate Digital Asset Management.
  */
 export default function DigitalAssetShowcase() {
   const [activeTab, setActiveTab] = useState<DemoTabId>("mapping");
@@ -466,8 +479,8 @@ export default function DigitalAssetShowcase() {
       {/* Module switcher */}
       <div
         role="tablist"
-        aria-label="Digital asset management product modules"
-        className="grid grid-cols-2 border-b border-white/10 lg:grid-cols-4"
+        aria-label="Digital asset management modules and platforms"
+        className="grid grid-cols-1 border-b border-white/10 sm:grid-cols-3"
       >
         {DEMO_TABS.map((tab) => {
           const isActive = tab.id === activeTab;
@@ -478,7 +491,7 @@ export default function DigitalAssetShowcase() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveTab(tab.id)}
-              className={`relative border-b border-r border-white/10 px-5 py-4 text-left transition-colors last:border-r-0 lg:border-b-0 ${
+              className={`relative border-b border-white/10 px-5 py-4 text-left transition-colors last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0 ${
                 isActive ? "bg-white/[0.06]" : "hover:bg-white/[0.02]"
               }`}
             >
@@ -522,9 +535,8 @@ export default function DigitalAssetShowcase() {
             transition={{ duration: 0.25, ease: "easeOut" }}
           >
             {activeTab === "mapping" && <AssetMappingDemo />}
-            {activeTab === "leases" && <LeaseAlertsDemo />}
-            {activeTab === "operations" && <OperationsAccessDemo />}
-            {activeTab === "analytics" && <EnergyAnalyticsDemo />}
+            {activeTab === "opsonmap" && <OpsOnMapDemo />}
+            {activeTab === "zuppgate" && <ZuppgateDemo />}
           </motion.div>
         </AnimatePresence>
       </div>

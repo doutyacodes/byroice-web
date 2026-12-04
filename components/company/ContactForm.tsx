@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import { Reveal, SectionLabel } from "@/components/gcc/Reveal";
+import { sendContact } from "@/app/actions/sendContact";
 import { CONTACT_DETAILS } from "@/lib/company";
 
 /**
@@ -13,16 +14,35 @@ import { CONTACT_DETAILS } from "@/lib/company";
 export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
     setIsSubmitting(true);
+    setErrorMessage(null);
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1200));
+    try {
+      const result = await sendContact({
+        firstName: String(formData.get("firstName") ?? ""),
+        lastName: String(formData.get("lastName") ?? ""),
+        email: String(formData.get("email") ?? ""),
+        message: String(formData.get("message") ?? ""),
+      });
 
-    setIsSubmitting(false);
-    setIsSuccess(true);
+      if (result.success) {
+        form.reset();
+        setIsSuccess(true);
+      } else {
+        setErrorMessage(result.error ?? "Unable to send your message right now.");
+      }
+    } catch {
+      setErrorMessage("Unable to send your message right now. Please try again later.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -214,6 +234,15 @@ export default function ContactForm() {
                         placeholder="How can we help you?"
                       />
                     </div>
+
+                    {errorMessage && (
+                      <div
+                        role="alert"
+                        className="rounded-2xl border border-red-900/25 bg-red-950/10 px-4 py-3 text-sm font-medium text-red-950"
+                      >
+                        {errorMessage}
+                      </div>
+                    )}
 
                     <div className="pt-2">
                       <button
