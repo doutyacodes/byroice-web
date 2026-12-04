@@ -123,6 +123,15 @@ export const WORK_SECTIONS: WorkSection[] = [
         completed: true,
       },
       {
+        title: "Heritage Industrial Engineering Brand",
+        category: "Industrial Engineering | Manufacturing | Industrial Solutions",
+        description:
+          "An established industrial engineering brand focused on delivering engineering expertise and industrial solutions, positioned for a contemporary market presence.",
+        mandate:
+          "Brand research, identity development, strategic positioning and commercial brand refinement.",
+        completed: true,
+      },
+      {
         title: "Heritage Coffee Brand",
         category: "Food & Beverage | India",
         description:
