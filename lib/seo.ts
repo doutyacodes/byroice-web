@@ -56,42 +56,42 @@ export const PAGE_SEO = {
 
   // Services
   "/services/audit": {
-    title: "Commercial & Organisational Audit Services | ByRoice",
+    title: "Commercial & Organisational Audit Services — ByRoice",
     description:
       "Independent commercial, organisational, market and operational assessments using established methodologies, original research and proprietary frameworks.",
     keywords:
       "Commercial audit, business audit, organisational assessment, market assessment, feasibility study, operational audit, business diagnostics",
   },
   "/services/advisory": {
-    title: "Business & Strategic Advisory Services | ByRoice",
+    title: "Business & Strategic Advisory Services — ByRoice",
     description:
       "Research-led strategic advisory for business growth, diversification, market entry, commercial development, restructuring and investment opportunities.",
     keywords:
       "Business advisory, strategic advisory, management consulting, commercial strategy, growth strategy, business model development",
   },
   "/services/create": {
-    title: "Venture Creation & Business Development | ByRoice",
+    title: "Venture Creation & Business Development — ByRoice",
     description:
       "Conceptualisation, development and launch of new businesses, products, brands, commercial assets and digital ventures.",
     keywords:
       "Venture creation, venture architecture, venture building, business creation, product development, brand development, business launch",
   },
   "/services/transform": {
-    title: "Business Transformation & Turnaround | ByRoice",
+    title: "Business Transformation & Turnaround — ByRoice",
     description:
       "Business transformation, turnaround, repositioning, diversification and operational improvement through informed strategy and disciplined execution.",
     keywords:
       "Business transformation, business turnaround, restructuring, business pivot, diversification, operational improvement, commercial repositioning",
   },
   "/services/revive": {
-    title: "Business, Brand & Commercial Asset Revival | ByRoice",
+    title: "Business, Brand & Commercial Asset Revival — ByRoice",
     description:
       "Revival, reinvention and commercial redevelopment of dormant businesses, heritage brands, discontinued products and defunct commercial assets.",
     keywords:
       "Business revival, brand revival, heritage brands, commercial salvage, dormant businesses, brand reinvention, asset recovery",
   },
   "/services/manage": {
-    title: "Business & Commercial Asset Management | ByRoice",
+    title: "Business & Commercial Asset Management — ByRoice",
     description:
       "Mandate-based management of businesses, portfolio companies, commercial assets and operational functions, focused on performance and value creation.",
     keywords:
@@ -100,28 +100,28 @@ export const PAGE_SEO = {
 
   // Solutions
   "/solutions/real-estate": {
-    title: "Commercial Real Estate & Asset Solutions | ByRoice",
+    title: "Commercial Real Estate & Asset Solutions — ByRoice",
     description:
       "Commercial real estate advisory, tenanting, leasing, asset repositioning, destination activation, acquisitions, monetisation and property management.",
     keywords:
       "Real estate solutions, commercial real estate advisory, tenanting, leasing, asset monetisation, mall management, property management, destination development",
   },
   "/solutions/capital": {
-    title: "Private Capital & Independent Sponsorship | ByRoice",
+    title: "Private Capital & Independent Sponsorship — ByRoice",
     description:
       "Investment research, deal origination, acquisitions, roll-ups, carve-outs, business transformation, portfolio value creation and independent sponsorship.",
     keywords:
       "Private capital, independent sponsor India, independent sponsorship, private equity solutions, deal origination, acquisitions, business consolidation, roll-ups, carve-outs, portfolio value creation",
   },
   "/solutions/software-ai": {
-    title: "Software Development & AI Solutions | ByRoice",
+    title: "Software Development & AI Solutions — ByRoice",
     description:
       "AI audits, technology advisory, custom software development, digital products, process automation, AI implementation and digital transformation.",
     keywords:
       "Software development, artificial intelligence, AI audit, AI consulting, AI implementation, enterprise software, digital transformation, process automation, digital product development",
   },
   "/solutions/gcc": {
-    title: "Global Capability Centre Solutions in India | ByRoice",
+    title: "Global Capability Centre Solutions in India — ByRoice",
     description:
       "Advisory, establishment, cultural integration, management and transformation of Global Capability Centres in India for businesses and investors.",
     keywords:
@@ -130,14 +130,14 @@ export const PAGE_SEO = {
 
   // Research
   "/research/publications": {
-    title: "Original Research & Publications | ByRoice",
+    title: "Original Research & Publications — ByRoice",
     description:
       "Original research publications and working papers exploring commercial, cultural, economic, technological and institutional questions.",
     keywords:
       "ByRoice Research, Kiran Roice, original research, research publications, working papers, Cultural Distance Spectrum, Citizen Attachment Framework",
   },
   "/research/frameworks": {
-    title: "Proprietary Frameworks & Methodologies | ByRoice",
+    title: "Proprietary Frameworks & Methodologies — ByRoice",
     description:
       "Original frameworks and analytical methodologies for commercial strategy, decision-making, innovation, governance and institutional development.",
     keywords:

@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PremiumBackground from "@/components/PremiumBackground";
 import LeadPositions from "@/components/careers/LeadPositions";
 import { pageThemeStyle } from "@/lib/theme";
+
+export const metadata: Metadata = withSocial("/careers/lead", {
+  title: "Lead a ByRoice Business — Careers — ByRoice",
+  description:
+    "Take responsibility for a venture and build it beyond the 0→1 stage. Leadership roles for experienced executives, entrepreneurs and industry professionals.",
+});
 
 export default function LeadCareersPage() {
   return (
