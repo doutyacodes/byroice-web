@@ -462,12 +462,6 @@ export const RE_INTEGRATED = {
       href: "/solutions/gcc",
     },
     {
-      title: "Food & Beverage Solutions",
-      description:
-        "Restaurant concepts, food and beverage destinations, operator identification, commercial development and hospitality-related activation.",
-      href: "/sectors/food-beverage",
-    },
-    {
       // ByRoice Research has no page yet, so this card is not a link.
       title: "ByRoice Research",
       description:

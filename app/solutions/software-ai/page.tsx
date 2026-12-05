@@ -341,11 +341,6 @@ export default function SoftwareAiSolutionsPage() {
                           <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent">
                             {String(index + 1).padStart(2, "0")}
                           </span>
-                          {product.ongoing && (
-                            <span className="rounded-full border border-accent/35 bg-accent/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-accent">
-                              Ongoing
-                            </span>
-                          )}
                         </div>
 
                         {product.logo ? (

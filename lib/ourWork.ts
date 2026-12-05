@@ -342,6 +342,49 @@ export const WORK_SECTIONS: WorkSection[] = [
         logoTheme: "dark",
         website: "https://www.keekkoo.com/",
       },
+      {
+        title: "Zamachar",
+        category: "Media | News | Geospatial Platforms",
+        description:
+          "A map-based news platform that lets readers discover local and global stories by location, with language, country and world views.",
+        mandate:
+          "Proprietary venture origination, brand identity and map-based news platform development.",
+        logo: "/assets/logos/zamachar.png",
+        logoTheme: "dark",
+        website: "https://www.zamachar.com",
+      },
+      {
+        title: "Qatha",
+        category: "Media | Interactive Storytelling",
+        description:
+          "An interactive storytelling platform where stories go beyond text, combining chats, images, audio, video, games, quizzes and real-world challenges for creators and audiences alike.",
+        mandate:
+          "Proprietary venture origination, product architecture, brand identity and platform development.",
+        logo: "/assets/logos/qatha.png",
+        logoTheme: "dark",
+      },
+      {
+        title: "AssetMap",
+        category: "Technology | Geospatial Systems",
+        description:
+          "A live, map-based dashboard enabling businesses to track physical assets and monitor their condition in real time from a single visual interface.",
+        mandate:
+          "Independent venture creation encompassing product architecture, geospatial dashboard design and platform development.",
+        logo: "/assets/logos/assetmap.webp",
+        logoTheme: "light",
+        website: "https://asset-map.vercel.app/",
+      },
+      {
+        title: "OpsMap",
+        category: "Technology | Geospatial Systems",
+        description:
+          "A live, map-based dashboard showing businesses where their staff and operational issues are at any given moment, turning scattered field operations into one clear visual picture.",
+        mandate:
+          "Independent venture creation encompassing product architecture, geospatial dashboard design and platform development.",
+        logo: "/assets/logos/opsmap.webp",
+        logoTheme: "light",
+        website: "https://opsmap-six.vercel.app/",
+      },
     ],
   },
 ];

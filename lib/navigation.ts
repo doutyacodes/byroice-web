@@ -89,6 +89,7 @@ const ALL_SECTIONS: NavSection[] = [
       { label: "About Us", href: "/company" },
       { label: "Our Approach", href: "/company/approach" },
       { label: "Leadership", href: "/company/leadership" },
+      { label: "Blog", href: "/blog" },
       { label: "Careers", href: "/careers" },
       { label: "Contact", href: "/contact" },
     ],

@@ -13,7 +13,6 @@ import SolutionsOverview from "@/components/solutions/SolutionsOverview";
 import IntegratedCapabilitiesSection from "@/components/solutions/IntegratedCapabilitiesSection";
 import SolutionsContactSection from "@/components/solutions/SolutionsContactSection";
 import AssetCategoriesGrid from "@/components/real-estate/AssetCategoriesGrid";
-import DigitalAssetShowcase from "@/components/real-estate/DigitalAssetShowcase";
 import EngagementGrid from "@/components/real-estate/EngagementGrid";
 import { pageThemeStyle } from "@/lib/theme";
 import {
@@ -317,10 +316,6 @@ export default function RealEstateSolutionsPage() {
                 ))}
               </div>
             </div>
-
-            <Reveal delay={0.1} className="mt-14 lg:mt-20">
-              <DigitalAssetShowcase />
-            </Reveal>
 
             <Reveal className="mt-14 lg:mt-16">
               <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-black/65">

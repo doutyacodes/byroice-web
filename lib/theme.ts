@@ -112,6 +112,12 @@ export const PAGE_THEMES = {
     accentRgb: "0, 214, 123",
     accentInk: "#000000",
   },
+  blog: {
+    name: "Journal Lilac",
+    accent: "#C4B5FD",
+    accentRgb: "196, 181, 253",
+    accentInk: "#000000",
+  },
   company: {
     name: "Editorial Ice",
     accent: "#7DD3FC",

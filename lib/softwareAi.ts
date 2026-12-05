@@ -478,12 +478,12 @@ export const SW_PROPRIETARY = {
       href: "/our-work/independent-mandate",
     },
     {
-      title: "AI-Enabled Energy Management System",
-      category: "Software & AI | Energy | United Kingdom",
+      title: "Keekkoo",
+      category: "Education | Media & Entertainment",
       description:
-        "End-to-end development mandate for a London-based entrepreneur to establish an AI-enabled energy management platform, encompassing product architecture, software development and commercial strategy.",
-      ongoing: true,
-      href: "/our-work/client-mandate",
+        "Development of an educational and competitive engagement platform for children featuring knowledge-based competitions, spelling championships and quiz formats.",
+      logo: "/assets/logos/keekkoo.png",
+      href: "/our-work/independent-mandate",
     },
   ],
   link: { label: "Explore Our Work", href: "/our-work/independent-mandate" },
