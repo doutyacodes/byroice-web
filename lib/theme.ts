@@ -124,6 +124,12 @@ export const PAGE_THEMES = {
     accentRgb: "125, 211, 252",
     accentInk: "#000000",
   },
+  story: {
+    name: "Heritage Coral",
+    accent: "#FDA4AF",
+    accentRgb: "253, 164, 175",
+    accentInk: "#000000",
+  },
   approach: {
     name: "Discipline Jade",
     accent: "#34D399",

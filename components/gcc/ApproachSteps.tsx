@@ -12,7 +12,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export default function ApproachSteps({
   steps,
 }: {
-  steps: { title: string; description: string }[];
+  steps: { title: string; description: string; marker?: string }[];
 }) {
   const ref = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.75", "end 0.55"] });
@@ -28,7 +28,11 @@ export default function ApproachSteps({
         className="absolute bottom-0 left-7 top-0 w-px origin-top bg-black lg:left-12"
       />
 
-      {steps.map((step, index) => (
+      {steps.map((step, index) => {
+        const marker = step.marker ?? pad(index + 1);
+        // Long markers (e.g. "2023 onwards") wrap onto two smaller lines inside the circle.
+        const markerSize = marker.length > 5 ? "px-1 text-center text-[10px] leading-tight lg:text-base" : marker.length > 2 ? "text-sm lg:text-2xl" : "text-lg lg:text-3xl";
+        return (
         <motion.li
           key={step.title}
           initial="idle"
@@ -36,8 +40,8 @@ export default function ApproachSteps({
           viewport={{ once: true, margin: "-35% 0px -35% 0px" }}
           className="relative grid grid-cols-[56px_1fr] gap-6 pb-16 last:pb-0 lg:grid-cols-[96px_1fr] lg:gap-12 lg:pb-24"
         >
-          <span className="relative z-10 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border border-black/20 bg-[#CCC7C5] font-light text-lg text-black/35 lg:h-24 lg:w-24 lg:text-3xl">
-            <span>{pad(index + 1)}</span>
+          <span className={`relative z-10 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border border-black/20 bg-[#CCC7C5] font-light text-black/35 lg:h-24 lg:w-24 ${markerSize}`}>
+            <span>{marker}</span>
             <motion.span
               variants={{
                 idle: { opacity: 0 },
@@ -46,7 +50,7 @@ export default function ApproachSteps({
               transition={{ duration: 0.5 }}
               className="absolute inset-0 flex items-center justify-center rounded-full bg-black text-accent"
             >
-              {pad(index + 1)}
+              {marker}
             </motion.span>
           </span>
 
@@ -65,7 +69,8 @@ export default function ApproachSteps({
             ))}
           </motion.div>
         </motion.li>
-      ))}
+        );
+      })}
     </ol>
   );
 }

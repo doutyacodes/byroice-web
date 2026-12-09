@@ -20,6 +20,7 @@ const STATIC_PATHS = [
   "/our-work/client-mandate",
   "/our-work/independent-mandate",
   "/company",
+  "/company/story",
   "/company/approach",
   "/company/leadership",
   "/careers",
