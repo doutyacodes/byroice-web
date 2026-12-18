@@ -96,7 +96,7 @@ export const BLOG_POSTS: BlogPost[] = [
     image: u("1451187580459-43490279c0fa"),
     imageAlt: "Illuminated globe with connected network lines representing map-based news",
     featured: true,
-    tags: ["Zamachar", "Media", "Independent Mandate"],
+    tags: ["Zamachar", "Media", "Our Work"],
     body: [
       {
         type: "p",
@@ -153,14 +153,14 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "heritage-brands-completed",
     title: "Heritage Brand Mandates Completed Across Audio, Coffee and Engineering",
     excerpt:
-      "Three client mandates to revive and reposition heritage brands have been completed this year.",
+      "Three mandates to revive and reposition heritage brands have been completed this year.",
     category: "Achievement",
     date: "2026-10-12",
     readMinutes: 6,
     image: u("1497366216548-37526070297c"),
     imageAlt: "Refined modern interior representing heritage brand repositioning",
     featured: true,
-    tags: ["Client Mandates", "Brand Revival"],
+    tags: ["Our Work", "Brand Revival"],
     body: [
       {
         type: "p",
@@ -177,7 +177,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Client identities remain confidential. The full list of completed engagements is available on the Client Mandates page.",
+        text: "Client identities remain confidential. The full list of completed engagements is available on the Our Work page.",
       },
     ],
   },
@@ -222,7 +222,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readMinutes: 5,
     image: u("1558494949-ef010cbdcc31"),
     imageAlt: "Data infrastructure representing an AI-enabled energy management system",
-    tags: ["AI", "Energy", "Client Mandates"],
+    tags: ["AI", "Energy", "Our Work"],
     body: [
       {
         type: "p",

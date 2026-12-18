@@ -34,7 +34,6 @@ export interface NavSection {
 const ALL_SECTIONS: NavSection[] = [
   {
     label: "Services",
-    href: "/services",
     groups: [
       {
         label: "Assessment",
@@ -75,11 +74,7 @@ const ALL_SECTIONS: NavSection[] = [
   },
   {
     label: "Our Work",
-    gridRows: 2,
-    children: [
-      { label: "Client Mandates", href: "/our-work/client-mandate" },
-      { label: "Independent Mandates", href: "/our-work/independent-mandate" },
-    ],
+    href: "/our-work",
   },
   {
     label: "Company",

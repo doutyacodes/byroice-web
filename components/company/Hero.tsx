@@ -103,7 +103,7 @@ export default function CompanyHero() {
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
             <motion.div whileHover={{ y: -3 }} whileTap={{ scale: 0.98 }}>
               <Link
-                href="/services"
+                href="/contact"
                 className="inline-flex items-center gap-2 rounded-full bg-accent px-8 py-4 text-base font-semibold text-black shadow-lg shadow-accent/10 transition-shadow hover:shadow-xl hover:shadow-accent/20"
               >
                 Work With ByRoice

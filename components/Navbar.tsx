@@ -15,7 +15,6 @@ function withSectorsMenu(nav: NavSection[]): NavSection[] {
       label: name,
       href: `/sectors/${slug}`,
     })),
-    overview: { label: "View all sectors", href: "/services#sectors" },
   };
   const after = nav.findIndex((section) => section.label === "Services") + 1;
   return [...nav.slice(0, after), sectors, ...nav.slice(after)];

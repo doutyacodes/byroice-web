@@ -1,5 +1,3 @@
-export type MandateGroupId = "client" | "independent";
-
 export interface WorkProject {
   title: string;
   /** Concise category / industry subtitle displayed beneath the title. */
@@ -19,37 +17,108 @@ export interface WorkProject {
   website?: string;
 }
 
-export interface WorkSection {
-  id: MandateGroupId;
-  anchor: string;
-  heading: string;
-  /** The section's own page (listed under "Our Work" in the menus). */
-  href: string;
-  /** Lead statement for the page, taken from the original shared introduction. */
-  intro: string;
-  hero: { image: string; imageAlt: string };
-  projects: WorkProject[];
-}
-
-export function getWorkSection(id: MandateGroupId): WorkSection {
-  const section = WORK_SECTIONS.find((entry) => entry.id === id);
-  if (!section) throw new Error(`Unknown mandate section: ${id}`);
-  return section;
-}
-
-export const WORK_SECTIONS: WorkSection[] = [
-  {
-    id: "client",
-    anchor: "client-mandates",
-    heading: "Client Mandates",
-    href: "/our-work/client-mandate",
-    intro:
-      "A selection of client-commissioned mandates undertaken by ByRoice across industries. Certain project identities remain undisclosed due to commercial confidentiality.",
-    hero: {
-      image: "https://images.unsplash.com/photo-1652081575943-873df8195c1c",
-      imageAlt: "Contemporary steel and glass architectural development representing ByRoice client mandates",
-    },
-    projects: [
+/** The Our Work page: one portfolio of mandates and ventures, shown together. */
+export const OUR_WORK = {
+  anchor: "portfolio",
+  heading: "Our Work",
+  intro:
+    "A selection of mandates and ventures undertaken and originated by ByRoice across industries. Certain project identities remain undisclosed due to commercial confidentiality.",
+  hero: {
+    image: "https://images.unsplash.com/photo-1652081575943-873df8195c1c",
+    imageAlt: "Contemporary steel and glass architectural development representing the work of ByRoice",
+  },
+  /**
+   * Projects with a logo and website come first, followed by the rest. A project
+   * with a logo shows it on its card; one without shows a text-only header.
+   */
+  projects: [
+      {
+        title: "Zuppgate",
+        category: "Software & AI | Real Estate Technology",
+        description:
+          "A digital access and visitor management platform designed for residential communities and commercial establishments.",
+        mandate:
+          "Proprietary venture origination, product architecture, brand identity and software platform development.",
+        logo: "/assets/logos/zuppgate.png",
+        logoTheme: "dark",
+        website: "https://www.zuppgate.com/",
+      },
+      {
+        title: "Zuppdate",
+        category: "Software | Digital Platforms",
+        description:
+          "A digital platform designed for discovering and sharing structured updates, announcements and real-time information.",
+        mandate:
+          "Independent venture creation encompassing concept architecture, brand identity and digital platform development.",
+        logo: "/assets/logos/zuppdate.png",
+        logoTheme: "dark",
+        website: "https://www.zuppdate.com/",
+      },
+      {
+        title: "Xortlist",
+        category: "Software | Digital Platforms",
+        description:
+          "A digital platform built for structured listing, discovery and organisation of information.",
+        mandate:
+          "Proprietary origination, product architecture, brand identity and platform development.",
+        logo: "/assets/logos/xortlist.png",
+        logoTheme: "dark",
+        website: "https://www.xortlist.com/",
+      },
+      {
+        title: "Keekkoo",
+        category: "Education | Media & Entertainment",
+        description:
+          "An educational and competitive engagement platform for children featuring knowledge-based competitions, spelling championships and quiz formats.",
+        mandate:
+          "Proprietary venture architecture covering competition formats, brand identity and multi-format engagement development.",
+        logo: "/assets/logos/keekkoo.png",
+        logoTheme: "dark",
+        website: "https://www.keekkoo.com/",
+      },
+      {
+        title: "Zamachar",
+        category: "Media | News | Geospatial Platforms",
+        description:
+          "A map-based news platform that lets readers discover local and global stories by location, with language, country and world views.",
+        mandate:
+          "Proprietary venture origination, brand identity and map-based news platform development.",
+        logo: "/assets/logos/zamachar.png",
+        logoTheme: "dark",
+        website: "https://www.zamachar.com",
+      },
+      {
+        title: "Qatha",
+        category: "Media | Interactive Storytelling",
+        description:
+          "An interactive storytelling platform where stories go beyond text, combining chats, images, audio, video, games, quizzes and real-world challenges for creators and audiences alike.",
+        mandate:
+          "Proprietary venture origination, product architecture, brand identity and platform development.",
+        logo: "/assets/logos/qatha.png",
+        logoTheme: "dark",
+      },
+      {
+        title: "AssetMap",
+        category: "Technology | Geospatial Systems",
+        description:
+          "A live, map-based dashboard enabling businesses to track physical assets and monitor their condition in real time from a single visual interface.",
+        mandate:
+          "Independent venture creation encompassing product architecture, geospatial dashboard design and platform development.",
+        logo: "/assets/logos/assetmap.webp",
+        logoTheme: "light",
+        website: "https://asset-map.vercel.app/",
+      },
+      {
+        title: "OpsMap",
+        category: "Technology | Geospatial Systems",
+        description:
+          "A live, map-based dashboard showing businesses where their staff and operational issues are at any given moment, turning scattered field operations into one clear visual picture.",
+        mandate:
+          "Independent venture creation encompassing product architecture, geospatial dashboard design and platform development.",
+        logo: "/assets/logos/opsmap.webp",
+        logoTheme: "light",
+        website: "https://opsmap-six.vercel.app/",
+      },
       {
         title: "AI-Enabled Energy Management System",
         category: "Software & AI | Energy | United Kingdom",
@@ -284,107 +353,5 @@ export const WORK_SECTIONS: WorkSection[] = [
           "Safety check-in workflow architecture, dual-PIN escalation logic, mobile experience design and brand positioning.",
         completed: true,
       },
-    ],
-  },
-  {
-    id: "independent",
-    anchor: "independent-mandates",
-    heading: "Independent Mandates",
-    href: "/our-work/independent-mandate",
-    intro:
-      "A selection of independently originated projects undertaken by ByRoice across industries.",
-    hero: {
-      image: "https://images.unsplash.com/photo-1621831337128-35676ca30868",
-      imageAlt: "Glass-walled building representing ByRoice independently originated ventures",
-    },
-    projects: [
-      {
-        title: "Zuppgate",
-        category: "Software & AI | Real Estate Technology",
-        description:
-          "A digital access and visitor management platform designed for residential communities and commercial establishments.",
-        mandate:
-          "Proprietary venture origination, product architecture, brand identity and software platform development.",
-        logo: "/assets/logos/zuppgate.png",
-        logoTheme: "dark",
-        website: "https://www.zuppgate.com/",
-      },
-      {
-        title: "Zuppdate",
-        category: "Software | Digital Platforms",
-        description:
-          "A digital platform designed for discovering and sharing structured updates, announcements and real-time information.",
-        mandate:
-          "Independent venture creation encompassing concept architecture, brand identity and digital platform development.",
-        logo: "/assets/logos/zuppdate.png",
-        logoTheme: "dark",
-        website: "https://www.zuppdate.com/",
-      },
-      {
-        title: "Xortlist",
-        category: "Software | Digital Platforms",
-        description:
-          "A digital platform built for structured listing, discovery and organisation of information.",
-        mandate:
-          "Proprietary origination, product architecture, brand identity and platform development.",
-        logo: "/assets/logos/xortlist.png",
-        logoTheme: "dark",
-        website: "https://www.xortlist.com/",
-      },
-      {
-        title: "Keekkoo",
-        category: "Education | Media & Entertainment",
-        description:
-          "An educational and competitive engagement platform for children featuring knowledge-based competitions, spelling championships and quiz formats.",
-        mandate:
-          "Proprietary venture architecture covering competition formats, brand identity and multi-format engagement development.",
-        logo: "/assets/logos/keekkoo.png",
-        logoTheme: "dark",
-        website: "https://www.keekkoo.com/",
-      },
-      {
-        title: "Zamachar",
-        category: "Media | News | Geospatial Platforms",
-        description:
-          "A map-based news platform that lets readers discover local and global stories by location, with language, country and world views.",
-        mandate:
-          "Proprietary venture origination, brand identity and map-based news platform development.",
-        logo: "/assets/logos/zamachar.png",
-        logoTheme: "dark",
-        website: "https://www.zamachar.com",
-      },
-      {
-        title: "Qatha",
-        category: "Media | Interactive Storytelling",
-        description:
-          "An interactive storytelling platform where stories go beyond text, combining chats, images, audio, video, games, quizzes and real-world challenges for creators and audiences alike.",
-        mandate:
-          "Proprietary venture origination, product architecture, brand identity and platform development.",
-        logo: "/assets/logos/qatha.png",
-        logoTheme: "dark",
-      },
-      {
-        title: "AssetMap",
-        category: "Technology | Geospatial Systems",
-        description:
-          "A live, map-based dashboard enabling businesses to track physical assets and monitor their condition in real time from a single visual interface.",
-        mandate:
-          "Independent venture creation encompassing product architecture, geospatial dashboard design and platform development.",
-        logo: "/assets/logos/assetmap.webp",
-        logoTheme: "light",
-        website: "https://asset-map.vercel.app/",
-      },
-      {
-        title: "OpsMap",
-        category: "Technology | Geospatial Systems",
-        description:
-          "A live, map-based dashboard showing businesses where their staff and operational issues are at any given moment, turning scattered field operations into one clear visual picture.",
-        mandate:
-          "Independent venture creation encompassing product architecture, geospatial dashboard design and platform development.",
-        logo: "/assets/logos/opsmap.webp",
-        logoTheme: "light",
-        website: "https://opsmap-six.vercel.app/",
-      },
-    ],
-  },
-];
+  ] as WorkProject[],
+};

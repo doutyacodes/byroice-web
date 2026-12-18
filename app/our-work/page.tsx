@@ -1,7 +1,13 @@
-import { permanentRedirect } from "next/navigation";
+import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
+import OurWorkPage from "@/components/our-work/OurWorkPage";
+import { OUR_WORK } from "@/lib/ourWork";
 
-// Our Work is now two pages (Client Mandate and Independent Mandate); this keeps
-// old links and bookmarks to /our-work working.
-export default function OurWorkRedirectPage() {
-  permanentRedirect("/our-work/client-mandate");
+export const metadata: Metadata = withSocial("/our-work", {
+  title: `${OUR_WORK.heading} — ByRoice`,
+  description: OUR_WORK.intro,
+});
+
+export default function Page() {
+  return <OurWorkPage />;
 }

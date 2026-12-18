@@ -100,16 +100,10 @@ export const PAGE_THEMES = {
     accentInk: "#000000",
   },
   // Portfolio & Company
-  "our-work-client": {
-    name: "Client Mandate Amber",
+  "our-work": {
+    name: "Portfolio Amber",
     accent: "#FBBF24",
     accentRgb: "251, 191, 36",
-    accentInk: "#000000",
-  },
-  "our-work-independent": {
-    name: "Portfolio Emerald",
-    accent: "#00D67B",
-    accentRgb: "0, 214, 123",
     accentInk: "#000000",
   },
   blog: {
@@ -125,9 +119,9 @@ export const PAGE_THEMES = {
     accentInk: "#000000",
   },
   story: {
-    name: "Heritage Coral",
-    accent: "#FDA4AF",
-    accentRgb: "253, 164, 175",
+    name: "Heritage Blue",
+    accent: "#60A5FA",
+    accentRgb: "96, 165, 250",
     accentInk: "#000000",
   },
   approach: {

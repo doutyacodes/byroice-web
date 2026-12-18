@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Reveal, ScrollRevealText, SectionLabel } from "@/components/gcc/Reveal";
-import { getWorkSection, type MandateGroupId, type WorkProject } from "@/lib/ourWork";
+import { OUR_WORK, type WorkProject } from "@/lib/ourWork";
 
 const SECTION = "px-6 sm:px-10 lg:px-24";
 const WARM = "bg-[linear-gradient(230deg,#CCC7C5_37%,#9C9795)] text-black";
@@ -138,11 +138,11 @@ function ProjectCard({ project }: { project: NumberedProject }) {
 }
 
 /**
- * The mandates of one section (Client Mandate or Independent Mandate): an
- * introduction, then the numbered project cards on a warm-grey panel.
+ * The whole portfolio: an introduction, then the numbered project cards on a
+ * warm-grey panel. Cards with a logo and website sit alongside text-only cards.
  */
-export default function WorkShowcase({ sectionId }: { sectionId: MandateGroupId }) {
-  const section = getWorkSection(sectionId);
+export default function WorkShowcase() {
+  const section = OUR_WORK;
   const projects: NumberedProject[] = section.projects.map((project, index) => ({
     ...project,
     numberLabel: String(index + 1).padStart(2, "0"),
@@ -154,7 +154,7 @@ export default function WorkShowcase({ sectionId }: { sectionId: MandateGroupId 
       <section id="mandates" className={`${SECTION} scroll-mt-24 py-24 lg:py-32`}>
         <div className="mx-auto max-w-[1600px]">
           <Reveal>
-            <SectionLabel>{section.heading} Portfolio</SectionLabel>
+            <SectionLabel>Portfolio</SectionLabel>
           </Reveal>
           <ScrollRevealText
             text={section.intro}
@@ -174,7 +174,7 @@ export default function WorkShowcase({ sectionId }: { sectionId: MandateGroupId 
               <SectionLabel tone="dark">
                 {String(projects.length).padStart(2, "0")} Mandates
               </SectionLabel>
-              <h2 className={`${H2} mt-5 text-black`}>{section.heading}</h2>
+              <h2 className={`${H2} mt-5 text-black`}>Selected Mandates & Ventures</h2>
             </Reveal>
           </div>
 

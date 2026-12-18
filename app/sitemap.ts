@@ -8,7 +8,6 @@ import { BUSINESSES } from "@/lib/businesses";
 /** Every public page. Redirect-only routes (/our-work, /company/about, ...) are left out on purpose. */
 const STATIC_PATHS = [
   "/",
-  "/services",
   "/services/audit",
   "/services/advisory",
   "/solutions/real-estate",
@@ -17,8 +16,7 @@ const STATIC_PATHS = [
   "/solutions/gcc",
   "/research/publications",
   "/research/frameworks",
-  "/our-work/client-mandate",
-  "/our-work/independent-mandate",
+  "/our-work",
   "/company",
   "/company/story",
   "/company/approach",

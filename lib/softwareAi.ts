@@ -459,7 +459,7 @@ export const SW_PROPRIETARY = {
       description:
         "Development of a digital access and visitor management platform designed for residential communities and commercial establishments.",
       logo: "/assets/logos/zuppgate.png",
-      href: "/our-work/independent-mandate",
+      href: "/our-work",
     },
     {
       title: "Zuppdate",
@@ -467,7 +467,7 @@ export const SW_PROPRIETARY = {
       description:
         "Development of a digital platform for discovering and sharing updates, announcements and information.",
       logo: "/assets/logos/zuppdate.png",
-      href: "/our-work/independent-mandate",
+      href: "/our-work",
     },
     {
       title: "Xortlist",
@@ -475,7 +475,7 @@ export const SW_PROPRIETARY = {
       description:
         "Development of a digital platform for structured listing, discovery and organisation of information.",
       logo: "/assets/logos/xortlist.png",
-      href: "/our-work/independent-mandate",
+      href: "/our-work",
     },
     {
       title: "Keekkoo",
@@ -483,10 +483,10 @@ export const SW_PROPRIETARY = {
       description:
         "Development of an educational and competitive engagement platform for children featuring knowledge-based competitions, spelling championships and quiz formats.",
       logo: "/assets/logos/keekkoo.png",
-      href: "/our-work/independent-mandate",
+      href: "/our-work",
     },
   ],
-  link: { label: "Explore Our Work", href: "/our-work/independent-mandate" },
+  link: { label: "Explore Our Work", href: "/our-work" },
 };
 
 export const SW_GOVERNANCE = {
