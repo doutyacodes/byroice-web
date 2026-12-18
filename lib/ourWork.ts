@@ -22,15 +22,12 @@ export const OUR_WORK = {
   anchor: "portfolio",
   heading: "Our Work",
   intro:
-    "A selection of mandates and ventures undertaken and originated by ByRoice across industries. Certain project identities remain undisclosed due to commercial confidentiality.",
+    "A selection of client-commissioned mandates undertaken by ByRoice across industries. Certain project identities remain undisclosed due to commercial confidentiality.",
   hero: {
     image: "https://images.unsplash.com/photo-1652081575943-873df8195c1c",
     imageAlt: "Contemporary steel and glass architectural development representing the work of ByRoice",
   },
-  /**
-   * Projects with a logo and website come first, followed by the rest. A project
-   * with a logo shows it on its card; one without shows a text-only header.
-   */
+  /** Alphabetical by title. A project with a logo shows it on its card; one without shows a text-only header. */
   projects: [
       {
         title: "Zuppgate",
@@ -42,6 +39,7 @@ export const OUR_WORK = {
         logo: "/assets/logos/zuppgate.png",
         logoTheme: "dark",
         website: "https://www.zuppgate.com/",
+        completed: true,
       },
       {
         title: "Zuppdate",
@@ -53,6 +51,7 @@ export const OUR_WORK = {
         logo: "/assets/logos/zuppdate.png",
         logoTheme: "dark",
         website: "https://www.zuppdate.com/",
+        completed: true,
       },
       {
         title: "Xortlist",
@@ -64,6 +63,7 @@ export const OUR_WORK = {
         logo: "/assets/logos/xortlist.png",
         logoTheme: "dark",
         website: "https://www.xortlist.com/",
+        completed: true,
       },
       {
         title: "Keekkoo",
@@ -75,6 +75,7 @@ export const OUR_WORK = {
         logo: "/assets/logos/keekkoo.png",
         logoTheme: "dark",
         website: "https://www.keekkoo.com/",
+        completed: true,
       },
       {
         title: "Zamachar",
@@ -86,6 +87,7 @@ export const OUR_WORK = {
         logo: "/assets/logos/zamachar.png",
         logoTheme: "dark",
         website: "https://www.zamachar.com",
+        completed: true,
       },
       {
         title: "Qatha",
@@ -96,6 +98,7 @@ export const OUR_WORK = {
           "Proprietary venture origination, product architecture, brand identity and platform development.",
         logo: "/assets/logos/qatha.png",
         logoTheme: "dark",
+        completed: true,
       },
       {
         title: "AssetMap",
@@ -107,6 +110,7 @@ export const OUR_WORK = {
         logo: "/assets/logos/assetmap.webp",
         logoTheme: "light",
         website: "https://asset-map.vercel.app/",
+        completed: true,
       },
       {
         title: "OpsMap",
@@ -118,6 +122,7 @@ export const OUR_WORK = {
         logo: "/assets/logos/opsmap.webp",
         logoTheme: "light",
         website: "https://opsmap-six.vercel.app/",
+        completed: true,
       },
       {
         title: "AI-Enabled Energy Management System",
@@ -135,15 +140,6 @@ export const OUR_WORK = {
           "A residential apartment and housing society management application integrating community administration, resident approvals and app-based access management.",
         mandate:
           "Product architecture, community workflow design, interface development planning and commercial positioning.",
-        completed: true,
-      },
-      {
-        title: "AssetsOnMap",
-        category: "Technology | Geospatial Systems | India",
-        description:
-          "A live, map-based dashboard enabling enterprises across real estate, logistics and manufacturing to track physical assets and monitor asset condition in real time from a single visual interface.",
-        mandate:
-          "Product conceptualisation, geospatial dashboard architecture, user interface design and enterprise commercial positioning.",
         completed: true,
       },
       {
@@ -353,5 +349,5 @@ export const OUR_WORK = {
           "Safety check-in workflow architecture, dual-PIN escalation logic, mobile experience design and brand positioning.",
         completed: true,
       },
-  ] as WorkProject[],
+  ].sort((a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base" })) as WorkProject[],
 };

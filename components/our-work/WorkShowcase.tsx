@@ -154,7 +154,7 @@ export default function WorkShowcase() {
       <section id="mandates" className={`${SECTION} scroll-mt-24 py-24 lg:py-32`}>
         <div className="mx-auto max-w-[1600px]">
           <Reveal>
-            <SectionLabel>Portfolio</SectionLabel>
+            <SectionLabel>Client Mandates Portfolio</SectionLabel>
           </Reveal>
           <ScrollRevealText
             text={section.intro}
@@ -174,7 +174,7 @@ export default function WorkShowcase() {
               <SectionLabel tone="dark">
                 {String(projects.length).padStart(2, "0")} Mandates
               </SectionLabel>
-              <h2 className={`${H2} mt-5 text-black`}>Selected Mandates & Ventures</h2>
+              <h2 className={`${H2} mt-5 text-black`}>Selected Mandates</h2>
             </Reveal>
           </div>
 
