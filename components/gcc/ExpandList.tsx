@@ -46,14 +46,14 @@ export default function ExpandList({
               >
                 <span
                   className={`w-8 shrink-0 text-[12px] font-bold tracking-[0.2em] transition-colors duration-300 ${
-                    isOpen ? "text-accent" : "text-white/30"
+                    isOpen ? "text-accent" : "text-white/60"
                   }`}
                 >
                   {pad(index + 1)}
                 </span>
                 <span
                   className={`flex-1 block font-extralight uppercase leading-tight tracking-[0.03em] text-[clamp(1.4rem,2.6vw,2.2rem)] transition-colors duration-300 ${
-                    isOpen ? "text-white" : "text-white/45 group-hover:text-white/75"
+                    isOpen ? "text-white" : "text-white/65 group-hover:text-white/85"
                   }`}
                 >
                   {item.title}

@@ -40,7 +40,7 @@ export default function ApproachSteps({
           viewport={{ once: true, margin: "-35% 0px -35% 0px" }}
           className="relative grid grid-cols-[56px_1fr] gap-6 pb-16 last:pb-0 lg:grid-cols-[96px_1fr] lg:gap-12 lg:pb-24"
         >
-          <span className={`relative z-10 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border border-black/20 bg-[#CCC7C5] font-light text-black/35 lg:h-24 lg:w-24 ${markerSize}`}>
+          <span className={`relative z-10 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border border-black/20 bg-[#CCC7C5] font-light text-black/65 lg:h-24 lg:w-24 ${markerSize}`}>
             <span>{marker}</span>
             <motion.span
               variants={{
@@ -55,7 +55,7 @@ export default function ApproachSteps({
           </span>
 
           <motion.div
-            variants={{ idle: { opacity: 0.35, y: 16 }, active: { opacity: 1, y: 0 } }}
+            variants={{ idle: { opacity: 0.6, y: 16 }, active: { opacity: 1, y: 0 } }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="pt-2 lg:pt-5"
           >

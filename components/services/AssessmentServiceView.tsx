@@ -66,7 +66,7 @@ export default function AssessmentServiceView({
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-accent">
                   {page.scopeAreasLabel}
                 </p>
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-white/45">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-white/60">
                   {String(page.scopeAreas.length).padStart(2, "0")} Core Areas
                 </span>
               </div>

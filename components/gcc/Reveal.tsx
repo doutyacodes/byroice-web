@@ -55,7 +55,7 @@ function LineWord({
   const safeTotal = Math.max(totalLines, 1);
   const start = lineIdx / safeTotal;
   const end = (lineIdx + 1) / safeTotal;
-  const opacity = useTransform(progress, [start, end], [0.18, 1]);
+  const opacity = useTransform(progress, [start, end], [0.5, 1]);
 
   // Regular trailing space preserves natural wrapping, selection, and screen-reader flow.
   return (

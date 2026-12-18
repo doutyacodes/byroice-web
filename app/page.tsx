@@ -109,8 +109,8 @@ export default function Home() {
 
                 <ol className="mt-12 border-t border-black/15">
                   {HOME_ACCOUNTABILITY.pillars.map((pillar, index) => (
-                    <Reveal key={pillar.label} delay={index * 0.06}>
-                      <li className="border-b border-black/15 py-7">
+                    <li key={pillar.label} className="border-b border-black/15">
+                      <Reveal delay={index * 0.06} className="py-7">
                         <div className="flex items-baseline gap-5">
                           <span className="font-mono text-xs font-bold tracking-[0.2em] text-black/45">
                             {String(index + 1).padStart(2, "0")}
@@ -120,8 +120,8 @@ export default function Home() {
                           </h3>
                         </div>
                         <p className="mt-3 text-lg leading-relaxed text-black/75 sm:pl-10">{pillar.text}</p>
-                      </li>
-                    </Reveal>
+                      </Reveal>
+                    </li>
                   ))}
                 </ol>
               </div>

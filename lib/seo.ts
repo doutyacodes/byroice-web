@@ -49,7 +49,7 @@ export const PAGE_SEO = {
   "/": {
     title: "ByRoice | Audit. Strategy. Execution.",
     description:
-      "An independent multidisciplinary firm specialising in commercial advisory, venture creation, business transformation, revival, management and independent sponsorship.",
+      "An independent multidisciplinary firm for commercial advisory, venture creation, business transformation, revival, management and independent sponsorship.",
     keywords:
       "ByRoice, business advisory, venture architecture, business transformation, independent sponsorship, commercial strategy, cross-industry innovation, business management, Bengaluru, India",
   },

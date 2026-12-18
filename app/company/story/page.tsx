@@ -199,13 +199,15 @@ export default function StoryPage() {
 
             <ul className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
               {emergence.disciplines.map((item, index) => (
-                <Reveal key={item.number} delay={index * 0.08} className="h-full">
-                  <li className="h-full rounded-[24px] rounded-tr-[56px] border border-white/12 bg-white/[0.03] p-8 transition-colors duration-300 hover:border-accent/45 sm:p-9">
+                <li key={item.number} className="h-full">
+                  <Reveal delay={index * 0.08} className="h-full">
+                    <div className="h-full rounded-[24px] rounded-tr-[56px] border border-white/12 bg-white/[0.03] p-8 transition-colors duration-300 hover:border-accent/45 sm:p-9">
                     <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent">{item.number}</span>
                     <h3 className="mt-5 font-light uppercase tracking-[0.04em] text-3xl text-white">{item.title}</h3>
                     <p className="mt-4 text-[15px] leading-relaxed text-white/75">{item.text}</p>
-                  </li>
-                </Reveal>
+                  </div>
+                  </Reveal>
+                </li>
               ))}
             </ul>
 
@@ -234,14 +236,16 @@ export default function StoryPage() {
 
             <ul className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
               {approach.principles.map((line, index) => (
-                <Reveal key={line} delay={index * 0.07} className="h-full">
-                  <li className="h-full rounded-[20px] rounded-tr-[40px] bg-black p-7 text-white">
+                <li key={line} className="h-full">
+                  <Reveal delay={index * 0.07} className="h-full">
+                    <div className="h-full rounded-[20px] rounded-tr-[40px] bg-black p-7 text-white">
                     <span className="font-mono text-xs font-bold tracking-[0.2em] text-accent">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <p className="mt-4 text-lg font-light leading-snug">{line}</p>
-                  </li>
-                </Reveal>
+                  </div>
+                  </Reveal>
+                </li>
               ))}
             </ul>
 

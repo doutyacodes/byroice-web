@@ -92,7 +92,7 @@ export default function CapabilitiesShowcase({ items }: { items: GccCapability[]
               <div className="flex gap-6 lg:gap-10">
                 <span
                   className={`pt-2 text-[12px] font-bold tracking-[0.2em] transition-colors duration-500 ${
-                    isActive ? "text-accent" : "text-white/30"
+                    isActive ? "text-accent" : "text-white/60"
                   }`}
                 >
                   {pad(index + 1)}
@@ -100,7 +100,7 @@ export default function CapabilitiesShowcase({ items }: { items: GccCapability[]
                 <div className="flex-1">
                   <h3
                     className={`font-extralight uppercase leading-[1.05] tracking-[0.03em] text-[clamp(1.6rem,3vw,2.6rem)] transition-colors duration-500 ${
-                      isActive ? "text-white" : "lg:text-white/30 text-white"
+                      isActive ? "text-white" : "lg:text-white/60 text-white"
                     }`}
                   >
                     {item.title}
@@ -109,7 +109,7 @@ export default function CapabilitiesShowcase({ items }: { items: GccCapability[]
                     <p
                       key={paragraph}
                       className={`mt-4 max-w-xl text-base leading-relaxed transition-colors duration-500 ${
-                        isActive ? "text-white/75" : "lg:text-white/25 text-white/70"
+                        isActive ? "text-white/75" : "lg:text-white/55 text-white/70"
                       }`}
                     >
                       {paragraph}

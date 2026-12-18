@@ -206,7 +206,8 @@ export default async function BlogDetailPage({
             </Reveal>
             <ul className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
               {related.map((item, i) => (
-                <Reveal key={item.slug} delay={i * 0.07} className="h-full">
+                <li key={item.slug} className="h-full">
+                  <Reveal delay={i * 0.07} className="h-full">
                   <Link
                     href={`/blog/${item.slug}`}
                     className="group flex h-full flex-col overflow-hidden rounded-[24px] rounded-tr-[56px] bg-black text-white shadow-xl shadow-black/20 transition-transform duration-500 hover:-translate-y-1.5"
@@ -229,6 +230,7 @@ export default async function BlogDetailPage({
                     </div>
                   </Link>
                 </Reveal>
+                </li>
               ))}
             </ul>
           </div>
