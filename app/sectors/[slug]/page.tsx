@@ -70,38 +70,50 @@ export default async function SectorDetailPage({
         {renderExtras(extras.afterHero, true)}
         <FocusAreas heading={sector.focus.heading} areas={sector.focus.areas} />
         {renderExtras(extras.afterFocus, true)}
-        <SectorCapabilities
-          heading={sector.capabilities.heading}
-          items={sector.capabilities.items}
-        />
+        {sector.capabilities && (
+          <SectorCapabilities
+            heading={sector.capabilities.heading}
+            items={sector.capabilities.items}
+          />
+        )}
         {/* Capabilities is tinted, so what follows starts untinted. */}
         {renderExtras(extras.afterCapabilities, false)}
         <LifecycleStages
           heading={sector.stages.heading}
           intro={sector.stages.intro}
           items={sector.stages.items}
+          closing={sector.stages.closing}
         />
+        {renderExtras(extras.afterStages, true)}
         <WaysToWork
           title={sector.engagements.heading}
           ways={sector.engagements.items}
+          intro={sector.engagements.intro}
+          closing={sector.engagements.closing}
         />
-        <WhoShouldApproach
-          title={sector.startingPoints.heading}
-          intro={null}
-          lead={sector.startingPoints.lead}
-          items={sector.startingPoints.items}
-          actions={[
-            {
-              label: sector.startingPoints.ctaLabel,
-              href: "#cta",
-              variant: "primary",
-            },
-          ]}
-        />
+        {renderExtras(extras.afterEngagements, false)}
+        {sector.startingPoints && (
+          <WhoShouldApproach
+            title={sector.startingPoints.heading}
+            intro={null}
+            lead={sector.startingPoints.lead}
+            items={sector.startingPoints.items}
+            actions={[
+              {
+                label: sector.startingPoints.ctaLabel,
+                href: "#cta",
+                variant: "primary",
+              },
+            ]}
+          />
+        )}
         <ServicesCTA
           eyebrow={sector.cta.eyebrow}
           title={sector.cta.title}
           description={sector.cta.description}
+          tagline={sector.cta.tagline}
+          buttonLabel={sector.cta.buttonLabel}
+          buttonHref={sector.cta.buttonHref}
         />
       </main>
 

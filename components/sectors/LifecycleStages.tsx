@@ -7,9 +7,10 @@ interface LifecycleStagesProps {
   heading: string;
   intro?: string;
   items: SectorStage[];
+  closing?: string;
 }
 
-export default function LifecycleStages({ heading, intro, items }: LifecycleStagesProps) {
+export default function LifecycleStages({ heading, intro, items, closing }: LifecycleStagesProps) {
   return (
     <section className="px-6 py-24 sm:px-10 sm:py-28 lg:px-24 lg:py-32">
       <div className="mx-auto max-w-[1600px]">
@@ -69,6 +70,11 @@ export default function LifecycleStages({ heading, intro, items }: LifecycleStag
                 </motion.li>
               ))}
             </ol>
+            {closing && (
+              <p className="mt-14 max-w-2xl border-t border-white/10 pt-8 text-lg font-medium leading-relaxed text-accent/90">
+                {closing}
+              </p>
+            )}
           </div>
         </div>
       </div>

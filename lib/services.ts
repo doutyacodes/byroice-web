@@ -160,12 +160,12 @@ export const SERVICES_SECTORS = [
     slug: "software-ai",
   },
   {
-    title: "Sports & Events",
+    title: "Sports, Media & Entertainment",
     scope:
       "Sports properties, competitions, tournaments, corporate events and organised event businesses.",
     approach:
       "From concept development and event planning to execution, sponsorship development, commercial rights, licensing and property management.",
-    cta: "Explore Sports & Events",
+    cta: "Explore Sports, Media & Entertainment",
     slug: "sports-events",
   },
   {

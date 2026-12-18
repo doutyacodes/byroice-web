@@ -150,9 +150,11 @@ export default function LocationsMap({ locations }: { locations: GccLocation[] }
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="absolute bottom-4 left-4 z-[500] w-[min(300px,calc(100%-2rem))] overflow-hidden rounded-2xl bg-black/85 shadow-2xl shadow-black/60 backdrop-blur-md"
             >
-              <div className="relative aspect-[16/9]">
-                <Image src={current.image} alt={current.city} fill sizes="300px" className="object-cover" />
-              </div>
+              {current.image && (
+                <div className="relative aspect-[16/9]">
+                  <Image src={current.image} alt={current.city} fill sizes="300px" className="object-cover" />
+                </div>
+              )}
               <div className="flex items-center justify-between p-4">
                 <div>
                   <p className="font-light uppercase tracking-[0.05em] text-lg text-white">{current.city}</p>

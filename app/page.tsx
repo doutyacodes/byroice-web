@@ -191,9 +191,10 @@ export default function Home() {
                 </Reveal>
               </div>
 
-              <ul className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+              <ul className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-12">
                 {HOME_SOLUTIONS.items.map((item, index) => (
-                  <li key={item.title} className="h-full">
+                  // Four cards on the first row, the rest share the second.
+                  <li key={item.title} className={`h-full ${index < 4 ? "xl:col-span-3" : "xl:col-span-4"}`}>
                     <Reveal delay={index * 0.06} className="h-full">
                       <Link
                         href={item.href}

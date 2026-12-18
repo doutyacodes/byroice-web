@@ -59,9 +59,9 @@ const ALL_SECTIONS: NavSection[] = [
     gridRows: 2,
     children: [
       { label: "Real Estate Solutions", href: "/solutions/real-estate" },
-      { label: "Capital Solutions", href: "/solutions/capital" },
+      { label: "Private Capital Solutions", href: "/solutions/capital" },
       { label: "Software & AI Solutions", href: "/solutions/software-ai" },
-      { label: "GCC Solutions", href: "/solutions/gcc" },
+      { label: "Market Entry & GCC Solutions", href: "/solutions/gcc" },
     ],
   },
   {

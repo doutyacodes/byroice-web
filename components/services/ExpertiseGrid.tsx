@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import type { ComponentType, SVGProps } from "react";
 import {
@@ -13,8 +14,14 @@ import {
 
 export interface Pillar {
   title: string;
+  /** Separate paragraphs with a blank line ("\n\n"). */
   description: string;
+  /** Lead-in line shown above the bullets. */
+  bulletsLabel?: string;
   bullets: string[];
+  /** Separate paragraphs with a blank line ("\n\n"). */
+  closing?: string;
+  link?: { label: string; href: string };
   /** Without an icon, the card's number takes the icon's place. */
   icon?: ComponentType<SVGProps<SVGSVGElement>>;
 }
@@ -127,19 +134,48 @@ export function PillarCard({ item, index }: { item: Pillar; index: number }) {
       )}
 
       <h3 className="mt-6 text-2xl font-semibold text-white">{item.title}</h3>
-      <p className="mt-3 text-[15px] leading-relaxed text-white/70">
-        {item.description}
-      </p>
+      {item.description.split("\n\n").map((paragraph) => (
+        <p key={paragraph} className="mt-3 text-[15px] leading-relaxed text-white/70">
+          {paragraph}
+        </p>
+      ))}
 
-      <div className="mt-8 flex-1">
-        <ul className="space-y-3">
-          {item.bullets.map((bullet) => (
-            <li key={bullet} className="flex items-start text-sm text-white/55">
-              <span className="mr-3 mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent/50" />
-              <span className="leading-relaxed">{bullet}</span>
-            </li>
+      <div className="mt-6 flex-1">
+        {item.bullets.length > 0 && (
+          <>
+            {item.bulletsLabel && (
+              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-accent/85">
+                {item.bulletsLabel}
+              </p>
+            )}
+            <ul className="space-y-3">
+              {item.bullets.map((bullet) => (
+                <li key={bullet} className="flex items-start text-sm text-white/65">
+                  <span className="mr-3 mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent/60" />
+                  <span className="leading-relaxed">{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {item.closing &&
+          item.closing.split("\n\n").map((paragraph) => (
+            <p
+              key={paragraph}
+              className={`text-[15px] leading-relaxed text-white/70 ${item.bullets.length > 0 ? "mt-6" : "mt-3"}`}
+            >
+              {paragraph}
+            </p>
           ))}
-        </ul>
+        {item.link && (
+          <Link
+            href={item.link.href}
+            className="mt-6 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.16em] text-accent transition-colors hover:text-white"
+          >
+            {item.link.label}
+            <span aria-hidden="true">→</span>
+          </Link>
+        )}
       </div>
     </motion.div>
   );

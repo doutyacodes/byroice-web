@@ -143,7 +143,7 @@ export default function RealEstateSolutionsPage() {
                   ))}
                 </div>
               </div>
-              <Reveal delay={0.1} className="lg:col-span-5 lg:self-end">
+              <Reveal delay={0.1} className="lg:col-span-5">
                 <ParallaxImage
                   src={RE_MUNICIPAL.image}
                   alt={RE_MUNICIPAL.imageAlt}
@@ -190,7 +190,7 @@ export default function RealEstateSolutionsPage() {
         {/* 7. Corporate Real Estate & GCC Infrastructure — Dedicated section */}
         <section className={`${WARM} ${WARM_CORNERS} overflow-hidden`}>
           <div className={`${SECTION} mx-auto max-w-[1600px] py-24 lg:py-32`}>
-            <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
+            <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
               <div className="order-2 lg:order-1 lg:col-span-5">
                 <ParallaxImage
                   src={RE_CORPORATE_GCC.image}

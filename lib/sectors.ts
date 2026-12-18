@@ -15,13 +15,19 @@ export interface SectorFocusArea {
   /** What the area covers. */
   scope: string;
   /** What ByRoice does there. */
-  approach: string;
+  approach?: string;
 }
 
 export interface SectorCapability {
   title: string;
+  /** Separate paragraphs with a blank line ("\n\n"). */
   description: string;
+  /** Lead-in line shown above the bullets. */
+  bulletsLabel?: string;
   bullets: string[];
+  /** Separate paragraphs with a blank line ("\n\n"). */
+  closing?: string;
+  link?: { label: string; href: string };
 }
 
 export interface SectorStage {
@@ -39,6 +45,15 @@ export interface SectorFeatureItem {
   title: string;
   /** Short line under the title, shown in the accent colour. */
   tagline?: string;
+  /** Makes the whole card a link. */
+  href?: string;
+  /** Lead-in line shown above the bullets. */
+  bulletsLabel?: string;
+  bullets?: string[];
+  /** Separate paragraphs with a blank line ("\n\n"). */
+  closing?: string;
+  /** A labelled link at the foot of the card. */
+  link?: { label: string; href: string };
   /** Separate paragraphs with a blank line ("\n\n"). */
   description: string;
 }
@@ -52,12 +67,17 @@ export interface SectorFeatureBlock {
   heading: string;
   /** Lead-in paragraphs; the last one is highlighted as the bridge to the cards. */
   intro?: string[];
+  /** A list shown above the cards, e.g. "Potential mandates include:". */
+  bulletsLabel?: string;
+  bullets?: string[];
   items: SectorFeatureItem[];
   /** Number the cards when they describe a progression. */
   numbered?: boolean;
   closing?: string;
   /** Label of a button after the cards; it opens the enquiry section. */
   ctaLabel?: string;
+  /** A link shown after the cards. */
+  link?: { label: string; href: string };
 }
 
 export interface SectorPage {
@@ -75,12 +95,16 @@ export interface SectorPage {
     afterFocus?: SectorFeatureBlock[];
     /** After "What we can do", before the lifecycle timeline. */
     afterCapabilities?: SectorFeatureBlock[];
+    /** After the lifecycle timeline, before the engagement models. */
+    afterStages?: SectorFeatureBlock[];
+    /** After the engagement models. */
+    afterEngagements?: SectorFeatureBlock[];
   };
   focus: {
     heading: string;
     areas: SectorFocusArea[];
   };
-  capabilities: {
+  capabilities?: {
     heading: string;
     items: SectorCapability[];
   };
@@ -88,12 +112,15 @@ export interface SectorPage {
     heading: string;
     intro?: string;
     items: SectorStage[];
+    closing?: string;
   };
   engagements: {
     heading: string;
+    intro?: string;
     items: SectorEngagement[];
+    closing?: string;
   };
-  startingPoints: {
+  startingPoints?: {
     heading: string;
     lead: string;
     items: string[];
@@ -102,7 +129,11 @@ export interface SectorPage {
   cta: {
     eyebrow: string;
     title: string;
+    /** Separate paragraphs with a blank line ("\n\n"). */
     description: string;
+    tagline?: string;
+    buttonLabel?: string;
+    buttonHref?: string;
   };
 }
 
@@ -319,235 +350,507 @@ export const SECTOR_PAGES: SectorPage[] = [
   },
   {
     slug: "food-beverage",
-    name: "Food & Beverage",
+    name: "Food & Beverage Solutions",
     metaDescription:
-      "From concept and product development to scalable businesses and ongoing management. ByRoice works with entrepreneurs, restaurant owners, investors and F&B businesses.",
+      "Creating, transforming and reviving food and beverage businesses, brands and commercial assets. ByRoice works with entrepreneurs, food and beverage companies, restaurant owners, investors and international brands.",
     hero: {
       subtitle:
-        "From concept and product development to scalable businesses and ongoing management.",
+        "Creating, transforming and reviving food and beverage businesses, brands and commercial assets.",
       paragraphs: [
-        "ByRoice works with entrepreneurs, restaurant owners, investors and food and beverage businesses to identify opportunities, develop new concepts, establish operations and build commercially viable businesses.",
-        "Our focus includes restaurants, quick-service restaurants (QSRs), food chains, beverages and packaged food products.",
+        "ByRoice works with entrepreneurs, food and beverage companies, restaurant owners, investors, family offices and international brands to develop new businesses, transform existing operations and unlock commercial value.",
+        "Our engagements span the food and beverage industry, from the development of individual products and restaurant concepts to brand commercialisation, market entry, business transformation and industry consolidation.",
+        "We bring together commercial strategy, product development, brand development, real estate, technology, research and implementation capabilities through a coordinated, mandate-based approach.",
+        "Whether developing a new beverage brand, establishing a restaurant, introducing an international product to India or reviving a dormant food brand, ByRoice supports the process from assessment to implementation and launch.",
       ],
     },
     focus: {
-      heading: "Where we work",
+      heading: "Our Focus Areas",
       areas: [
         {
-          title: "Restaurants & Dining Businesses",
+          title: "Food Products",
           scope:
-            "Independent restaurants, cafés, casual dining establishments, specialty dining concepts and existing restaurant businesses.",
-          approach:
-            "We work on concept development, market positioning, feasibility, establishment, launch, operational improvement, expansion and management.",
+            "Development and commercialisation of food products across packaged foods, speciality foods, alternative proteins, plant-based products, functional foods and emerging food categories.",
         },
         {
-          title: "QSRs & Scalable Food Chains",
+          title: "Beverages",
           scope:
-            "Quick-service restaurants, fast-casual concepts, takeaway formats, delivery-oriented businesses and multi-outlet food brands.",
-          approach:
-            "We develop repeatable business models, standardised operating systems, supply chains and franchise-ready formats designed for sustainable expansion.",
+            "Development, positioning and commercialisation of alcoholic and non-alcoholic beverages, including speciality beverages, botanical drinks, fermented beverages, coffee, tea and premium beverage brands.",
         },
         {
-          title: "Beverages & Packaged Food",
+          title: "Restaurants & Foodservice",
           scope:
-            "Non-alcoholic beverages, specialty drinks, packaged food products and emerging F&B brands.",
-          approach:
-            "We identify market opportunities and product niches, develop concepts, coordinate product development and manufacturing, and establish supply chains and distribution channels.",
+            "Creation, transformation and commercial development of restaurants, cafés, quick-service restaurants, cloud kitchens, food courts and other foodservice businesses.",
+        },
+        {
+          title: "Consumer Brands",
+          scope:
+            "Creation, repositioning, expansion and revival of food and beverage brands across retail, institutional, hospitality and direct-to-consumer markets.",
+        },
+        {
+          title: "Manufacturing & Processing",
+          scope:
+            "Commercial development and transformation of food processing, beverage production, packaging and manufacturing businesses, supported by specialist technical and production partners.",
+        },
+        {
+          title: "Acquisitions & Consolidation",
+          scope:
+            "Identification, acquisition, transformation and consolidation of food and beverage businesses as part of investment, expansion and industry consolidation strategies.",
         },
       ],
     },
     capabilities: {
-      heading: "What we can do",
+      heading: "Our Capabilities",
       items: [
         {
-          title: "Opportunity Discovery & Feasibility",
+          title: "Market Intelligence & Commercial Feasibility",
           description:
-            "Identify underserved markets, emerging consumption trends and commercially viable opportunities across food service and packaged products.",
+            "Assessment of market demand, consumer behaviour, competitive positioning, pricing, product categories, geographic opportunities and commercial viability.",
+          bulletsLabel: "Our assessments may include:",
           bullets: [
-            "Market research and opportunity identification",
-            "Customer, competitor and demand assessment",
-            "Location studies and commercial feasibility",
-            "Business models, financial projections and unit economics",
+            "Market and category analysis",
+            "Consumer and customer segmentation",
+            "Competitive intelligence",
+            "Pricing and margin assessment",
+            "Investment and capital requirements",
+            "Unit economics",
+            "Location and catchment analysis",
+            "Commercial feasibility",
           ],
+          closing:
+            "We evaluate whether a proposed product, brand or business has a commercially viable opportunity before significant resources are committed.",
         },
         {
-          title: "Conceptualisation & Business Architecture",
+          title: "Product Development & Innovation",
           description:
-            "Develop differentiated F&B concepts and the commercial structures needed to establish and operate them.",
-          bullets: [
-            "Restaurant, QSR and beverage conceptualisation",
-            "Business models and revenue strategies",
-            "Customer positioning and brand architecture",
-            "Organisational structures and operating models",
-          ],
+            "Development of new food and beverage propositions, from initial concept to commercially viable products.\n\nOur engagements may cover product conceptualisation, ingredient identification, formulation coordination, prototyping, sensory evaluation, packaging requirements, production feasibility and commercial positioning.\n\nWe also explore opportunities involving underutilised ingredients, alternative food sources, traditional products and emerging consumer preferences.",
+          bullets: [],
+          closing:
+            "Technical formulation, nutritional assessment, food safety, shelf-life validation and laboratory testing are undertaken in coordination with qualified food technologists, laboratories and specialist partners.",
         },
         {
-          title: "Food, Beverage & Menu Development",
+          title: "Brand Creation & Development",
           description:
-            "Develop products and menus that balance customer appeal, differentiation, operational practicality and commercial viability.",
-          bullets: [
-            "Menu conceptualisation and product strategy",
-            "Beverage concepts and product development",
-            "Recipe standardisation and product specifications",
-            "Packaging, pricing and product positioning",
-          ],
+            "Creation of new food and beverage brands and transformation of existing brands.\n\nOur capabilities encompass brand strategy, naming, identity, product positioning, packaging development, portfolio architecture, pricing strategy and customer communication.",
+          bullets: [],
+          closing:
+            "Brand development is approached as part of the wider commercial proposition, ensuring alignment between the product, target customer, price, distribution model and business objectives.",
         },
         {
-          title: "Restaurant & QSR Establishment",
+          title: "Restaurant & Foodservice Development",
           description:
-            "Coordinate the resources, specialists and activities required to establish and launch new food service businesses.",
+            "Development of restaurant and foodservice businesses from initial concept to commercial launch.",
+          bulletsLabel: "Our engagements may encompass:",
           bullets: [
-            "Location selection and establishment planning",
-            "Kitchen layouts, interiors and equipment coordination",
-            "Supplier development, recruitment and training",
-            "Operational readiness, testing and launch",
+            "Concept development",
+            "Cuisine and format selection",
+            "Commercial feasibility",
+            "Location identification",
+            "Menu development coordination",
+            "Pricing and unit economics",
+            "Brand identity",
+            "Kitchen and service infrastructure planning",
+            "Supplier identification",
+            "Recruitment coordination",
+            "Technology and management systems",
+            "Pre-launch preparation",
+            "Commercial launch",
           ],
+          closing:
+            "We work with entrepreneurs, property owners, hospitality businesses and investors seeking to establish new foodservice concepts or develop existing assets into commercially viable food and beverage destinations.\n\nPhysical construction, kitchen engineering and specialist installations are coordinated through appropriate professional partners.",
         },
         {
-          title: "Scalable & Franchise-Ready Systems",
+          title: "Manufacturing & Production Establishment",
           description:
-            "Develop repeatable operating models that support expansion beyond a single successful outlet.",
-          bullets: [
-            "Standard operating procedures and workflows",
-            "Recipe, quality and service standardisation",
-            "Central kitchen and supply chain models",
-            "Franchise architecture, training and operating systems",
-          ],
+            "Assessment and establishment of production capabilities required to commercialise food and beverage products.\n\nWe evaluate alternative production models, including dedicated manufacturing facilities, contract manufacturing, co-packing, private-label production and strategic manufacturing partnerships.\n\nOur capabilities include production partner identification, commercial evaluation, supplier development, infrastructure assessment, packaging coordination and production readiness.",
+          bullets: [],
+          closing:
+            "The appropriate manufacturing model is determined by product requirements, investment capacity, production volumes, quality standards and scalability.",
         },
         {
-          title: "Manufacturing & Supply Chain Development",
+          title: "Sourcing & Supply Chain Development",
           description:
-            "Establish sourcing, production and fulfilment arrangements for restaurants, food chains and packaged products.",
-          bullets: [
-            "Ingredient and supplier sourcing",
-            "Contract manufacturing and production partnerships",
-            "Packaging and procurement development",
-            "Inventory, logistics and supply chain planning",
-          ],
+            "Identification and development of commercially viable sourcing and supply arrangements across ingredients, packaging, manufacturing, storage and distribution.\n\nOur engagements may include supplier identification, commercial evaluation, procurement structures, supply continuity assessment, inventory systems and traceability requirements.",
+          bullets: [],
+          closing:
+            "We assess opportunities to improve cost efficiency, reduce dependency, strengthen supply reliability and support business expansion.",
         },
         {
-          title: "Distribution & Commercialisation",
+          title: "Commercialisation & Go-to-Market",
           description:
-            "Develop market entry strategies, sales channels and commercial partnerships for F&B products and businesses.",
+            "Development and implementation of commercial strategies that connect products and businesses with their intended customers.",
+          bulletsLabel: "Our capabilities include:",
           bullets: [
-            "Retail and HoReCa distribution development",
-            "Distributor and channel partner identification",
-            "Pricing, sales and go-to-market strategy",
-            "Institutional, online and direct-to-consumer channels",
+            "Commercial positioning",
+            "Pricing and revenue models",
+            "Product portfolio development",
+            "Sales channel identification",
+            "Distribution strategy",
+            "Retail and institutional partnerships",
+            "E-commerce and direct-to-consumer strategies",
+            "Customer acquisition planning",
+            "Product and brand launches",
           ],
+          closing:
+            "We evaluate commercialisation strategies based on the nature of the product, target customer, investment capacity, distribution economics and long-term business objectives.",
         },
         {
-          title: "Brand Development & Marketing",
+          title: "Sales & Distribution Development",
           description:
-            "Build distinctive F&B brands and develop strategies to attract, acquire and retain customers.",
-          bullets: [
-            "Brand identity and market positioning",
-            "Packaging and customer experience development",
-            "Launch campaigns and marketing strategy",
-            "Customer acquisition and retention",
-          ],
+            "Development and restructuring of sales and distribution capabilities for food and beverage businesses.\n\nOur engagements may involve identification and assessment of distributors, dealers, wholesalers, retail partners, hospitality customers, institutional buyers and other commercial channels.",
+          bullets: [],
+          closing:
+            "We support the establishment of sales structures, commercial partnerships, channel onboarding, sales processes, customer management systems and performance monitoring frameworks.",
         },
         {
-          title: "Expansion & Business Transformation",
+          title: "International Market Entry & Expansion",
           description:
-            "Help existing F&B businesses improve performance, enter new markets, establish additional outlets or restructure operations.",
-          bullets: [
-            "Multi-outlet and geographic expansion",
-            "Franchise development and rollout planning",
-            "Revenue improvement and cost optimisation",
-            "Restaurant repositioning, turnaround and revival",
-          ],
+            "Assistance to international food and beverage brands seeking to enter India, and Indian businesses evaluating opportunities in international markets.\n\nOur engagements may cover market assessment, commercial feasibility, product and brand localisation, import and distribution partner identification, local commercial establishment and market launch.\n\nFor international brands entering India, we evaluate appropriate entry models, including direct entry, distribution, licensing, franchising, joint ventures and acquisitions.",
+          bullets: [],
+          closing:
+            "Regulatory, import, taxation, product registration and licensing requirements are addressed through qualified professional partners.",
+          link: { label: "Explore Market Entry & GCC Solutions", href: "/solutions/gcc" },
         },
         {
-          title: "Operations & Business Management",
+          title: "Business Transformation",
           description:
-            "Undertake defined commercial and operational responsibilities for restaurants, food chains and F&B businesses.",
+            "Assessment and transformation of existing food and beverage businesses facing commercial, operational or strategic challenges.",
+          bulletsLabel: "Our capabilities include:",
           bullets: [
-            "Full or partial business management",
-            "Procurement, vendor and workforce oversight",
-            "Sales, revenue and operational performance management",
-            "Quality systems, reporting and continuous improvement",
+            "Business and operational audits",
+            "Commercial repositioning",
+            "Product and menu rationalisation",
+            "Pricing and margin improvement",
+            "Procurement and cost optimisation",
+            "Brand transformation",
+            "Sales and distribution restructuring",
+            "Technology modernisation",
+            "Organisational restructuring",
+            "Expansion strategy",
           ],
+          closing:
+            "We work with businesses seeking to improve commercial performance, address structural inefficiencies, enter new markets or develop additional revenue opportunities.",
+        },
+        {
+          title: "Brand & Business Revival",
+          description:
+            "Identification and recovery of commercial value from dormant, discontinued or underperforming food and beverage brands and businesses.\n\nOur engagements may involve assessment of brand heritage, intellectual property, customer recognition, existing assets, commercial relevance and revival feasibility.\n\nRevival strategies may include product redevelopment, premium repositioning, brand modernisation, new manufacturing arrangements, licensing and commercial relaunch.",
+          bullets: [],
+          closing:
+            "We seek to distinguish between historical recognition and commercially recoverable value before undertaking a revival mandate.",
+        },
+        {
+          title: "Franchising & Business Expansion",
+          description:
+            "Development of commercially scalable models for food and beverage businesses seeking to expand beyond their existing locations or markets.\n\nOur capabilities include franchise feasibility, business model standardisation, unit economics, operating frameworks, franchise structures, territory planning, technology systems and franchise partner identification.\n\nWe evaluate alternative expansion models, including company-owned outlets, franchising, licensing, joint ventures and strategic partnerships.",
+          bullets: [],
+          closing:
+            "Expansion is approached as a commercial and operational decision rather than simply an increase in the number of locations.",
+        },
+        {
+          title: "Acquisitions & Industry Consolidation",
+          description:
+            "Identification and development of acquisition and consolidation opportunities across fragmented food and beverage markets.\n\nThrough our Private Capital Solutions, ByRoice works with investors, family offices, private equity firms and business owners on mandates involving:",
+          bullets: [
+            "Investment origination",
+            "Acquisition target identification",
+            "Commercial due diligence",
+            "Platform acquisitions",
+            "Restaurant and foodservice consolidation",
+            "Food and beverage brand acquisitions",
+            "Post-acquisition transformation",
+            "Shared capability development",
+            "Franchise and operating model restructuring",
+          ],
+          closing:
+            "Our approach evaluates opportunities to create value through scale, procurement, brand development, technology, distribution, standardisation and improved commercial performance.\n\nByRoice undertakes both client-mandated engagements and independently originated investment opportunities.",
+          link: { label: "Explore Private Capital Solutions", href: "/solutions/capital" },
+        },
+        {
+          title: "Real Estate & Commercial Asset Activation",
+          description:
+            "Development of food and beverage opportunities within existing and emerging commercial assets.\n\nWe work with property owners, developers, hospitality businesses and investors to identify appropriate food and beverage concepts for their assets.",
+          bulletsLabel: "Potential engagements include:",
+          bullets: [
+            "Restaurant and café tenant identification",
+            "Food court development",
+            "Hospitality dining concepts",
+            "Commercial property activation",
+            "Destination dining",
+            "Adaptive reuse of existing properties",
+            "Food and beverage-led destination development",
+            "Tenant mix and commercial positioning",
+          ],
+          closing:
+            "Our approach considers the relationship between the property, customer catchment, food and beverage proposition, operating model and commercial viability.",
+          link: { label: "Explore Real Estate Solutions", href: "/solutions/real-estate" },
+        },
+        {
+          title: "Software, AI & Digital Transformation",
+          description:
+            "Development and implementation of technology capabilities for food and beverage businesses.",
+          bulletsLabel: "Our engagements may cover:",
+          bullets: [
+            "Websites and e-commerce platforms",
+            "Ordering and delivery systems",
+            "Customer relationship management",
+            "Inventory and procurement systems",
+            "Restaurant management platforms",
+            "Multi-location management systems",
+            "Sales and distribution monitoring",
+            "Franchise management systems",
+            "Customer analytics",
+            "AI and workflow automation",
+          ],
+          closing:
+            "We evaluate technology based on its ability to improve commercial performance, operational visibility, customer experience and organisational efficiency.",
+          link: { label: "Explore Software & AI Solutions", href: "/solutions/software-ai" },
         },
       ],
     },
     stages: {
-      heading: "At any stage of the business lifecycle.",
-      intro:
-        "ByRoice can work with you before a concept exists, during development, after launch or when an established F&B business needs to improve or expand.",
+      heading: "Create. Transform. Revive.",
+      intro: "ByRoice undertakes food and beverage mandates across three core areas.",
       items: [
         {
-          title: "Before the Business Exists",
+          title: "Create",
           description:
-            "You have an idea, investment opportunity, market insight or ambition to establish a restaurant, QSR, beverage brand or packaged food business.\n\nWe can help identify the opportunity, assess feasibility, develop the concept and design the business model.",
+            "Development of new food products, beverage brands, restaurants, manufacturing propositions and commercial ventures.\n\nFrom identifying an opportunity and developing the concept to establishing the capabilities required for commercial launch.",
         },
         {
-          title: "During Development",
+          title: "Transform",
           description:
-            "You have an approved concept or a business under establishment that requires product development, supplier partnerships, operational systems, recruitment or launch coordination.",
+            "Transformation of existing food and beverage businesses, brands, products and commercial assets.\n\nFrom addressing structural inefficiencies and improving commercial performance to repositioning businesses, developing new markets and establishing scalable operating models.",
         },
         {
-          title: "During Operations",
+          title: "Revive",
           description:
-            "You have an operating restaurant, food chain or beverage business seeking better revenue, stronger systems, improved supply chains or professional management.",
+            "Recovery and redevelopment of commercially recoverable value from dormant brands, discontinued products and underperforming businesses.\n\nFrom evaluating historical assets and intellectual property to developing renewed commercial propositions and coordinating relaunch.",
+        },
+      ],
+      closing:
+        "Every mandate begins with an audit to establish the opportunity, identify the challenges and determine the appropriate course of action.",
+    },
+    extraSections: {
+      afterStages: [
+        {
+          eyebrow: "Who We Work With",
+          heading: "Who We Work With",
+          items: [
+            {
+              title: "Entrepreneurs & Founders",
+              description:
+                "Individuals and teams seeking to develop new food products, beverage brands, restaurants and foodservice businesses.",
+            },
+            {
+              title: "Food & Beverage Companies",
+              description:
+                "Established businesses seeking product development, commercial expansion, brand transformation, technology integration or operational improvement.",
+            },
+            {
+              title: "Restaurant & Hospitality Businesses",
+              description:
+                "Independent restaurants, restaurant groups, hotels, resorts and foodservice operators seeking establishment, repositioning, expansion or transformation.",
+            },
+            {
+              title: "International Brands",
+              description:
+                "International food and beverage businesses seeking market entry, distribution partnerships and commercial establishment in India.",
+            },
+            {
+              title: "Property Owners & Developers",
+              description:
+                "Owners of commercial properties and hospitality assets seeking food and beverage concepts, tenants and commercial activation opportunities.",
+            },
+            {
+              title: "Investors & Family Offices",
+              description:
+                "Investors seeking acquisition opportunities, new food and beverage ventures, business transformation and industry consolidation.",
+            },
+          ],
+        },
+      ],
+      afterEngagements: [
+        {
+          eyebrow: "Process",
+          heading: "Our Approach",
+          numbered: true,
+          items: [
+            {
+              title: "Audit",
+              description:
+                "Assess the business, product, brand, market or commercial asset.\n\nIdentify the opportunity, commercial challenges, customer requirements, regulatory considerations, financial viability and potential risks.",
+            },
+            {
+              title: "Architect",
+              description:
+                "Develop the commercial proposition, business model, product strategy, brand positioning, operating framework, technology requirements and implementation roadmap.",
+            },
+            {
+              title: "Build",
+              description:
+                "Coordinate the establishment of the required capabilities, including product development, production arrangements, branding, infrastructure, sourcing, recruitment, technology and commercial partnerships.",
+            },
+            {
+              title: "Launch",
+              description:
+                "Coordinate product introduction, commercial activation, customer acquisition, distribution onboarding and operational readiness.\n\nConclude the mandate through structured handover, agreed transitional support or subsequent transformation and expansion engagements.",
+            },
+          ],
+          closing:
+            "ByRoice’s role is to create, establish or transform the business capabilities defined within the mandate, rather than assume indefinite responsibility for routine business operations.",
         },
         {
-          title: "During Expansion",
-          description:
-            "You want to establish additional outlets, develop a franchise model, introduce new products or expand into new geographic markets and distribution channels.",
+          eyebrow: "Our Work",
+          heading: "Selected Mandates",
+          items: [
+            {
+              title: "Restaurant Development",
+              tagline: "India | Foodservice",
+              description:
+                "Development of a new restaurant business from initial concept towards commercial establishment, encompassing business conceptualisation, positioning and launch-related development.",
+            },
+            {
+              title: "Plant-Based Chicken Alternative",
+              tagline: "India | Alternative Proteins",
+              description:
+                "Development of a plant-based chicken alternative using breadfruit, exploring its potential as a commercially viable food product.",
+            },
+            {
+              title: "Infused Botanicals",
+              tagline: "India | Non-Alcoholic Beverages",
+              description:
+                "Development of a botanical beverage proposition focused on the commercial potential of infused, non-alcoholic drinks.",
+            },
+            {
+              title: "Probiotic Beverage",
+              tagline: "India | Fermented Beverages",
+              description:
+                "Development of a fermented beverage proposition inspired by traditional fermentation methods and emerging consumer interest in functional beverages.",
+            },
+            {
+              title: "Packaged Herbal Tea",
+              tagline: "India | Packaged Beverages",
+              description:
+                "Development of a packaged herbal tea proposition, encompassing product conceptualisation, brand positioning and commercial development.",
+            },
+            {
+              title: "Heritage Coffee Brand",
+              tagline: "India | Coffee & Premium Consumer Brands",
+              description:
+                "Revival mandate involving a dormant heritage coffee brand, exploring its redevelopment and repositioning within the premium coffee market.",
+            },
+            {
+              title: "Scotch Whisky — India Market Entry",
+              tagline: "Scotland & India | Alcoholic Beverages",
+              description:
+                "Supporting a new Scotch whisky brand in establishing its commercial presence in India through market entry planning, website development and the establishment of an India sales office.",
+            },
+          ],
+          link: { label: "Explore Our Work", href: "/our-work" },
         },
         {
-          title: "During Transformation",
-          description:
-            "You have an underperforming restaurant, struggling F&B brand or business requiring repositioning, operational restructuring, turnaround or revival.",
+          eyebrow: "Across ByRoice",
+          heading: "Integrated Solutions",
+          intro: [
+            "Food & Beverage Solutions draws upon the wider commercial, technological, research and execution capabilities of ByRoice.",
+          ],
+          items: [
+            {
+              title: "Private Capital Solutions",
+              description:
+                "Acquisition origination, industry consolidation, investment opportunities and post-acquisition business transformation.",
+              href: "/solutions/capital",
+            },
+            {
+              title: "Real Estate Solutions",
+              description:
+                "Location assessment, commercial property identification, restaurant establishment, tenanting and food and beverage-led asset activation.",
+              href: "/solutions/real-estate",
+            },
+            {
+              title: "Market Entry & GCC Solutions",
+              description:
+                "International market entry, local commercial establishment, sales infrastructure and development of India-based business capabilities.",
+              href: "/solutions/gcc",
+            },
+            {
+              title: "Software & AI Solutions",
+              description:
+                "Digital platforms, restaurant management systems, enterprise technology, artificial intelligence and automation.",
+              href: "/solutions/software-ai",
+            },
+            {
+              title: "Tourism & Hospitality Solutions",
+              description:
+                "Hospitality business development, destination dining, experiential tourism and food and beverage integration within tourism and hospitality assets.",
+            },
+            {
+              title: "Sports, Media & Entertainment Solutions",
+              description:
+                "Food and beverage integration within sporting properties, entertainment venues, events and commercial experiences.",
+            },
+            {
+              title: "ByRoice Research",
+              description:
+                "Market intelligence, consumer research, commercial assessments, proprietary frameworks and decision-support tools.",
+              href: "/research/publications",
+            },
+          ],
         },
       ],
     },
     engagements: {
-      heading: "Ways to engage ByRoice",
+      heading: "Engagement Models",
+      intro:
+        "ByRoice undertakes standalone assignments, defined-scope engagements and comprehensive mandates.",
       items: [
         {
-          title: "A Defined Assignment",
+          title: "Advisory & Feasibility",
           description:
-            "Engage ByRoice for feasibility, concept development, menu or product development, restaurant establishment, supply chain design, franchising or a specific commercial requirement.",
+            "Independent assessments covering market opportunities, commercial viability, product propositions, restaurant concepts, expansion strategies and investment opportunities.",
         },
         {
-          title: "An Embedded Team",
+          title: "Product & Brand Development",
           description:
-            "We work alongside your founders, management, culinary, product development or operations teams to provide additional strategic, creative, commercial or execution capabilities.",
+            "Development of individual products, product portfolios, brands and commercial propositions, including coordination of specialist development and production capabilities.",
         },
         {
-          title: "A Development Partnership",
+          title: "Concept-to-Launch",
           description:
-            "We collaborate with entrepreneurs, investors, businesses and specialist partners to establish new restaurants, develop food chains, launch beverage brands or create scalable F&B ventures.",
+            "Comprehensive establishment of new food and beverage businesses, brands and foodservice concepts, from initial assessment to commercial launch.",
         },
         {
-          title: "A Management Mandate",
+          title: "Market Entry & Commercial Development",
           description:
-            "Entrust ByRoice with defined business functions or broader operational responsibilities, including commercial management, performance improvement, expansion and ongoing business operations.",
+            "Establishment and development of new commercial markets, sales channels, distribution networks and international market entry strategies.",
+        },
+        {
+          title: "Transformation & Expansion",
+          description:
+            "Defined mandates covering commercial restructuring, business modernisation, franchise development, operational improvement and geographic expansion.",
+        },
+        {
+          title: "Revival & Relaunch",
+          description:
+            "Assessment, redevelopment and commercial relaunch of dormant brands, discontinued products and underperforming businesses.",
+        },
+        {
+          title: "Acquisition & Consolidation",
+          description:
+            "Client-mandated and independently originated acquisition, consolidation and post-acquisition transformation opportunities.",
         },
       ],
-    },
-    startingPoints: {
-      heading: "You may already have the ingredients.",
-      lead: "A ByRoice engagement can begin with:",
-      items: [
-        "An idea for a new restaurant, café or QSR",
-        "A successful restaurant concept that could become a chain",
-        "An existing restaurant requiring better systems or professional management",
-        "A food concept that needs to be developed into a franchise-ready business",
-        "An opportunity for a differentiated beverage or packaged food product",
-        "A recipe, product formulation or manufacturing capability seeking commercial application",
-        "An F&B brand requiring new supply chains, distribution channels or market access",
-        "An underperforming restaurant or food business that needs repositioning or revival",
-      ],
-      ctaLabel: "Tell Us What You Have",
+      closing:
+        "Commercial arrangements, responsibilities, deliverables and timelines are determined according to the requirements of each engagement.",
     },
     cta: {
-      eyebrow: "Food & Beverage",
-      title: "What could we create or grow together?",
+      eyebrow: "Food & Beverage Solutions",
+      title: "Develop Your Next Food & Beverage Opportunity",
       description:
-        "Whether you’re developing a restaurant, building a scalable QSR chain, introducing a beverage brand or transforming an existing F&B business, let’s discuss how ByRoice can help.",
+        "Whether creating a new food product, establishing a restaurant, introducing an international beverage brand, transforming an existing business or consolidating opportunities across the food and beverage industry, ByRoice can assist at any stage of the mandate.\n\nFrom assessment and commercial strategy to implementation and launch.",
+      tagline: "Independent thinking. Relentless execution.",
+      buttonLabel: "Contact Food & Beverage Solutions",
+      buttonHref: "/contact",
     },
   },
   {
@@ -893,233 +1196,833 @@ export const SECTOR_PAGES: SectorPage[] = [
   },
   {
     slug: "sports-events",
-    name: "Sports & Events",
+    name: "Sports, Media & Entertainment Solutions",
     metaDescription:
-      "From original concepts to competitions, events and commercially sustainable properties. ByRoice conceptualises, develops, organises and manages sports competitions and events.",
+      "Creating, transforming and commercialising sports, media, entertainment and experiential properties. ByRoice works with sports organisations, media companies, rights holders, brands, entrepreneurs and investors.",
     hero: {
       subtitle:
-        "From original concepts to competitions, events and commercially sustainable properties.",
+        "Creating, transforming and commercialising sports, media, entertainment and experiential properties.",
       paragraphs: [
-        "ByRoice works with businesses, institutions, sports organisations, sponsors and investors to conceptualise, develop, organise and manage sports competitions and events.",
-        "Our capabilities extend from event planning and execution to original format development, sponsorship, commercial rights, league architecture and ongoing property management.",
+        "ByRoice works with sports organisations, media companies, broadcasters, production houses, event organisers, rights holders, brands, entrepreneurs and investors to develop new properties, transform existing businesses and unlock commercial value.",
+        "Our engagements span sports, media, entertainment, events, experiences, talent, intellectual property and commercial rights.",
+        "We bring together research, creative development, commercial strategy, technology, intellectual property development and implementation capabilities through a coordinated, mandate-based approach.",
+        "From developing an entirely new sporting competition or television format to transforming an existing league, commercialising a media property or reviving a dormant event, ByRoice supports the process from assessment to development, establishment and launch.",
       ],
     },
     focus: {
-      heading: "Where we work",
+      heading: "Our Focus Areas",
       areas: [
         {
-          title: "Sports Competitions & Leagues",
+          title: "Sports",
           scope:
-            "School and college competitions, amateur and professional tournaments, city and regional championships, multi-location competitions and franchise-based sports leagues.",
-          approach:
-            "We develop competition concepts, formats, participation models, organisational structures, commercial strategies and execution plans.",
+            "Development, transformation and commercialisation of sporting competitions, leagues, championships, tournaments, sporting formats and sports-related businesses.",
         },
         {
-          title: "Corporate & Institutional Events",
+          title: "Media & Productions",
           scope:
-            "Corporate events, institutional programmes, competitions, conventions, exhibitions, award programmes and organised public events.",
-          approach:
-            "From conceptualisation and planning to production coordination, participant management, sponsorship and execution.",
+            "Development of television and streaming properties, documentaries, factual programming, digital media platforms, publishing propositions and original content formats.",
         },
         {
-          title: "Original Sports & Event Properties",
+          title: "Events & Experiences",
           scope:
-            "Original competitions, proprietary event formats, recurring championships, participatory events and commercially exploitable sports properties.",
-          approach:
-            "We develop the underlying intellectual property, operating model, brand, commercial rights, partnerships and expansion strategy.",
-        },
-      ],
-    },
-    capabilities: {
-      heading: "What we can do",
-      items: [
-        {
-          title: "Opportunity Discovery & Conceptualisation",
-          description:
-            "Identify opportunities for new competitions, sporting properties, recurring events and commercially viable event businesses.",
-          bullets: [
-            "Sports and event opportunity identification",
-            "Original competition and event concepts",
-            "Audience, participant and market assessment",
-            "Commercial feasibility and business modelling",
-          ],
+            "Creation and commercial development of corporate events, exhibitions, conferences, festivals, public events, competitive experiences and destination-based experiences.",
         },
         {
-          title: "Competition & Event Architecture",
-          description:
-            "Develop the formats, structures and operating models required to establish and deliver organised events and competitions.",
-          bullets: [
-            "Competition formats, rules and participation models",
-            "Tournament, championship and league structures",
-            "Event programming and scheduling",
-            "Operational planning and governance frameworks",
-          ],
+          title: "Entertainment",
+          scope:
+            "Development of original entertainment properties, reality formats, game shows, interactive experiences and research-led support for film, television and digital productions.",
         },
         {
-          title: "Sports Property & League Development",
-          description:
-            "Create and develop sports properties with the potential for recurring participation, audience development and commercial growth.",
-          bullets: [
-            "Sports property conceptualisation and establishment",
-            "School, college, city and regional competition networks",
-            "Franchise and team participation models",
-            "League development and expansion planning",
-          ],
+          title: "Talent & Representation",
+          scope:
+            "Development of commercial opportunities involving athletes, creators, entertainers, presenters, experts and other individuals associated with sports, media and entertainment properties.",
         },
         {
-          title: "Event Planning & Execution",
-          description:
-            "Coordinate the resources, suppliers, personnel and operational requirements necessary to deliver events and competitions.",
-          bullets: [
-            "Event planning, budgeting and scheduling",
-            "Venue, infrastructure and production coordination",
-            "Vendor, workforce and participant management",
-            "Event-day operations and execution oversight",
-          ],
+          title: "Intellectual Property & Licensing",
+          scope:
+            "Creation, development, commercialisation and licensing of original formats, concepts, brands, competition structures and other intellectual properties.",
         },
         {
-          title: "Sponsorship & Commercial Partnerships",
-          description:
-            "Develop commercial partnerships that support event delivery, audience development and long-term property value.",
-          bullets: [
-            "Sponsorship strategy and package development",
-            "Title, presenting and category sponsorships",
-            "Brand partnerships and commercial activations",
-            "Sponsor acquisition and relationship management",
-          ],
-        },
-        {
-          title: "Media, Broadcasting & Content Rights",
-          description:
-            "Develop and commercialise the media opportunities associated with sporting competitions and events.",
-          bullets: [
-            "Broadcast and streaming rights development",
-            "Media production and distribution partnerships",
-            "Digital content and audience engagement strategies",
-            "Highlights, short-form content and rights packaging",
-          ],
-        },
-        {
-          title: "Ticketing, Participation & Revenue Development",
-          description:
-            "Develop commercial models and revenue opportunities across event participation, attendance and related activities.",
-          bullets: [
-            "Registration and participation models",
-            "Ticketing and access strategies",
-            "Merchandise, licensing and ancillary revenue",
-            "Commercial pricing and revenue optimisation",
-          ],
-        },
-        {
-          title: "Brand, Marketing & Audience Development",
-          description:
-            "Build event identities, attract participants and audiences, and establish recognition for recurring properties.",
-          bullets: [
-            "Event and sports property branding",
-            "Marketing and promotional campaigns",
-            "Community, school and institutional outreach",
-            "Audience development and engagement",
-          ],
-        },
-        {
-          title: "Expansion, Franchising & Licensing",
-          description:
-            "Develop successful event and competition concepts into repeatable formats capable of expanding across locations and markets.",
-          bullets: [
-            "Multi-city and multi-region expansion",
-            "Standardised event operating systems",
-            "Franchise, licensing and local delivery models",
-            "Strategic partnerships and territory development",
-          ],
-        },
-        {
-          title: "Event & Sports Property Management",
-          description:
-            "Undertake ongoing commercial and operational responsibility for individual events, event portfolios, competitions and sports properties.",
-          bullets: [
-            "Full or partial event and property management",
-            "Competition calendars and annual operations",
-            "Sponsorship, revenue and rights management",
-            "Performance monitoring and continuous improvement",
-          ],
+          title: "Commercial Partnerships & Rights",
+          scope:
+            "Development and commercialisation of sponsorship, advertising, naming rights, broadcasting rights, licensing, merchandising and other commercial opportunities associated with sports, media and entertainment properties.",
         },
       ],
     },
     stages: {
-      heading: "At any stage of an event or sports property’s development.",
+      heading: "Create. Transform. Revive.",
       items: [
         {
-          title: "At Concept Stage",
+          title: "Create",
           description:
-            "You have an idea for a competition, sporting property, corporate event or recurring programme that needs feasibility, format development and commercial planning.",
+            "Development of new sporting competitions, leagues, television formats, media platforms, entertainment properties, events, experiences and intellectual properties.",
         },
         {
-          title: "Before an Event",
+          title: "Transform",
           description:
-            "You have an approved event or competition that requires detailed planning, partners, sponsorship, production coordination and execution.",
+            "Transformation of existing properties through format redesign, commercial restructuring, audience development, technology integration, operational improvement and expansion.",
         },
         {
-          title: "For an Existing Event",
+          title: "Revive",
           description:
-            "You organise an established event or tournament and want to improve participation, sponsorship, audience reach, operations or commercial performance.",
+            "Assessment and recovery of commercially recoverable value from dormant sporting properties, discontinued events, heritage media brands and entertainment formats.",
+        },
+      ],
+      closing:
+        "Every mandate begins with an audit to determine the opportunity, commercial viability, existing capabilities and appropriate course of action.",
+    },
+    extraSections: {
+      afterFocus: [
+        {
+          eyebrow: "Sports",
+          heading: "Sports",
+          numbered: true,
+          intro: [
+            "ByRoice assists organisations in creating new sporting properties, transforming existing competitions and developing commercially sustainable sports businesses.",
+            "Our approach considers the sport itself, its participants, audiences, competition structure, commercial model, infrastructure requirements and long-term development potential.",
+          ],
+          items: [
+            {
+              title: "Sports Property Development",
+              description:
+                "Creation and development of original sporting properties, including competitions, championships, tournaments, leagues and participation-based sporting programmes.",
+              bulletsLabel: "Our engagements may encompass:",
+              bullets: [
+                "Sporting concept development",
+                "Competition architecture",
+                "Participant eligibility and classification",
+                "Competition formats and structures",
+                "Qualification and progression systems",
+                "Geographic expansion models",
+                "Institutional and franchise participation",
+                "Commercial feasibility",
+                "Audience development",
+                "Implementation and launch",
+              ],
+              closing:
+                "We work with organisations seeking to establish sporting properties at institutional, local, regional, national or international levels.",
+            },
+            {
+              title: "Competition & Format Design",
+              description:
+                "Development and transformation of sporting rules, competition structures, scoring systems, tournament formats and participant progression mechanisms.\n\nWe evaluate how changes to competition design influence competitive balance, participant engagement, audience interest, scheduling, commercial viability and the integrity of the sport.\n\nOur approach is supported by research, structured evaluation and scenario analysis.",
+            },
+            {
+              title: "League & Franchise Development",
+              description:
+                "Development of league-based and franchise-based sporting properties.\n\nOur capabilities include league architecture, franchise structures, team ownership models, participation requirements, geographic territories, competition calendars, commercial arrangements and revenue-sharing frameworks.\n\nWe assess the commercial interests of organisers, franchise owners, participants, sponsors, broadcasters and other stakeholders.",
+            },
+            {
+              title: "Sports Commercialisation",
+              description:
+                "Development of commercially sustainable revenue models for sporting properties and organisations.",
+              bulletsLabel: "Potential commercial opportunities include:",
+              bullets: [
+                "Sponsorship",
+                "Advertising",
+                "Naming rights",
+                "Franchise rights",
+                "Broadcasting and streaming rights",
+                "Ticketing",
+                "Participation fees",
+                "Merchandising",
+                "Licensing",
+                "Hospitality",
+                "Concessions",
+                "Digital experiences",
+                "Ancillary commercial activities",
+              ],
+              closing:
+                "We evaluate revenue opportunities in relation to the nature, scale, audience and development stage of each sporting property.",
+            },
+            {
+              title: "Sports Development & Participation",
+              description:
+                "Development of sporting programmes and competitive structures designed to expand participation and create progression opportunities.\n\nOur engagements may involve school and institutional competitions, grassroots sporting programmes, community participation, regional championships and structured pathways into higher levels of competition.",
+            },
+            {
+              title: "Sports Property Transformation",
+              description:
+                "Assessment and transformation of existing sporting properties facing declining participation, audience disengagement, commercial underperformance, competitive imbalance or structural inefficiencies.\n\nOur capabilities include competition redesign, commercial restructuring, brand repositioning, technology integration, audience development and franchise model transformation.",
+            },
+            {
+              title: "Sports Research & Innovation",
+              description:
+                "Research-led development of sporting frameworks, competition models and proposed improvements to existing sports.\n\nByRoice Research explores the relationship between competition design, participant behaviour, tactical decision-making, audience engagement and commercial outcomes.\n\nOur research includes the Bidirectional Scoring Framework, a proposed tactical scoring framework designed to restore competitive balance in limited-overs cricket through Attack Overs and negative scoring.",
+              closing:
+                "Research-led proposals may be developed into simulations, pilot programmes, experimental competitions or implementation mandates in collaboration with relevant sporting organisations.",
+              link: { label: "Explore ByRoice Research", href: "/research/publications" },
+            },
+          ],
         },
         {
-          title: "During Expansion",
-          description:
-            "You want to develop a successful competition into a regional, national or franchise-based property, or replicate an event format across multiple locations.",
+          eyebrow: "Media & Productions",
+          heading: "Media & Productions",
+          numbered: true,
+          intro: [
+            "ByRoice assists organisations in developing media businesses, original content properties, production concepts and commercially viable media formats.",
+            "Our engagements range from the development of individual programmes and content properties to the establishment and transformation of media platforms and production businesses.",
+          ],
+          items: [
+            {
+              title: "Original Format Development",
+              description:
+                "Creation and development of original television, streaming and digital content formats.",
+              bulletsLabel: "Our capabilities include:",
+              bullets: [
+                "Format conceptualisation",
+                "Programme structure",
+                "Episode architecture",
+                "Season development",
+                "Participant and audience mechanics",
+                "Competition and elimination systems",
+                "Format documentation",
+                "Production feasibility",
+                "Commercial positioning",
+                "Adaptation and licensing strategies",
+              ],
+              closing:
+                "We develop formats with consideration for production requirements, audience engagement, repeatability, regional adaptation and commercial potential.",
+            },
+            {
+              title: "Television & Streaming Properties",
+              description:
+                "Development of original properties designed specifically for television, OTT and streaming platforms.",
+              bulletsLabel: "Potential formats include:",
+              bullets: [
+                "Reality shows",
+                "Game shows",
+                "Talent competitions",
+                "Business and workplace competitions",
+                "Culinary competitions",
+                "Fashion competitions",
+                "Factual entertainment",
+                "Interview programmes",
+                "Documentary series",
+                "Educational entertainment",
+              ],
+              closing:
+                "Our engagements may involve concept development, format architecture, production planning, broadcaster and platform proposals, commercial development and launch coordination.",
+            },
+            {
+              title: "Documentary & Non-Fiction Development",
+              description:
+                "Research, conceptualisation and development of documentary and factual programming across business, technology, industry, history, society, culture and other areas.\n\nOur capabilities include subject identification, research, narrative development, interview architecture, factual verification, production research and commercial positioning.\n\nWe also work with businesses and institutions seeking to communicate their history, capabilities, processes or contributions through research-led documentary content.",
+            },
+            {
+              title: "Media Business & Platform Development",
+              description:
+                "Creation and development of media businesses and digital content platforms.\n\nOur engagements may encompass news platforms, digital publications, specialist media properties, storytelling platforms, educational media and audience-focused content businesses.\n\nWe assess editorial positioning, audience requirements, content architecture, technology infrastructure, commercial models, distribution channels and organisational requirements.",
+            },
+            {
+              title: "Production Development & Coordination",
+              description:
+                "Development of production requirements and coordination of the specialist capabilities necessary to bring media and entertainment properties to completion.",
+              bulletsLabel: "Our engagements may include:",
+              bullets: [
+                "Production planning",
+                "Budget development",
+                "Research and pre-production",
+                "Specialist partner identification",
+                "Production infrastructure coordination",
+                "Talent requirements",
+                "Commercial arrangements",
+                "Production scheduling",
+                "Delivery and launch coordination",
+              ],
+              closing:
+                "Production responsibilities are defined according to the requirements of each mandate and may involve specialist production partners.",
+            },
+            {
+              title: "Media Commercialisation",
+              description:
+                "Development of commercial models for media businesses, content properties and original productions.\n\nPotential revenue models include broadcaster commissioning, production fees, sponsorship, advertising, branded content, subscriptions, format licensing, syndication and digital distribution.\n\nWe evaluate the appropriate commercial structure based on ownership, audience, distribution, production requirements and long-term intellectual property value.",
+            },
+            {
+              title: "Media Transformation",
+              description:
+                "Transformation of existing media businesses, publications and content properties through commercial repositioning, audience development, digital transformation, format redevelopment and new revenue models.\n\nOur engagements may include the transition of traditional media businesses into digital environments and the revival of dormant media brands or content properties.",
+            },
+          ],
         },
         {
-          title: "For Ongoing Management",
-          description:
-            "You want ByRoice to assume defined responsibility for a recurring event, competition, league or event portfolio.",
+          eyebrow: "Events & Experiences",
+          heading: "Events & Experiences",
+          numbered: true,
+          intro: [
+            "ByRoice works with organisations to create, develop, transform and commercialise events and experiential properties.",
+            "Our approach extends beyond individual event execution to the development of repeatable, commercially viable event properties capable of building audiences, attracting partners and creating long-term value.",
+          ],
+          items: [
+            {
+              title: "Event Property Development",
+              description:
+                "Creation of original event concepts and recurring event properties across business, sports, entertainment, education, culture, lifestyle and tourism.\n\nOur capabilities include event conceptualisation, format development, audience identification, participant structures, commercial feasibility, brand development and implementation planning.",
+            },
+            {
+              title: "Corporate Events & MICE",
+              description:
+                "Development and coordinated execution of corporate events, conferences, exhibitions, conventions, meetings, incentive programmes and institutional gatherings.\n\nEngagements may include concept development, event architecture, programme design, venue identification, partner coordination, technology integration, commercial planning and production coordination.",
+            },
+            {
+              title: "Festivals & Public Events",
+              description:
+                "Development of cultural, culinary, lifestyle, entertainment, community and destination-based festivals and public events.\n\nWe evaluate opportunities to create distinctive experiences, develop recurring audiences, attract commercial partners and establish sustainable event properties.",
+            },
+            {
+              title: "Competitive & Educational Experiences",
+              description:
+                "Development of structured competitive experiences across education, knowledge, skills, creativity and professional development.",
+              bulletsLabel: "Potential properties include:",
+              bullets: [
+                "Quizzes",
+                "Spelling bees",
+                "Debates",
+                "Innovation challenges",
+                "Business competitions",
+                "Skill-based competitions",
+                "Institutional championships",
+                "Educational entertainment formats",
+              ],
+              closing:
+                "Our capabilities encompass competition design, participant progression, institutional engagement, commercial development and implementation.",
+            },
+            {
+              title: "Venue & Destination Activation",
+              description:
+                "Development of sporting, entertainment and experiential programmes for stadiums, arenas, malls, hotels, resorts, public spaces, recreational facilities and other commercial assets.",
+              bulletsLabel: "Our engagements may involve:",
+              bullets: [
+                "Venue programming",
+                "Event calendars",
+                "Recurring competitions",
+                "Destination experiences",
+                "Commercial partnerships",
+                "Audience development",
+                "Hospitality and concessions",
+                "Ancillary revenue opportunities",
+                "Year-round commercial utilisation",
+              ],
+              closing:
+                "These engagements may draw upon ByRoice’s Real Estate and Tourism & Hospitality Solutions.",
+            },
+            {
+              title: "Event Commercialisation",
+              description:
+                "Development of revenue models for events and experiential properties through sponsorship, ticketing, participation fees, exhibition space, hospitality, merchandising, concessions, licensing and media partnerships.",
+            },
+            {
+              title: "Event Transformation & Revival",
+              description:
+                "Assessment and redevelopment of existing or dormant events, festivals, competitions and experiential properties.\n\nOur capabilities include concept redevelopment, commercial restructuring, audience repositioning, operational redesign, brand modernisation and coordinated relaunch.",
+            },
+          ],
+        },
+        {
+          eyebrow: "Entertainment",
+          heading: "Entertainment",
+          numbered: true,
+          intro: [
+            "ByRoice assists organisations in developing original entertainment properties and strengthening the commercial, creative and factual foundations of entertainment productions.",
+          ],
+          items: [
+            {
+              title: "Entertainment Property Development",
+              description:
+                "Creation and development of original entertainment concepts across television, streaming, digital media, live experiences and interactive formats.\n\nOur engagements may involve format development, audience mechanics, participant engagement, narrative structures, commercial models and implementation planning.",
+            },
+            {
+              title: "Reality & Game Show Development",
+              description:
+                "Development of structured entertainment formats built around competition, participation, challenges, performance and audience engagement.\n\nOur capabilities include programme architecture, contestant structures, scoring mechanisms, elimination systems, episode progression, season formats and commercial integration.\n\nFormats may be designed for regional, national or international adaptation.",
+            },
+            {
+              title: "Script & Story Intelligence",
+              description:
+                "Research-led assessment of film, television and digital entertainment scripts to improve factual accuracy, historical consistency, technical authenticity and narrative credibility.\n\nByRoice works with writers, directors, producers and production houses to identify factual, contextual and logical inconsistencies before or during production.",
+              bulletsLabel: "Our assessments may cover:",
+              bullets: [
+                "Factual accuracy",
+                "Historical accuracy",
+                "Scientific and technological accuracy",
+                "Professional and occupational authenticity",
+                "Business and financial accuracy",
+                "Geographic and cultural accuracy",
+                "Institutional and procedural accuracy",
+                "Chronology and continuity",
+                "Period-specific details",
+                "Contemporary social and technological context",
+                "Internal story logic",
+              ],
+              closing:
+                "Where specialist expertise is required, assessments may involve relevant subject-matter professionals.",
+            },
+            {
+              title: "Script Assessment & Accuracy Reports",
+              description:
+                "Our script and story assessment engagements may include a structured, scene-by-scene review identifying inaccuracies, inconsistencies, contextual issues and areas requiring further research.",
+              bulletsLabel: "Deliverables may include:",
+              bullets: [
+                "Annotated script assessments",
+                "Factual and historical verification reports",
+                "Technical authenticity assessments",
+                "Chronology and continuity observations",
+                "Alternative factual references",
+                "Recommendations for correction or adaptation",
+                "Supporting research and source material",
+              ],
+              closing:
+                "The objective is to strengthen the credibility of the production without unnecessarily restricting creative expression.\n\nCreative decisions remain with the writers, directors and production teams.",
+            },
+            {
+              title: "Production Research & Authenticity Support",
+              description:
+                "Research and advisory support for productions involving specialised industries, historical periods, professional environments, institutions, technologies or unfamiliar cultural contexts.\n\nEngagements may involve background research, expert identification, contextual documentation and coordination of specialist inputs during development and production.",
+            },
+            {
+              title: "Entertainment Commercialisation",
+              description:
+                "Development of commercial opportunities around entertainment properties, including sponsorship, branded integration, format licensing, distribution partnerships, merchandising, live adaptations and ancillary experiences.",
+            },
+          ],
+        },
+        {
+          eyebrow: "Talent",
+          heading: "Talent & Representation",
+          intro: [
+            "Individuals associated with sports, media and entertainment properties may possess commercial value beyond their primary professional activities.",
+            "ByRoice assists organisations and individuals in identifying, developing and structuring appropriate commercial opportunities.",
+          ],
+          items: [
+            {
+              title: "Talent Commercial Development",
+              description:
+                "Assessment of an individual’s commercial positioning, audience, professional capabilities and potential brand or business opportunities.",
+            },
+            {
+              title: "Representation & Partnerships",
+              description:
+                "Identification and development of appropriate relationships involving athletes, creators, entertainers, presenters, experts, brands, event organisers and media properties.",
+            },
+            {
+              title: "Sponsorship & Endorsements",
+              description:
+                "Development and coordination of sponsorship, endorsement, ambassador and promotional opportunities aligned with the individual’s professional identity and commercial objectives.",
+            },
+            {
+              title: "Talent-Led Properties",
+              description:
+                "Development of original content, events, experiences, programmes and business concepts built around an individual’s expertise, audience or public identity.",
+            },
+          ],
+          closing:
+            "Representation arrangements, exclusivity, rights, commercial terms and responsibilities are determined according to the requirements of each engagement.",
+        },
+        {
+          eyebrow: "Intellectual Property",
+          heading: "Intellectual Property & Licensing",
+          intro: [
+            "Intellectual property is central to the long-term commercial value of sports, media and entertainment businesses.",
+            "A sporting competition, television format, recurring event or entertainment property may create value beyond its initial execution through replication, adaptation, licensing and commercial expansion.",
+            "ByRoice assists organisations in identifying, developing, structuring and commercialising these opportunities.",
+          ],
+          items: [
+            {
+              title: "IP Creation & Development",
+              description:
+                "Development of original sporting formats, competition structures, entertainment concepts, programme formats, event properties and associated commercial systems.",
+            },
+            {
+              title: "Format Architecture & Documentation",
+              description:
+                "Development of structured format documentation covering the defining characteristics, rules, processes, creative elements, production requirements and commercial structures of a property.",
+            },
+            {
+              title: "Ownership & Rights Structuring",
+              description:
+                "Identification and structuring of ownership, usage, production, distribution, adaptation, licensing and commercial rights.\n\nLegal protection, registration and contractual documentation are coordinated through qualified intellectual property and legal professionals.",
+            },
+            {
+              title: "Licensing & Replication",
+              description:
+                "Development of licensing and replication models enabling properties to be introduced across different territories, languages, institutions, platforms or operating partners.",
+            },
+            {
+              title: "Regional & International Adaptation",
+              description:
+                "Assessment and development of appropriate adaptations for different cultural, geographic, commercial and audience environments while preserving the defining identity of the original property.",
+            },
+            {
+              title: "IP Revival",
+              description:
+                "Assessment and redevelopment of dormant sporting properties, event brands, television formats, media brands and other entertainment-related intellectual assets.",
+            },
+          ],
+        },
+        {
+          eyebrow: "Dosa Batter Strategy",
+          heading: "Replication & Expansion",
+          intro: [
+            "Through the Dosa Batter Strategy, ByRoice evaluates how the underlying capabilities of a successful property can be used to create additional commercial opportunities.",
+            "A sporting competition may be replicated across multiple cities. A television format may be adapted across different languages. A successful event may become a recurring international property. A production system may support multiple original content formats.",
+            "We identify the transferable elements of each property and develop appropriate structures for replication, licensing, franchising, diversification and expansion.",
+          ],
+          items: [],
+          link: { label: "Explore the Dosa Batter Strategy", href: "/research/frameworks" },
+        },
+        {
+          eyebrow: "Commercial",
+          heading: "Commercial Partnerships & Rights",
+          intro: [
+            "ByRoice assists rights holders, property owners, organisers and brands in developing commercial opportunities across sports, media, entertainment and events.",
+            "Our engagements may involve the assessment, structuring, packaging and commercialisation of individual rights or comprehensive commercial inventories.",
+          ],
+          items: [
+            {
+              title: "Property & Rights Evaluation",
+              description:
+                "Assessment of a property’s audience, participation, visibility, commercial inventory, brand relevance, distribution potential and revenue opportunities.",
+            },
+            {
+              title: "Sponsorship Development",
+              description:
+                "Development of sponsorship structures, commercial packages, partnership propositions, sponsor identification and negotiation support.",
+            },
+            {
+              title: "Advertising & Brand Integration",
+              description:
+                "Development of advertising opportunities and appropriate brand integration across sporting properties, media productions, entertainment formats, events and digital platforms.",
+            },
+            {
+              title: "Naming & Association Rights",
+              description:
+                "Development and commercialisation of naming rights, presenting partnerships, category partnerships, official supplier arrangements and other forms of commercial association.",
+            },
+            {
+              title: "Broadcasting & Distribution Rights",
+              description:
+                "Development and structuring of commercial opportunities involving television, streaming, digital distribution, syndication and content licensing.",
+            },
+            {
+              title: "Merchandising & Consumer Products",
+              description:
+                "Development of commercial opportunities involving branded merchandise, licensed products, memorabilia and associated consumer propositions.",
+            },
+            {
+              title: "Ticketing, Hospitality & Experiences",
+              description:
+                "Development of ticketing structures, premium experiences, hospitality packages, participation models and other audience-related revenue opportunities.",
+            },
+            {
+              title: "Commercial Representation",
+              description:
+                "Identification and engagement of potential sponsors, advertisers, broadcasters, licensees, distributors, production partners and strategic commercial collaborators.",
+            },
+          ],
+          closing:
+            "The ownership, exclusivity, valuation, usage and transfer of commercial rights are determined according to the relevant property and contractual arrangements.",
+        },
+        {
+          eyebrow: "Private Capital",
+          heading: "Private Capital & Investment Opportunities",
+          intro: [
+            "Sports, media and entertainment properties may represent investment opportunities beyond their immediate operating revenues.",
+            "Through our Private Capital Solutions, ByRoice evaluates opportunities involving the creation, acquisition, transformation and consolidation of businesses and intellectual properties across these industries.",
+          ],
+          bulletsLabel: "Potential mandates include:",
+          bullets: [
+            "Investment origination",
+            "Acquisition of existing sports and entertainment properties",
+            "Acquisition and revival of dormant media brands",
+            "Investment in sporting leagues and franchise structures",
+            "Media and production business acquisitions",
+            "Consolidation of fragmented event or entertainment businesses",
+            "Commercial due diligence",
+            "Post-acquisition transformation",
+            "Intellectual property-led value creation",
+          ],
+          items: [],
+          closing:
+            "ByRoice undertakes client-mandated engagements and independently originated investment opportunities.",
+          link: { label: "Explore Private Capital Solutions", href: "/solutions/capital" },
+        },
+        {
+          eyebrow: "Technology",
+          heading: "Technology & Digital Transformation",
+          intro: [
+            "Technology plays an increasingly important role in the development, management and commercialisation of sports, media and entertainment properties.",
+            "Through our Software & AI Solutions, ByRoice develops technology capabilities supporting:",
+          ],
+          bullets: [
+            "Competition and tournament management",
+            "Participant registration",
+            "Scoring and results systems",
+            "League and franchise management",
+            "Event management",
+            "Ticketing and access control",
+            "Audience engagement",
+            "Content management",
+            "Digital publishing",
+            "Media platforms",
+            "Sponsorship and commercial inventory management",
+            "Customer and participant analytics",
+            "AI-enabled research and workflow automation",
+          ],
+          items: [],
+          closing:
+            "Technology is developed around the requirements of the property, its participants, commercial partners and audiences.",
+          link: { label: "Explore Software & AI Solutions", href: "/solutions/software-ai" },
+        },
+      ],
+      afterStages: [
+        {
+          eyebrow: "Who We Work With",
+          heading: "Who We Work With",
+          items: [
+            {
+              title: "Sports Organisations",
+              description:
+                "Sports associations, governing bodies, clubs, leagues, franchise owners, institutions and competition organisers.",
+            },
+            {
+              title: "Broadcasters & Streaming Platforms",
+              description:
+                "Television networks, OTT platforms, digital publishers and content commissioning organisations.",
+            },
+            {
+              title: "Production Houses & Creative Professionals",
+              description:
+                "Film and television production houses, producers, directors, writers, researchers and content creators.",
+            },
+            {
+              title: "Event & Experience Owners",
+              description:
+                "Event organisers, festival owners, institutions, corporate organisations and owners of recurring experiential properties.",
+            },
+            {
+              title: "Brands & Commercial Partners",
+              description:
+                "Businesses seeking sponsorship, advertising, brand integration, experiential marketing and commercial partnerships.",
+            },
+            {
+              title: "Talent & Rights Holders",
+              description:
+                "Athletes, creators, entertainers, intellectual property owners and organisations holding commercial or distribution rights.",
+            },
+            {
+              title: "Property Owners & Destination Operators",
+              description:
+                "Owners and operators of stadiums, arenas, commercial properties, hospitality assets, tourism destinations and recreational facilities.",
+            },
+            {
+              title: "Investors & Entrepreneurs",
+              description:
+                "Private equity firms, family offices, entrepreneurs and investors seeking to create, acquire, transform or commercialise sports, media and entertainment businesses.",
+            },
+          ],
+        },
+      ],
+      afterEngagements: [
+        {
+          eyebrow: "Process",
+          heading: "Our Approach",
+          numbered: true,
+          items: [
+            {
+              title: "Audit",
+              description:
+                "Assess the property, business, concept or opportunity.\n\nEvaluate its audience, commercial potential, intellectual property, existing capabilities, competition, production requirements and implementation feasibility.",
+            },
+            {
+              title: "Architect",
+              description:
+                "Develop the property structure, creative or competition format, commercial model, rights framework, technology requirements, production plan and implementation roadmap.",
+            },
+            {
+              title: "Build",
+              description:
+                "Coordinate the development of the required capabilities, including format documentation, brand development, technology, production infrastructure, commercial partnerships and implementation systems.",
+            },
+            {
+              title: "Launch",
+              description:
+                "Coordinate property introduction, production, event execution, commercial activation, audience engagement and operational readiness.\n\nConclude the mandate through structured handover, agreed execution responsibilities, licensing arrangements or subsequent development and transformation engagements.",
+            },
+          ],
+        },
+        {
+          eyebrow: "Our Work",
+          heading: "Selected Work & Original Properties",
+          intro: [
+            "Our work spans original sporting properties, competition formats, educational experiences, media platforms and research-led sporting innovation.",
+          ],
+          items: [
+            {
+              title: "OarWar",
+              tagline: "Sports | Original Sporting Property",
+              description:
+                "Development of an original competitive rowing property, with structured institutional participation, regional competitions and franchise-led expansion opportunities.",
+            },
+            {
+              title: "Atheleto",
+              tagline: "Sports | Competition Development",
+              description:
+                "Development of an alternative track and field competition approach, exploring new structures for participation, competition and audience engagement.",
+            },
+            {
+              title: "Keekkoo",
+              tagline: "Education & Entertainment | Competitive Experiences",
+              description:
+                "Development of educational competition properties involving knowledge, language, skills and structured participant engagement.",
+            },
+            {
+              title: "Qatha",
+              tagline: "Media & Entertainment | Digital Property",
+              description: "Development of an original media and storytelling proposition.",
+            },
+            {
+              title: "Zamachar",
+              tagline: "Media | Digital Publishing",
+              description: "Development of a digital news and media proposition.",
+            },
+            {
+              title: "Bidirectional Scoring Framework",
+              tagline: "Sports | Research & Innovation",
+              description:
+                "A proposed tactical scoring framework for limited-overs cricket, exploring the introduction of Attack Overs and negative scoring to restore the contest between bat and ball.",
+            },
+          ],
+          link: { label: "Explore Our Work", href: "/our-work" },
+        },
+        {
+          eyebrow: "Concepts",
+          heading: "Original Formats & Development Concepts",
+          intro: [
+            "ByRoice’s original format development work includes concepts across workplace competition, culinary entertainment, fashion, documentaries and factual programming.",
+          ],
+          items: [
+            {
+              title: "The WorkPlace",
+              description:
+                "A competitive workplace reality format built around professional challenges, domain-specific assignments, team performance and longer-term project execution.",
+            },
+            {
+              title: "Kerala Cookery",
+              description:
+                "A culinary competition format incorporating structured assessment and blind tasting.",
+            },
+            {
+              title: "Fashion Reality",
+              description:
+                "A fashion competition concept focused on Indian wear, team-based challenges and creative development.",
+            },
+          ],
+          closing:
+            "These properties illustrate our approach to original format creation and are at different stages of conceptualisation and development.",
+        },
+        {
+          eyebrow: "Across ByRoice",
+          heading: "Integrated Solutions",
+          items: [
+            {
+              title: "Private Capital Solutions",
+              description:
+                "Investment origination, acquisitions, consolidation and commercial transformation of sports, media and entertainment businesses.",
+              href: "/solutions/capital",
+            },
+            {
+              title: "Real Estate Solutions",
+              description:
+                "Venue activation, stadium programming, commercial asset development and experiential utilisation of physical infrastructure.",
+              href: "/solutions/real-estate",
+            },
+            {
+              title: "Software & AI Solutions",
+              description:
+                "Digital platforms, competition management systems, media technology, audience engagement and AI-enabled capabilities.",
+              href: "/solutions/software-ai",
+            },
+            {
+              title: "Market Entry & GCC Solutions",
+              description:
+                "India market entry, international property adaptation, licensing partnerships and establishment of production or technology capabilities.",
+              href: "/solutions/gcc",
+            },
+            {
+              title: "Food & Beverage Solutions",
+              description:
+                "Commercial development of hospitality, concessions, destination dining and food and beverage experiences associated with events and entertainment properties.",
+            },
+            {
+              title: "Tourism & Hospitality Solutions",
+              description:
+                "Destination experiences, sporting tourism, festivals, hospitality partnerships and destination-based entertainment.",
+            },
+            {
+              title: "ByRoice Research",
+              description:
+                "Original frameworks, sporting research, competition design, cultural assessments and research-led commercial innovation.",
+              href: "/research/publications",
+            },
+          ],
         },
       ],
     },
     engagements: {
-      heading: "Ways to engage ByRoice",
+      heading: "Engagement Models",
       items: [
         {
-          title: "A Defined Assignment",
+          title: "Advisory & Assessment",
           description:
-            "Engage ByRoice for event conceptualisation, competition design, feasibility, sponsorship development, event execution, commercial rights or a specific project requirement.",
+            "Independent assessments covering property feasibility, commercial potential, competition structures, audience opportunities, intellectual property and revenue models.",
         },
         {
-          title: "An Embedded Team",
+          title: "Concept & Format Development",
           description:
-            "We work alongside your internal event, marketing, sports or operations teams to provide additional strategic, commercial, creative or execution capabilities.",
+            "Development of original sporting, media, entertainment and experiential concepts, including format documentation and implementation frameworks.",
         },
         {
-          title: "A Development Partnership",
+          title: "Development & Launch",
           description:
-            "We collaborate with sports organisations, institutions, investors, sponsors and other partners to establish competitions, develop original event properties or create new sports businesses.",
+            "Comprehensive or defined-scope mandates covering property development, commercial establishment, production coordination and launch.",
         },
         {
-          title: "A Management Mandate",
+          title: "Production & Event Execution",
           description:
-            "Entrust ByRoice with defined commercial or operational responsibilities for events, competitions, leagues or recurring sports properties.",
+            "Defined-duration engagements involving the coordinated production or execution of media properties, events, competitions and entertainment experiences.",
+        },
+        {
+          title: "Commercialisation & Representation",
+          description:
+            "Engagements covering sponsorship, licensing, commercial rights, partner identification, negotiation support and revenue development.",
+        },
+        {
+          title: "Transformation & Revival",
+          description:
+            "Redevelopment, restructuring, repositioning and relaunch of existing or dormant properties and businesses.",
+        },
+        {
+          title: "Research & Specialist Assignments",
+          description:
+            "Standalone research, script assessment, factual verification, technical authenticity, competition design and other specialist development mandates.",
+        },
+        {
+          title: "Licensing & IP Partnerships",
+          description:
+            "Engagements involving licensed intellectual property, jointly developed properties, format adaptation and agreed commercial partnerships.",
         },
       ],
-    },
-    startingPoints: {
-      heading: "You may already have the starting point.",
-      lead: "A ByRoice engagement can begin with:",
-      items: [
-        "An idea for a new sport, competition or recurring event",
-        "A school or college competition seeking professional organisation or expansion",
-        "A corporate event requiring conceptualisation and execution",
-        "An existing tournament seeking stronger sponsorship or commercial performance",
-        "A sports property with the potential to develop into a regional or national league",
-        "An original event format requiring standardisation, licensing or expansion",
-        "An institution or organisation seeking an external event development and management team",
-        "A sponsor or investor interested in developing a new sports or event property",
-      ],
-      ctaLabel: "Tell Us What You Have",
+      closing:
+        "Commercial arrangements may include project fees, development fees, production fees, retainers, licensing fees, royalties, performance-linked compensation, revenue participation or equity-based arrangements, where appropriate.\n\nOwnership, rights, responsibilities, commercial terms and deliverables are defined for each mandate.",
     },
     cta: {
-      eyebrow: "Sports & Events",
-      title: "What could we create or grow together?",
+      eyebrow: "Sports, Media & Entertainment Solutions",
+      title: "Develop Your Next Property",
       description:
-        "Whether you’re developing a new competition, organising an event, expanding a sports property or seeking ongoing management, let’s discuss how ByRoice can contribute.",
+        "Whether creating a new sporting league, developing an original television format, commercialising an existing event, researching a film production or reviving a dormant media property, ByRoice can assist at any stage of the mandate.\n\nFrom independent assessment and original concept development to commercial establishment, production coordination and launch.",
+      tagline: "Independent thinking. Relentless execution.",
+      buttonLabel: "Contact Sports, Media & Entertainment Solutions",
+      buttonHref: "/contact",
     },
   },
   {

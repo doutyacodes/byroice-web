@@ -106,7 +106,7 @@ export const HOME_SOLUTIONS = {
   eyebrow: "Solutions",
   heading: "Dedicated Practice Areas",
   intro:
-    "Specialist solutions practices applying ByRoice’s multidisciplinary engine across real estate, private capital, software & AI, and Global Capability Centres.",
+    "Specialist solutions practices applying ByRoice’s multidisciplinary engine across real estate, private capital, software & AI, market entry, food & beverage, sports, media & entertainment, and tourism & hospitality.",
   items: [
     {
       title: "Real Estate Solutions",
@@ -127,10 +127,28 @@ export const HOME_SOLUTIONS = {
       href: "/solutions/software-ai",
     },
     {
-      title: "GCC Solutions",
+      title: "Market Entry & GCC Solutions",
       description:
-        "Advisory, establishment, management and transformation of Global Capability Centres in India.",
+        "Market entry, commercial establishment and Global Capability Centre solutions for international businesses in India.",
       href: "/solutions/gcc",
+    },
+    {
+      title: "Food & Beverage Solutions",
+      description:
+        "Creating, transforming and reviving food and beverage businesses, brands and commercial assets.",
+      href: "/sectors/food-beverage",
+    },
+    {
+      title: "Sports, Media & Entertainment Solutions",
+      description:
+        "Creating, transforming and commercialising sports, media, entertainment and experiential properties.",
+      href: "/sectors/sports-events",
+    },
+    {
+      title: "Tourism & Hospitality Solutions",
+      description:
+        "Developing destinations, creating experiences and unlocking tourism potential.",
+      href: "/sectors/tourism",
     },
   ],
 };

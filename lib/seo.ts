@@ -121,11 +121,11 @@ export const PAGE_SEO = {
       "Software development, artificial intelligence, AI audit, AI consulting, AI implementation, enterprise software, digital transformation, process automation, digital product development",
   },
   "/solutions/gcc": {
-    title: "Global Capability Centre Solutions in India — ByRoice",
+    title: "Market Entry & GCC Solutions in India — ByRoice",
     description:
-      "Advisory, establishment, cultural integration, management and transformation of Global Capability Centres in India for businesses and investors.",
+      "Market entry, commercial establishment and Global Capability Centre solutions for international businesses, investors and portfolio companies in India.",
     keywords:
-      "Global Capability Centres, GCC India, GCC establishment, GCC consulting, GCC Bengaluru, build operate transfer, shared services, cultural integration, offshore operations, private equity GCC",
+      "Market entry India, India market entry strategy, Global Capability Centres, GCC India, GCC establishment, GCC consulting, build operate transfer, distribution partners India, cultural integration, private equity India",
   },
 
   // Research

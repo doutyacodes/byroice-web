@@ -29,9 +29,13 @@ const WAYS: Way[] = [
 export default function WaysToWork({
   title = "Ways to work with ByRoice",
   ways = WAYS,
+  intro,
+  closing,
 }: {
   title?: string;
   ways?: Way[];
+  intro?: string;
+  closing?: string;
 }) {
   return (
     <section className="px-6 py-24 sm:px-10 sm:py-28 lg:px-24 lg:py-32">
@@ -46,6 +50,7 @@ export default function WaysToWork({
           >
             {title}
           </motion.h2>
+          {intro && <p className="mt-6 text-lg leading-relaxed text-white/70">{intro}</p>}
         </div>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -68,6 +73,15 @@ export default function WaysToWork({
             </motion.div>
           ))}
         </div>
+        {closing && (
+          <div className="mt-12 max-w-3xl space-y-4 border-t border-white/10 pt-8">
+            {closing.split("\n\n").map((paragraph) => (
+              <p key={paragraph} className="text-base leading-relaxed text-white/65 sm:text-lg">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

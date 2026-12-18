@@ -31,7 +31,7 @@ export const OUR_WORK = {
   projects: [
       {
         title: "Zuppgate",
-        category: "Software & AI | Real Estate Technology",
+        category: "Real Estate | Create | India",
         description:
           "A digital access and visitor management platform designed for residential communities and commercial establishments.",
         mandate:
@@ -43,7 +43,7 @@ export const OUR_WORK = {
       },
       {
         title: "Zuppdate",
-        category: "Software | Digital Platforms",
+        category: "Software & AI | Create | India",
         description:
           "A digital platform designed for discovering and sharing structured updates, announcements and real-time information.",
         mandate:
@@ -55,7 +55,7 @@ export const OUR_WORK = {
       },
       {
         title: "Xortlist",
-        category: "Software | Digital Platforms",
+        category: "Software & AI | Create | India",
         description:
           "A digital platform built for structured listing, discovery and organisation of information.",
         mandate:
@@ -67,7 +67,7 @@ export const OUR_WORK = {
       },
       {
         title: "Keekkoo",
-        category: "Education | Media & Entertainment",
+        category: "Sports, Media & Entertainment | Create | India",
         description:
           "An educational and competitive engagement platform for children featuring knowledge-based competitions, spelling championships and quiz formats.",
         mandate:
@@ -79,7 +79,7 @@ export const OUR_WORK = {
       },
       {
         title: "Zamachar",
-        category: "Media | News | Geospatial Platforms",
+        category: "Sports, Media & Entertainment | Create | India",
         description:
           "A map-based news platform that lets readers discover local and global stories by location, with language, country and world views.",
         mandate:
@@ -91,7 +91,7 @@ export const OUR_WORK = {
       },
       {
         title: "Qatha",
-        category: "Media | Interactive Storytelling",
+        category: "Sports, Media & Entertainment | Create | India",
         description:
           "An interactive storytelling platform where stories go beyond text, combining chats, images, audio, video, games, quizzes and real-world challenges for creators and audiences alike.",
         mandate:
@@ -102,7 +102,7 @@ export const OUR_WORK = {
       },
       {
         title: "AssetMap",
-        category: "Technology | Geospatial Systems",
+        category: "Real Estate | Create | India",
         description:
           "A live, map-based dashboard enabling businesses to track physical assets and monitor their condition in real time from a single visual interface.",
         mandate:
@@ -114,7 +114,7 @@ export const OUR_WORK = {
       },
       {
         title: "OpsMap",
-        category: "Technology | Geospatial Systems",
+        category: "Software & AI | Create | India",
         description:
           "A live, map-based dashboard showing businesses where their staff and operational issues are at any given moment, turning scattered field operations into one clear visual picture.",
         mandate:
@@ -126,7 +126,7 @@ export const OUR_WORK = {
       },
       {
         title: "AI-Enabled Energy Management System",
-        category: "Software & AI | Energy | United Kingdom",
+        category: "Market Entry & GCC | Create | United Kingdom",
         description:
           "An AI-enabled energy management platform initiative originated for a London-based entrepreneur.",
         mandate:
@@ -135,7 +135,7 @@ export const OUR_WORK = {
       },
       {
         title: "Apartment and Housing Society Management",
-        category: "Community | Residential Management | India",
+        category: "Real Estate | Create | India",
         description:
           "A residential apartment and housing society management application integrating community administration, resident approvals and app-based access management.",
         mandate:
@@ -144,7 +144,7 @@ export const OUR_WORK = {
       },
       {
         title: "Bespoke Footwear",
-        category: "Consumer & Retail | Footwear | India",
+        category: "Other Sectors | Create | India",
         description:
           "A made-to-order footwear label for women and men engineered around individual sizing, personal styling and direct-to-consumer fulfilment rather than mass production.",
         mandate:
@@ -153,7 +153,7 @@ export const OUR_WORK = {
       },
       {
         title: "Bespoke Men's Formal Wear",
-        category: "Consumer & Retail | Menswear | India",
+        category: "Other Sectors | Create | India",
         description:
           "A web-based custom formal wear proposition enabling made-to-measure tailoring across fabric selection and fit with direct doorstep delivery.",
         mandate:
@@ -162,7 +162,7 @@ export const OUR_WORK = {
       },
       {
         title: "Herbal Steam Inhalation Concentrate",
-        category: "Healthcare | Botanical Wellness | India",
+        category: "Other Sectors | Create | India",
         description:
           "An herbal steam inhalation concentrate derived from the Coleus barbatus plant, rooted in traditional remedies for everyday congestion and common cold relief.",
         mandate:
@@ -171,7 +171,7 @@ export const OUR_WORK = {
       },
       {
         title: "Herbal Topical Concentrate for Wound Care",
-        category: "Healthcare | Botanical Formulations | India",
+        category: "Other Sectors | Create | India",
         description:
           "An herbal topical concentrate derived from the Strobilanthes alternata plant, developed around traditional botanical practices supporting natural wound care.",
         mandate:
@@ -180,7 +180,7 @@ export const OUR_WORK = {
       },
       {
         title: "Heritage Audio Brand",
-        category: "Premium Audio | Consumer Electronics | Europe",
+        category: "Other Sectors | Revive | United Kingdom",
         description:
           "The strategic repositioning of a heritage Anglo-German audio business into an independent premium audio brand, carrying forward its established legacy while defining a distinct identity for the contemporary market.",
         mandate:
@@ -189,7 +189,7 @@ export const OUR_WORK = {
       },
       {
         title: "Heritage Industrial Engineering Brand",
-        category: "Industrial Engineering | Manufacturing | Europe",
+        category: "Other Sectors | Revive | Germany",
         description:
           "The strategic transition of a legacy Anglo-German industrial engineering business into an independent company, establishing a distinct corporate identity while preserving its industrial heritage and engineering legacy.",
         mandate:
@@ -198,7 +198,7 @@ export const OUR_WORK = {
       },
       {
         title: "Heritage Coffee Brand",
-        category: "Food & Beverage | India",
+        category: "Food & Beverage | Revive | India",
         description:
           "A historic Kerala coffee brand that ceased operations in the 1970s.",
         mandate:
@@ -207,7 +207,7 @@ export const OUR_WORK = {
       },
       {
         title: "Home Delivery Platform",
-        category: "Hospitality & Logistics | Delivery Technology | India",
+        category: "Food & Beverage | Create | India",
         description:
           "A dedicated in-house delivery logistics platform engineered for hotels and restaurants to manage fulfilment independently of third-party aggregators.",
         mandate:
@@ -216,7 +216,7 @@ export const OUR_WORK = {
       },
       {
         title: "Infused Botanicals",
-        category: "Food & Beverage | India",
+        category: "Food & Beverage | Create | India",
         description:
           "A portfolio of non-alcoholic, botanically infused beverages formulated to offer structured complexity and social ritual without alcohol.",
         mandate:
@@ -225,7 +225,7 @@ export const OUR_WORK = {
       },
       {
         title: "Institutional Modernisation",
-        category: "Institution | Technology | India",
+        category: "Software & AI | Transform | India",
         description:
           "A longstanding religious institution in Kerala with an established community, rich cultural heritage and an extensive institutional network.",
         mandate:
@@ -234,7 +234,7 @@ export const OUR_WORK = {
       },
       {
         title: "Legal",
-        category: "Software & AI | Legal Advisory Platforms | India",
+        category: "Software & AI | Create | India",
         description:
           "An AI-enabled legal companion platform enabling individuals to submit legal issues and receive structured strategy guidance and procedural next steps.",
         mandate:
@@ -243,7 +243,7 @@ export const OUR_WORK = {
       },
       {
         title: "Medical Equipment Business",
-        category: "Healthcare | Oman",
+        category: "Other Sectors | Transform | Oman",
         description:
           "An established medical equipment trading business operating in Oman seeking strategic transformation.",
         mandate:
@@ -252,7 +252,7 @@ export const OUR_WORK = {
       },
       {
         title: "Packaged Herbal Tea",
-        category: "Food & Beverage | Consumer Products | India",
+        category: "Food & Beverage | Create | India",
         description:
           "A packaged herbal tea consumer proposition developed for retail and consumer distribution.",
         mandate:
@@ -261,7 +261,7 @@ export const OUR_WORK = {
       },
       {
         title: "Personality Analytics Platform",
-        category: "Technology | Assessment Platforms | India",
+        category: "Software & AI | Create | India",
         description:
           "A unified personality analytics platform consolidating established global assessment frameworks across personal discovery, organisational evaluation and clinical practice.",
         mandate:
@@ -270,7 +270,7 @@ export const OUR_WORK = {
       },
       {
         title: "Plant-Based Chicken Alternative",
-        category: "Food & Beverage | Consumer Products | India",
+        category: "Food & Beverage | Create | India",
         description:
           "A plant-based chicken alternative concept developed around breadfruit as a primary culinary base.",
         mandate:
@@ -279,7 +279,7 @@ export const OUR_WORK = {
       },
       {
         title: "Private Retreat to Hospitality Asset",
-        category: "Real Estate | Hospitality | India",
+        category: "Real Estate | Transform | India",
         description:
           "A privately maintained getaway property in Kerala evaluated for commercial conversion.",
         mandate:
@@ -288,7 +288,7 @@ export const OUR_WORK = {
       },
       {
         title: "Probiotic Beverage",
-        category: "Food & Beverage | Consumer Products | India",
+        category: "Food & Beverage | Create | India",
         description:
           "A fermented, tepache-inspired probiotic beverage proposition designed for the contemporary functional beverage market.",
         mandate:
@@ -297,7 +297,7 @@ export const OUR_WORK = {
       },
       {
         title: "Restaurant Development",
-        category: "Food & Beverage | India",
+        category: "Food & Beverage | Create | India",
         description:
           "A new restaurant business initiative established for the hospitality market in Kerala, India.",
         mandate:
@@ -306,7 +306,7 @@ export const OUR_WORK = {
       },
       {
         title: "Rowing Competition",
-        category: "Sports & Entertainment | Competitive Formats | India",
+        category: "Sports, Media & Entertainment | Create | India",
         description:
           "An original competitive boat-based sport formulated from the ground up to bring structured competition formats and spectator appeal to water sports.",
         mandate:
@@ -315,7 +315,7 @@ export const OUR_WORK = {
       },
       {
         title: "Spelling Bee",
-        category: "Education & Community | Competition Platforms | India",
+        category: "Sports, Media & Entertainment | Create | India",
         description:
           "An institutional spelling competition platform designed for schools to organise, administer and run structured academic spelling programmes.",
         mandate:
@@ -324,7 +324,7 @@ export const OUR_WORK = {
       },
       {
         title: "Track and Field Competition",
-        category: "Sports & Athletics | Competition Formats | India",
+        category: "Sports, Media & Entertainment | Create | India",
         description:
           "A reimagined track and field competition proposition formulated to introduce updated event formats and heightened spectator engagement to traditional athletics.",
         mandate:
@@ -333,7 +333,7 @@ export const OUR_WORK = {
       },
       {
         title: "Water Purification & Commercialisation",
-        category: "Real Estate | Water & Utilities | India",
+        category: "Real Estate | Advisory | India",
         description:
           "A low-lying real estate property in Kerala possessing abundant water resources that was unsuitable for conventional real estate development.",
         mandate:
@@ -342,7 +342,7 @@ export const OUR_WORK = {
       },
       {
         title: "Women Safety",
-        category: "Community | Personal Safety | India",
+        category: "Software & AI | Create | India",
         description:
           "A scheduled check-in safety application for women, children and individual users featuring dual safe and silent distress PIN verification during timed check-ins.",
         mandate:

@@ -1,5 +1,5 @@
 /**
- * Content for the GCC Solutions page (/solutions/gcc).
+ * Content for the Market Entry & GCC Solutions page (/solutions/gcc).
  *
  * Text with more than one paragraph separates them with a blank line ("\n\n").
  * Photography is from Unsplash (free licence, served from images.unsplash.com,
@@ -9,91 +9,186 @@
 const unsplash = (id: string) => `https://images.unsplash.com/${id}`;
 
 export const GCC_HERO = {
-  title: "GCC Solutions",
-  subtitle:
-    "Advisory, establishment, management and transformation of Global Capability Centres in India.",
+  title: "Market Entry & GCC Solutions",
+  subtitle: "Access India’s markets. Access India’s capabilities.",
   image: unsplash("photo-1774069129040-05a274355383"),
   video: "/assets/GCC.mp4",
 };
 
 export const GCC_OVERVIEW = [
-  "ByRoice works with international businesses, private equity firms and their portfolio companies to establish, manage and scale Global Capability Centres (GCCs) in India.",
-  "Our engagements range from independent feasibility assessments and India entry strategies to the establishment and management of fully functional business capabilities.",
-  "We bring together commercial advisory, real estate, organisational development, cultural integration, technology and implementation capabilities through a coordinated, mandate-based approach.",
-  "Our objective is to establish Global Capability Centres that are commercially viable, operationally effective, culturally integrated and aligned with the wider strategic objectives of the parent organisation.",
+  "ByRoice assists international businesses in entering, establishing, transforming and expanding their commercial and operational presence in India.",
+  "India presents international businesses with two distinct opportunities: access to a large and evolving commercial market, and access to a diverse talent pool supported by established technology, professional services and business ecosystems.",
+  "Our engagements range from independent market assessments and feasibility studies to comprehensive establishment, implementation and launch mandates.",
+  "We work with international businesses, entrepreneurs, private equity firms, family offices and their portfolio companies, irrespective of their size or stage of development.",
 ];
 
-export const GCC_INDIA = {
-  heading: "India as a Global Capability Destination",
-  image: unsplash("photo-1666508130505-56624ed4b73e"),
-  paragraphs: [
-    "India offers international businesses access to a substantial professional talent pool, established technology ecosystems, competitive operating costs and developed commercial infrastructure.",
-    "Beyond conventional outsourcing, India presents opportunities for organisations to establish dedicated capabilities across technology, finance, research, analytics, engineering, design and business operations.",
-    "ByRoice evaluates the suitability of establishing these capabilities in India based on the client’s industry, organisational requirements, existing cost structures, talent requirements and long-term objectives.",
-    "Our approach is not limited to cost reduction but extends to capability development, operational efficiency, innovation and organisational scalability.",
+/** The two complementary offerings, shown as cards beneath the overview. */
+export const GCC_OFFERINGS = {
+  lead: "ByRoice helps organisations pursue both opportunities through two complementary offerings:",
+  items: [
+    {
+      title: "Market Entry",
+      description:
+        "For international businesses seeking to introduce their products and services, establish commercial operations and grow within the Indian market.",
+    },
+    {
+      title: "Global Capability Centres (GCCs)",
+      description:
+        "For international organisations seeking to establish dedicated business, technology, research and operational capabilities in India.",
+    },
   ],
 };
 
-export const GCC_CULTURE = {
-  heading: "Cultural Integration & Organisational Alignment",
-  image: unsplash("photo-1518135714426-c18f5ffb6f4d"),
+export const GCC_INDIA = {
+  heading: "India as a Market & Capability Destination",
+  image: unsplash("photo-1666508130505-56624ed4b73e"),
+  paragraphs: [
+    "India is not a single homogeneous market. Its regional diversity, consumer behaviour, purchasing power, business practices, regulatory requirements and commercial ecosystems create both opportunities and challenges for international organisations.",
+    "Successful market entry requires more than introducing a product or establishing a local office. It requires an understanding of where demand exists, how customers can be reached, which commercial structures are appropriate and how the business can establish a sustainable presence.",
+    "Similarly, establishing business capabilities in India requires more than access to competitively priced talent. Location, organisational design, technology, governance, cultural alignment and operational readiness all influence the effectiveness of an India-based centre.",
+    "ByRoice evaluates these factors in the context of each organisation’s commercial objectives, operational requirements and long-term strategy.",
+  ],
+};
+
+export const MARKET_ENTRY = {
+  heading: "Market Entry",
   intro: [
-    "The effectiveness of a Global Capability Centre depends not only on talent, technology and operating costs, but also on the ability of people from different cultural environments to work together effectively.",
-    "Through the Cultural Distance Spectrum (CDS), our proprietary cultural assessment framework, ByRoice helps organisations identify, understand and manage cultural differences between their home-country operations and their India-based teams.",
+    "ByRoice assists international businesses in identifying, evaluating and pursuing commercial opportunities in India.",
+    "We work with organisations at different stages of their India journey, from businesses exploring the market for the first time to established international brands seeking to restructure or expand their existing Indian operations.",
   ],
-  challengesLead: "Our approach addresses three significant organisational challenges:",
-  challenges: [
-    {
-      title: "Home-Country Clones",
-      description:
-        "Replicating the parent organisation’s home-country workplace culture without adequate consideration of local cultural realities.",
-    },
-    {
-      title: "Cultural Disconnect",
-      description:
-        "Allowing the GCC to develop working practices and organisational behaviours that are incompatible with those of the parent organisation.",
-    },
-    {
-      title: "Culture Shock",
-      description:
-        "Exposing employees and management to unfamiliar professional expectations, communication styles and workplace behaviours without adequate preparation.",
-    },
-  ],
-  objective:
-    "Our objective is to establish a working environment that preserves the parent organisation’s core values, professional standards and operational expectations while respecting the cultural context, professional expectations and legitimate needs of its India-based workforce.",
-  principle:
-    "We approach cultural integration as a process of mutual adaptation rather than one-sided cultural assimilation.",
+  capabilitiesLabel: "Market Entry Capabilities",
   capabilities: [
     {
-      title: "Cultural Assessment",
+      title: "Market Intelligence & Opportunity Assessment",
       description:
-        "Assessment of cultural distance between the parent organisation and its prospective or existing India-based operations, identifying potential areas of friction, adaptation requirements and opportunities for organisational alignment.",
+        "Market sizing, demand assessment, competitive intelligence, customer segmentation, regional market analysis, consumer behaviour and identification of commercial opportunities.\n\nWe assess not only whether a market exists, but also where an organisation can realistically compete and establish a commercially viable position.",
     },
     {
-      title: "Workplace Culture & Governance",
+      title: "Commercial Feasibility",
       description:
-        "Development of culturally informed workplace policies, communication protocols, management practices, reporting structures and professional expectations that support both the organisation and its employees.",
+        "Assessment of pricing, landed costs, operating expenses, distribution margins, investment requirements, revenue potential and commercial risks.\n\nWe evaluate the financial and operational viability of entering India before significant resources are committed.",
     },
     {
-      title: "Cross-Cultural Training",
+      title: "Market Entry Strategy",
       description:
-        "Structured training programmes for employees, managers and leadership teams in both the parent organisation and its India-based operations.\n\nTraining addresses country-specific cultural differences, communication, professional behaviour, workplace expectations, management styles and cross-cultural collaboration.",
+        "Development of appropriate entry models, commercial structures, geographic priorities, investment strategies and implementation roadmaps.\n\nWe evaluate alternative routes into India, including direct entry, distribution, licensing, franchising, joint ventures and acquisitions.",
     },
     {
-      title: "Cultural Readiness & Certification",
+      title: "Regulatory & Commercial Readiness",
       description:
-        "CDS-based assessment, training and certification programmes designed to establish and demonstrate cultural readiness at individual, team and organisational levels.\n\nThese programmes can be tailored to specific countries, regions, organisations and professional environments.",
+        "Identification of applicable regulatory requirements, import restrictions, product registrations, sector-specific licensing, taxation, certification and statutory obligations.\n\nLegal, regulatory and compliance requirements are addressed in coordination with qualified professional partners.",
     },
     {
-      title: "Continuous Cultural Alignment",
+      title: "Product & Brand Localisation",
       description:
-        "Periodic assessments to identify emerging cultural friction, evaluate organisational alignment and support the continued integration of geographically distributed teams as the GCC evolves and expands.",
+        "Assessment and adaptation of products, services, packaging, pricing, brand positioning and communication to suit Indian market conditions.\n\nOur objective is to establish local commercial relevance without compromising the organisation’s core identity or international brand positioning.",
+    },
+    {
+      title: "Partner Identification & Development",
+      description:
+        "Identification, assessment and engagement of potential importers, distributors, dealers, franchisees, manufacturers, suppliers and strategic commercial partners.\n\nOur capabilities include partner screening, commercial evaluation, negotiation support and coordination of partnership establishment.",
+    },
+    {
+      title: "Sales & Distribution Development",
+      description:
+        "Development of sales structures and distribution strategies across retail, wholesale, institutional, e-commerce and direct-to-consumer channels.\n\nEngagements may include distributor onboarding, dealer network development, sales team establishment, customer acquisition strategies and commercial process development.",
+    },
+    {
+      title: "Digital & Technology Establishment",
+      description:
+        "Development of websites, e-commerce platforms, customer management systems, sales infrastructure, enterprise applications and other digital capabilities required for Indian operations.\n\nTechnology requirements are addressed through ByRoice’s Software & AI Solutions.",
+    },
+    {
+      title: "Commercial Establishment",
+      description:
+        "Establishment of local sales offices, representative offices, regional headquarters, showrooms and other commercial facilities.\n\nOur capabilities encompass location assessment, property sourcing, workspace establishment, recruitment, technology infrastructure and coordination of administrative requirements.",
+    },
+    {
+      title: "Market Launch & Activation",
+      description:
+        "Planning and coordination of product launches, brand introductions, trade engagements, channel activation, promotional initiatives and initial customer acquisition activities.\n\nWe work towards establishing a functional commercial presence rather than concluding engagements at the strategy stage.",
+    },
+    {
+      title: "Market Expansion & Transformation",
+      description:
+        "Assessment and transformation of existing India-based operations, including geographic expansion, channel restructuring, commercial repositioning, product portfolio development, technology integration and sales transformation.",
+    },
+    {
+      title: "Acquisition & Partnership-Led Entry",
+      description:
+        "Identification and evaluation of existing Indian businesses, strategic partnerships, joint ventures and acquisition opportunities as alternative routes into the market.\n\nTransaction-related engagements may draw upon ByRoice’s Private Capital Solutions.",
+    },
+  ],
+};
+
+export const GCC_ROUTES = {
+  heading: "Routes to Market",
+  intro:
+    "There is no single entry model suitable for every international business. The appropriate structure depends on the organisation’s products, industry, investment capacity, regulatory requirements, desired level of control and long-term commercial objectives.",
+  items: [
+    {
+      title: "Distribution-Led Entry",
+      description:
+        "Entering India through established importers, distributors, dealers or commercial representatives without immediately establishing extensive local infrastructure.",
+    },
+    {
+      title: "Direct Market Entry",
+      description:
+        "Establishing a dedicated Indian commercial presence, including local sales teams, offices, digital platforms and distribution capabilities.",
+    },
+    {
+      title: "Licensing & Franchising",
+      description:
+        "Entering India through local partners authorised to manufacture, distribute or operate under the international organisation’s brand, intellectual property or business model.",
+    },
+    {
+      title: "Joint Ventures & Strategic Partnerships",
+      description:
+        "Establishing a commercial presence through collaboration with Indian businesses possessing complementary capabilities, infrastructure, relationships or market access.",
+    },
+    {
+      title: "Acquisition-Led Entry",
+      description:
+        "Entering the Indian market through the acquisition of, or investment in, an existing business with established customers, infrastructure, distribution or operational capabilities.",
+    },
+    {
+      title: "Digital-First Entry",
+      description:
+        "Establishing an initial commercial presence through digital platforms and online channels, where commercially and legally appropriate, before committing to extensive physical infrastructure.",
     },
   ],
   closing:
-    "Our cultural integration, training and certification capabilities are available as part of comprehensive GCC mandates or as standalone engagements for existing Global Capability Centres.",
-  /** No CDS page exists yet, so this renders as an inactive button. */
-  link: { label: "Explore the Cultural Distance Spectrum (CDS)" },
+    "ByRoice assists organisations in evaluating, selecting and implementing the most appropriate route based on their specific requirements.",
+};
+
+export const MARKET_ENTRY_INDUSTRIES = {
+  heading: "Market Entry Industries",
+  intro: "Our market entry capabilities are applicable across a range of industries, including:",
+  items: [
+    "Food & Beverage",
+    "Consumer Products & Retail",
+    "Luxury & Lifestyle",
+    "Industrial Products & Engineering",
+    "Healthcare & Medical Equipment",
+    "Software & Technology",
+    "Tourism & Hospitality",
+    "Sports & Entertainment",
+    "Professional & Business Services",
+    "Education & Training",
+  ],
+  closing:
+    "Industry-specific requirements are assessed as part of each mandate, with specialist expertise brought in where necessary.",
+};
+
+export const GCC_INTRO = {
+  heading: "Global Capability Centres",
+  paragraphs: [
+    "ByRoice assists international organisations in establishing, developing and transforming dedicated business capabilities in India.",
+    "Our engagements range from the establishment of small specialist teams to multidisciplinary Global Capability Centres supporting multiple business functions.",
+    "We work with organisations seeking to access specialist talent, develop technology capabilities, improve operational efficiency, expand organisational capacity or establish new centres of expertise.",
+    "The size, structure and operating model of each centre are determined by the organisation’s requirements rather than a predetermined minimum workforce or investment size.",
+  ],
+  capabilitiesLabel: "GCC Capabilities",
 };
 
 export interface GccCapability {
@@ -102,91 +197,101 @@ export interface GccCapability {
   image: string;
 }
 
-export const GCC_CAPABILITIES: GccCapability[] = [
+const CAP_IMAGES = [
+  unsplash("photo-1460925895917-afdab827c52f"),
+  unsplash("photo-1600596525163-36b26caa9c89"),
+  unsplash("photo-1473186505569-9c61870c11f9"),
+  unsplash("photo-1698680746129-89aea8bb512d"),
+  unsplash("photo-1650526087824-163941841b52"),
+];
+
+const GCC_CAPABILITY_TEXT: { title: string; description: string }[] = [
   {
-    title: "GCC Strategy & Feasibility",
+    title: "Capability Assessment & Feasibility",
     description:
-      "Assessment of business requirements, functions suitable for relocation, operating costs, talent availability, location alternatives, regulatory considerations and commercial viability.\n\nDevelopment of GCC strategies, operating models, financial projections and implementation roadmaps aligned with the client’s organisational objectives.",
-    image: unsplash("photo-1460925895917-afdab827c52f"),
+      "Evaluation of existing business functions, operational requirements, workforce needs, technology dependencies, cost structures and the suitability of establishing specific capabilities in India.\n\nWe assess which functions can be established in India, which require adaptation and which are better retained within existing operations.",
   },
   {
-    title: "Location & Real Estate",
+    title: "GCC Strategy & Operating Model",
     description:
-      "City selection, location assessment, office identification, commercial leasing, workspace planning, fit-out coordination and physical infrastructure establishment.\n\nLocation recommendations are based on talent availability, operating costs, connectivity, industry ecosystems and long-term scalability.",
-    image: unsplash("photo-1600596525163-36b26caa9c89"),
+      "Development of the centre’s scope, organisational structure, ownership model, governance framework, investment requirements and implementation roadmap.\n\nOperating models are designed around the parent organisation’s strategic and operational objectives.",
   },
   {
-    title: "Entity Establishment & Governance",
+    title: "Location Strategy",
     description:
-      "Coordination of corporate establishment, regulatory requirements, taxation, statutory compliance, governance structures and administrative systems through qualified professional partners.",
-    image: unsplash("photo-1473186505569-9c61870c11f9"),
+      "Assessment of established and emerging capability destinations across India based on talent availability, operating costs, infrastructure, connectivity, industry ecosystems and long-term scalability.",
   },
   {
-    title: "Talent & Organisation",
+    title: "Workspace & Infrastructure",
     description:
-      "Organisational design, workforce planning, leadership identification, compensation benchmarking, recruitment coordination and talent acquisition.\n\nWorkforce establishment is complemented by CDS-based cultural orientation, training and readiness assessments.",
-    image: unsplash("photo-1698680746129-89aea8bb512d"),
+      "Identification and establishment of suitable office facilities, including property sourcing, leasing, workspace planning, fit-out coordination, physical infrastructure and workplace readiness.\n\nRemote-first, hybrid and office-based models are evaluated according to the requirements of the organisation.",
   },
   {
-    title: "Cultural Integration & Development",
+    title: "Talent & Organisational Development",
     description:
-      "Cultural distance assessments, workplace culture development, cross-cultural training, individual and organisational certification, and ongoing cultural alignment between the GCC and its parent organisation.",
-    image: unsplash("photo-1650526087824-163941841b52"),
+      "Workforce planning, organisational design, leadership identification, compensation benchmarking, recruitment coordination and establishment of specialist teams.\n\nOur approach considers technical competence, organisational compatibility, cultural readiness and long-term workforce development.",
   },
   {
-    title: "Technology & Infrastructure",
+    title: "Technology & Digital Infrastructure",
     description:
-      "Technology architecture, enterprise systems, digital infrastructure, software development, cybersecurity coordination, data governance and artificial intelligence implementation.\n\nTechnology solutions are designed around the client’s existing systems, operational requirements, security standards and future scalability.",
-    image: unsplash("photo-1762163516269-3c143e04175c"),
+      "Establishment of the technology environment required to support India-based operations, including enterprise systems, collaboration platforms, software infrastructure, data management and cybersecurity coordination.",
   },
   {
-    title: "Process Migration & Launch",
+    title: "Process Migration & Knowledge Transfer",
     description:
-      "Identification and documentation of business processes, knowledge transfer, phased migration, systems integration, operational readiness assessments and launch coordination.",
-    image: unsplash("photo-1701880725799-1b44b7ad4805"),
+      "Assessment, documentation and coordinated migration of business processes, operational knowledge, workflows and responsibilities from existing operations to India-based teams.",
   },
   {
-    title: "GCC Management",
+    title: "Cultural Integration & Organisational Alignment",
     description:
-      "Interim or contracted management of Global Capability Centres, including operational oversight, performance monitoring, administrative coordination, workforce development, governance and organisational alignment.\n\nManagement responsibilities are defined according to the client’s requirements and the agreed engagement structure.",
-    image: unsplash("photo-1718220216044-006f43e3a9b1"),
+      "Assessment and management of cultural differences between parent organisations and India-based teams, supported by ByRoice’s proprietary research and cultural assessment frameworks.",
   },
   {
-    title: "Transformation & Scaling",
+    title: "Operational Readiness & Launch",
     description:
-      "Expansion, restructuring and modernisation of existing Global Capability Centres through additional capability development, operational improvement, automation, artificial intelligence adoption, cost optimisation and organisational transformation.",
-    image: unsplash("photo-1621831337128-35676ca30868"),
+      "Coordination of workforce establishment, technology deployment, infrastructure readiness, process integration, training, governance and initial operational validation.",
+  },
+  {
+    title: "GCC Transformation & Scaling",
+    description:
+      "Expansion, restructuring and transformation of existing capability centres through organisational redesign, technology modernisation, AI integration, automation, cost optimisation and development of additional business functions.",
   },
 ];
 
+export const GCC_CAPABILITIES: GccCapability[] = GCC_CAPABILITY_TEXT.map((item, index) => ({
+  ...item,
+  image: CAP_IMAGES[index % CAP_IMAGES.length],
+}));
+
 export const GCC_FUNCTIONS = {
+  heading: "GCC Business Functions",
   intro:
-    "ByRoice assists organisations in establishing individual business functions or multidisciplinary capability centres based on their operational requirements.",
+    "ByRoice assists organisations in establishing individual specialist functions or multidisciplinary capability centres across the following areas.",
   items: [
     {
       title: "Technology & Software",
       description:
-        "Software engineering, product development, application management, software testing, IT support and technology operations.",
+        "Software engineering, product development, application management, quality assurance, IT support, technology operations and digital product development.",
     },
     {
       title: "Finance & Accounting",
       description:
-        "Financial analysis, accounting, management reporting, financial modelling, transaction support and finance operations.",
+        "Accounting, financial analysis, management reporting, financial modelling, transaction support and finance operations.",
     },
     {
       title: "Research & Analytics",
       description:
-        "Market intelligence, industry research, investment research, business analytics, data analysis and decision-support functions.",
+        "Market intelligence, industry research, investment research, data analysis, business analytics and decision-support functions.",
     },
     {
       title: "Engineering & Design",
       description:
-        "Computer-based engineering, CAD, BIM, product design, technical documentation, simulation and engineering support.",
+        "Computer-based engineering, CAD, BIM, technical documentation, product design, simulation and engineering support.",
     },
     {
       title: "Business Operations",
       description:
-        "Administrative functions, procurement support, documentation, vendor coordination, workflow management and business support services.",
+        "Administrative functions, procurement support, documentation, workflow management, vendor coordination and business support functions.",
     },
     {
       title: "Customer Operations",
@@ -201,95 +306,213 @@ export const GCC_FUNCTIONS = {
     {
       title: "AI & Automation",
       description:
-        "Artificial intelligence development, enterprise AI implementation, workflow automation, data engineering and intelligent process optimisation.",
+        "Artificial intelligence development, enterprise AI implementation, data engineering, workflow automation and intelligent process optimisation.",
     },
   ],
   closing:
-    "The suitability of each function for establishment in India is evaluated through commercial, operational, technological and cultural assessments.",
+    "The suitability of each function for establishment in India is evaluated through commercial, operational, technological, regulatory and cultural assessments.",
+};
+
+export const GCC_SHARED = {
+  heading: "Shared Establishment Capabilities",
+  intro: [
+    "Market entry and GCC establishment serve different commercial objectives but share several underlying requirements.",
+    "ByRoice brings these capabilities together through a coordinated, mandate-based approach.",
+  ],
+  items: [
+    {
+      title: "Entity Establishment & Governance",
+      description:
+        "Coordination of corporate establishment, ownership structures, statutory registrations, taxation, regulatory requirements, governance and administrative systems through qualified professional partners.",
+    },
+    {
+      title: "Real Estate & Physical Infrastructure",
+      description:
+        "Location assessment, commercial property identification, leasing, workspace planning, fit-out coordination and physical infrastructure establishment.",
+    },
+    {
+      title: "Talent & Recruitment",
+      description:
+        "Organisational design, workforce planning, leadership identification, compensation assessment, recruitment and team establishment.",
+    },
+    {
+      title: "Software & AI",
+      description:
+        "Website development, software engineering, enterprise systems, digital infrastructure, artificial intelligence, automation and technology integration.",
+    },
+    {
+      title: "Research & Intelligence",
+      description:
+        "Market intelligence, industry analysis, commercial feasibility, location assessment, proprietary research frameworks and decision-support tools.",
+    },
+    {
+      title: "Commercial & Strategic Partnerships",
+      description:
+        "Identification and assessment of potential commercial partners, specialist service providers, suppliers, distributors and strategic collaborators.",
+    },
+    {
+      title: "Operational Establishment & Transition",
+      description:
+        "Coordination of systems, infrastructure, workforce, governance, commercial processes and operational readiness, followed by launch and transition to the client.",
+    },
+  ],
+};
+
+export const GCC_CULTURE = {
+  heading: "Cultural Integration & Organisational Alignment",
+  image: unsplash("photo-1518135714426-c18f5ffb6f4d"),
+  intro: [
+    "International businesses entering India encounter cultural differences that influence commercial relationships, communication, workplace expectations, management practices and organisational behaviour.",
+    "These differences can affect both the effectiveness of India-based teams and the ability of international businesses to engage successfully with local customers and commercial partners.",
+    "Through the Cultural Distance Spectrum (CDS), ByRoice’s proprietary cultural assessment framework, we help organisations identify, understand and manage cultural differences.",
+  ],
+  challengesLead: "Our organisational integration approach addresses three significant challenges.",
+  challenges: [
+    {
+      title: "Home-Country Clones",
+      description:
+        "Replicating the parent organisation’s workplace culture without adequate consideration of local cultural realities.",
+    },
+    {
+      title: "Cultural Disconnect",
+      description:
+        "Allowing India-based operations to develop working practices and organisational behaviours that are incompatible with those of the parent organisation.",
+    },
+    {
+      title: "Culture Shock",
+      description:
+        "Exposing employees and management to unfamiliar professional expectations, communication styles and workplace behaviours without adequate preparation.",
+    },
+  ],
+  objective:
+    "Our objective is to establish a working environment that preserves the parent organisation’s core values, professional standards and operational expectations while respecting the cultural context and legitimate needs of its India-based workforce.",
+  principle:
+    "We approach cultural integration as a process of mutual adaptation rather than one-sided cultural assimilation.",
+  capabilitiesLead: "Our capabilities include:",
+  capabilities: [
+    "Cultural Assessment",
+    "Cultural Readiness Assessment",
+    "Workplace Culture & Governance",
+    "Cross-Cultural Training",
+    "Organisational Alignment",
+    "Continuous Cultural Alignment",
+  ],
+  closing:
+    "These capabilities are available as part of comprehensive Market Entry and GCC mandates or as standalone engagements for existing India-based operations.",
+  /** No CDS page exists yet, so this renders as an inactive button. */
+  link: { label: "Explore the Cultural Distance Spectrum (CDS)" },
 };
 
 export const GCC_ENGAGEMENT = {
   intro:
-    "ByRoice undertakes individual assignments, comprehensive GCC establishment mandates and ongoing management engagements.",
+    "ByRoice undertakes standalone assignments, defined-scope engagements and comprehensive establishment mandates. Organisations may engage us at any stage of their India journey, from initial assessment to implementation, launch or transformation.",
   models: [
     {
-      title: "Advisory",
+      title: "Advisory & Feasibility",
       description:
-        "Independent feasibility assessments, India entry strategies, location selection, operating model development and commercial planning.",
+        "Independent assessments covering market opportunities, commercial viability, capability establishment, location selection, entry strategies and operating models.",
+    },
+    {
+      title: "Partner Identification & Commercial Development",
+      description:
+        "Defined-scope engagements covering identification, assessment and engagement of distributors, franchisees, commercial partners, strategic collaborators and acquisition targets.",
+    },
+    {
+      title: "Market Entry & Launch",
+      description:
+        "Comprehensive or defined-scope mandates covering market assessment, commercial planning, brand localisation, partner development, local establishment and market launch.",
     },
     {
       title: "Build & Transfer",
       description:
-        "Establishment of the GCC, including physical infrastructure, organisational structure, workforce, technology and operational readiness, followed by handover to the client.",
+        "Establishment of commercial operations, specialist teams or Global Capability Centres, followed by the transfer of operational responsibilities to the client.",
     },
     {
       title: "Build, Operate & Transfer (BOT)",
       description:
-        "Establishment and management of the GCC for an agreed period, followed by the transfer of operational responsibilities to the client’s management.",
-    },
-    {
-      title: "Build & Manage",
-      description:
-        "Establishment and continued management of the GCC under a defined contractual arrangement.",
+        "Establishment and transitional management of India-based operations for a defined period, followed by transfer to the client. The scope, duration, responsibilities and transfer conditions are established at the commencement of the mandate.",
     },
     {
       title: "Transform & Scale",
       description:
-        "Modernisation, restructuring, expansion and performance improvement of existing Global Capability Centres.",
+        "Transformation, restructuring, modernisation and expansion of existing India-based commercial operations and capability centres.",
     },
     {
-      title: "Cultural Integration, Training & Certification",
+      title: "Cultural Integration & Training",
       description:
-        "Standalone CDS-based cultural assessments, organisational alignment, workforce training, leadership development and cultural readiness certification for new and existing Global Capability Centres.",
+        "Standalone cultural assessment, workplace alignment, cross-cultural training and organisational development engagements.",
     },
   ],
   closing:
-    "Ownership, governance, operational responsibilities, commercial arrangements and transfer conditions are determined according to the requirements of each engagement.",
+    "Commercial arrangements, ownership structures, governance, operational responsibilities and deliverables are determined according to the requirements of each mandate.",
 };
 
 export const GCC_PRIVATE_EQUITY = {
-  heading: "GCCs for Private Equity & Portfolio Companies",
+  heading: "Private Equity, Family Offices & Portfolio Companies",
   image: unsplash("photo-1549483249-f0b359d1e289"),
-  paragraphs: [
-    "ByRoice works with private equity firms, family offices and investment organisations to evaluate opportunities for establishing India-based capabilities within their own organisations and across their portfolio companies.",
-    "For investment organisations, these capabilities may include investment research, financial modelling, market intelligence, deal identification, portfolio monitoring, technology and administrative functions.",
-    "For portfolio companies, GCC establishment may form part of a broader value-creation strategy involving operating cost optimisation, access to specialist talent, technology enablement, business transformation and organisational scalability.",
-    "Engagements may involve establishing dedicated centres for individual portfolio companies or developing shared capability structures across multiple businesses where commercially, legally and operationally appropriate.",
-    "Through our Private Capital Solutions practice, GCC establishment can also be incorporated into acquisition strategies, post-acquisition transformation, corporate carve-outs, consolidation mandates and portfolio growth initiatives.",
+  lead: "India presents private equity firms, family offices and their portfolio companies with opportunities for both commercial expansion and capability development.",
+  intro:
+    "ByRoice assists investment organisations in evaluating and implementing India-based opportunities at both the investment organisation and portfolio company levels.",
+  blocks: [
+    {
+      title: "For Investment Organisations",
+      text: "Establishment of specialist capabilities supporting investment research, market intelligence, financial modelling, deal identification, transaction support, portfolio monitoring, technology and administrative functions.",
+      bullets: [] as string[],
+    },
+    {
+      title: "For Portfolio Companies",
+      text: "Development and implementation of India strategies focused on:",
+      bullets: [
+        "Entry into the Indian market",
+        "New revenue opportunities",
+        "Sales and distribution establishment",
+        "Acquisition-led market entry",
+        "Access to specialist talent",
+        "Technology and product development",
+        "Operating cost optimisation",
+        "Business process transformation",
+        "AI and automation",
+        "Organisational scalability",
+      ],
+    },
+    {
+      title: "Portfolio-Level Opportunities",
+      text: "Where appropriate, ByRoice evaluates opportunities to establish shared capability structures across multiple portfolio companies, subject to commercial, legal, governance and operational requirements.",
+      bullets: [] as string[],
+    },
   ],
+  closing:
+    "Through our Private Capital Solutions, market entry and capability establishment may also be incorporated into acquisition strategies, corporate carve-outs, industry consolidation, post-acquisition transformation and portfolio value-creation mandates.",
   link: { label: "Explore Private Capital Solutions", href: "/solutions/capital" },
 };
 
 export const GCC_APPROACH = {
+  intro:
+    "Every mandate begins with an assessment of the organisation, its objectives and the commercial or operational opportunity it seeks to pursue. Our approach follows ByRoice’s structured mandate framework.",
   steps: [
     {
-      title: "Audit & Assess",
+      title: "Audit",
       description:
-        "Understand the organisation, its existing operations, cost structures, workforce, technology, business processes, cultural environment and strategic objectives.\n\nEvaluate which functions can be effectively established in India and identify the commercial, operational and cultural implications.",
+        "Understand the organisation, its products, services, capabilities, existing operations and strategic objectives.\n\nAssess the Indian market or capability opportunity, commercial feasibility, regulatory requirements, organisational readiness, cultural considerations and potential risks.",
     },
     {
       title: "Architect",
       description:
-        "Develop the GCC’s operating model, financial structure, location strategy, organisational design, technology architecture, governance framework and cultural integration strategy.",
+        "Develop the appropriate market entry or GCC strategy.\n\nDefine the commercial structure, operating model, location strategy, organisational requirements, technology infrastructure, governance framework, investment requirements and implementation roadmap.",
     },
     {
-      title: "Establish",
+      title: "Build",
       description:
-        "Coordinate corporate establishment, workspace development, infrastructure, recruitment, technology deployment, cultural training and organisational readiness.",
+        "Coordinate the establishment of the required commercial or operational capabilities.\n\nDepending on the mandate, this may include entity establishment, partner development, recruitment, workspace establishment, technology development, infrastructure coordination, distribution development and process integration.",
     },
     {
-      title: "Transition & Launch",
+      title: "Launch",
       description:
-        "Undertake knowledge transfer, process migration, systems integration, workforce orientation, cultural readiness assessments and operational launch.",
-    },
-    {
-      title: "Manage, Transfer or Scale",
-      description:
-        "Continue management, transfer operational responsibilities to the client or expand the GCC’s capabilities according to the agreed mandate.",
+        "Coordinate commercial activation, product introduction, channel onboarding, workforce readiness, knowledge transfer and operational launch.\n\nConclude the mandate through a structured handover, agreed transitional support or subsequent transformation and expansion engagements.",
     },
   ],
   closing:
-    "Cultural alignment, performance assessment and organisational development remain integral throughout the GCC lifecycle.",
+    "Our objective is to move organisations from assessment and intent to a functional commercial or operational presence in India.",
 };
 
 export interface GccLocation {
@@ -297,62 +520,105 @@ export interface GccLocation {
   state: string;
   lat: number;
   lng: number;
-  image: string;
+  /** Optional photo shown on the city card; cities without one show text only. */
+  image?: string;
 }
 
 export const GCC_LOCATIONS_TEXT = {
-  intro: "ByRoice evaluates established and emerging GCC destinations across India.",
+  intro:
+    "ByRoice evaluates established and emerging commercial and capability destinations across India.",
   listLead: "Potential locations include:",
   closing: [
-    "Location selection is determined by talent requirements, infrastructure, connectivity, operating costs, industry ecosystems, workforce considerations and long-term scalability.",
-    "Our recommendations are based on the requirements of the client rather than a predetermined geographic preference.",
+    "For market entry mandates, location decisions are influenced by customer concentration, distribution infrastructure, commercial accessibility, regional demand and sector-specific requirements.",
+    "For GCC mandates, location decisions are influenced by talent availability, industry ecosystems, operating costs, infrastructure, connectivity, workforce considerations and long-term scalability.",
+    "Our recommendations are based on the requirements of each organisation rather than a predetermined geographic preference.",
   ],
 };
 
 export const GCC_LOCATIONS: GccLocation[] = [
   { city: "Bengaluru", state: "Karnataka", lat: 12.9716, lng: 77.5946, image: unsplash("photo-1596796679119-7cf1a9e5448b") },
+  { city: "Mumbai", state: "Maharashtra", lat: 19.076, lng: 72.8777 },
+  { city: "Delhi NCR", state: "Delhi & National Capital Region", lat: 28.6139, lng: 77.209 },
+  { city: "Hyderabad", state: "Telangana", lat: 17.385, lng: 78.4867 },
   { city: "Chennai", state: "Tamil Nadu", lat: 13.0827, lng: 80.2707, image: unsplash("photo-1661366698983-3cb843219300") },
+  { city: "Pune", state: "Maharashtra", lat: 18.5204, lng: 73.8567 },
+  { city: "Ahmedabad", state: "Gujarat", lat: 23.0225, lng: 72.5714 },
+  { city: "Kolkata", state: "West Bengal", lat: 22.5726, lng: 88.3639 },
   { city: "Kochi", state: "Kerala", lat: 9.9312, lng: 76.2673, image: unsplash("photo-1590123732197-e7079d2ceb89") },
   { city: "Thiruvananthapuram", state: "Kerala", lat: 8.5241, lng: 76.9366, image: unsplash("photo-1644773182204-f0bf03cae0cb") },
   { city: "Coimbatore", state: "Tamil Nadu", lat: 11.0168, lng: 76.9558, image: unsplash("photo-1655275599588-93f142e4678c") },
 ];
 
-export const GCC_INTEGRATED = {
-  heading: "Integrated Capabilities",
-  intro:
-    "GCC Solutions draws upon the wider commercial, technological, research and execution capabilities of ByRoice.",
+export const GCC_MANDATES = {
+  heading: "Selected Mandates",
   items: [
     {
-      title: "Real Estate Solutions",
+      title: "AI-Enabled Energy Management System",
+      category: "United Kingdom & India | Technology & Energy",
       description:
-        "Location assessment, commercial leasing, workspace establishment and physical infrastructure coordination.",
-      href: "/solutions/real-estate",
+        "Development of an AI-enabled Energy Management System for a UK-based client, alongside recruitment and the establishment of technology development capabilities in Bengaluru, India.",
+      solutions: ["GCC", "Software & AI", "Real Estate"],
+      status: "Ongoing",
     },
+  ],
+  link: { label: "Explore Our Work", href: "/our-work" },
+};
+
+export const GCC_INTEGRATED = {
+  heading: "Integrated Solutions",
+  intro: "Market Entry & GCC Solutions draws upon the wider capabilities of ByRoice.",
+  items: [
     {
       title: "Private Capital Solutions",
       description:
-        "GCC establishment for investment organisations and portfolio companies as part of broader commercial and value-creation mandates.",
-      href: "/solutions/capital",
+        "Investment origination, acquisitions, transaction support, strategic partnerships and portfolio transformation.",
+      href: "/solutions/capital" as string | undefined,
+    },
+    {
+      title: "Real Estate Solutions",
+      description:
+        "Commercial property identification, leasing, location assessment, workspace establishment and commercial asset development.",
+      href: "/solutions/real-estate" as string | undefined,
     },
     {
       title: "Software & AI Solutions",
       description:
-        "Technology infrastructure, enterprise software, digital transformation, artificial intelligence and automation.",
-      href: "/solutions/software-ai",
+        "Website and software development, digital transformation, enterprise systems, artificial intelligence and automation.",
+      href: "/solutions/software-ai" as string | undefined,
     },
     {
-      // ByRoice Research has no page yet, so this card is not a link.
-      title: "ByRoice Research — Cultural Distance Spectrum",
+      // The sector pages are not in the menu yet, so these three cards are not links.
+      title: "Food & Beverage Solutions",
       description:
-        "Cultural assessment, organisational alignment, cross-cultural training and individual and organisational cultural readiness certification.",
-      href: undefined,
+        "Food and beverage product development, commercialisation, brand establishment, restaurant development and business transformation.",
+      href: undefined as string | undefined,
+    },
+    {
+      title: "Sports, Media & Entertainment Solutions",
+      description:
+        "Sports and entertainment property development, competition design, commercial strategy, licensing and market development.",
+      href: undefined as string | undefined,
+    },
+    {
+      title: "Tourism & Hospitality Solutions",
+      description:
+        "Hospitality business development, destination development, commercial feasibility, experiential tourism and asset repositioning.",
+      href: undefined as string | undefined,
+    },
+    {
+      title: "ByRoice Research",
+      description:
+        "Proprietary research, market intelligence, cultural assessment frameworks, indices and decision-support tools.",
+      href: "/research/publications" as string | undefined,
     },
   ],
 };
 
 export const GCC_CONTACT = {
-  label: "Contact",
+  label: "Establish Your Presence in India",
   description:
-    "For GCC feasibility assessments, India entry strategies, establishment mandates, cultural integration, training, certification, management or expansion requirements, connect with ByRoice.",
-  button: { label: "Contact GCC Solutions", href: "/contact" },
+    "Whether you are evaluating India as a potential market, introducing a new product, establishing a local sales office, developing a specialist technology team or building a multidisciplinary Global Capability Centre, ByRoice can assist at any stage of your journey.",
+  secondary: "From assessment and strategy to establishment, launch and transformation.",
+  tagline: "Independent thinking. Relentless execution.",
+  button: { label: "Contact Market Entry & GCC Solutions", href: "/contact" },
 };

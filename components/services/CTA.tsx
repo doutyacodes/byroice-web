@@ -8,6 +8,7 @@ interface ServicesCTAProps {
   description?: string;
   buttonLabel?: string;
   buttonHref?: string;
+  tagline?: string;
 }
 
 export default function ServicesCTA({
@@ -16,6 +17,7 @@ export default function ServicesCTA({
   description = "Whether you’re starting something new, developing an opportunity, transforming an existing business or seeking professional management, tell us what you’re working with. We’ll explore how ByRoice can help.",
   buttonLabel = "Discuss a Project",
   buttonHref = "#",
+  tagline,
 }: ServicesCTAProps) {
   return (
     <section id="cta" className="relative scroll-mt-28 lg:scroll-mt-32 px-6 py-24 sm:px-10 sm:py-32 lg:px-24 lg:py-36">
@@ -39,9 +41,11 @@ export default function ServicesCTA({
             <h2 className="mx-auto mt-5 max-w-2xl text-3xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-5xl">
               {title}
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-base text-white/60 sm:text-lg">
-              {description}
-            </p>
+            {description.split("\n\n").map((paragraph) => (
+              <p key={paragraph} className="mx-auto mt-5 max-w-2xl text-base text-white/60 sm:text-lg">
+                {paragraph}
+              </p>
+            ))}
 
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <motion.a
@@ -53,6 +57,9 @@ export default function ServicesCTA({
                 {buttonLabel}
               </motion.a>
             </div>
+            {tagline && (
+              <p className="mt-10 text-sm font-semibold tracking-wide text-white/70">{tagline}</p>
+            )}
           </motion.div>
         </div>
       </div>

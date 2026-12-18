@@ -440,7 +440,7 @@ export const SW_GCC = {
     "Technology solutions are aligned with the parent organisation’s existing infrastructure, security requirements, operational standards and long-term objectives.",
     "Through the Cultural Distance Spectrum, technology adoption and digital workflows can also be assessed in the context of cross-cultural communication, collaboration and organisational integration.",
   ],
-  link: { label: "Explore GCC Solutions", href: "/solutions/gcc" },
+  link: { label: "Explore Market Entry & GCC Solutions", href: "/solutions/gcc" },
 };
 
 export const SW_PROPRIETARY = {
@@ -614,7 +614,7 @@ export const SW_INTEGRATED = {
       href: "/solutions/capital",
     },
     {
-      title: "GCC Solutions",
+      title: "Market Entry & GCC Solutions",
       description:
         "Technology infrastructure, software development, enterprise systems, process migration, automation and AI implementation for Global Capability Centres.",
       href: "/solutions/gcc",

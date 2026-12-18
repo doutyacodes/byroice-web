@@ -46,13 +46,17 @@ export default function FocusAreas({ heading, areas }: FocusAreasProps) {
               <p className="relative mt-4 text-[15px] leading-relaxed text-white/75">
                 {area.scope}
               </p>
-              <span
-                aria-hidden="true"
-                className="relative my-6 block h-px w-12 bg-accent/50"
-              />
-              <p className="relative text-[15px] leading-relaxed text-white/60">
-                {area.approach}
-              </p>
+              {area.approach && (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="relative my-6 block h-px w-12 bg-accent/50"
+                  />
+                  <p className="relative text-[15px] leading-relaxed text-white/60">
+                    {area.approach}
+                  </p>
+                </>
+              )}
             </motion.li>
           ))}
         </ul>

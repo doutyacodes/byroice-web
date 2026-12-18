@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import PageLink from "@/components/PageLink";
 import type { SectorFeatureBlock } from "@/lib/sectors";
 import { cardGrid } from "./cardGrid";
@@ -67,7 +68,25 @@ export default function FeatureSection({ block, tinted = false }: FeatureSection
           )}
         </div>
 
-        <ul className={`mt-14 grid grid-cols-1 gap-6 ${grid.list}`}>
+        {block.bullets && block.bullets.length > 0 && (
+          <div className="mt-12">
+            {block.bulletsLabel && (
+              <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.16em] text-accent/85">
+                {block.bulletsLabel}
+              </p>
+            )}
+            <ul className="grid grid-cols-1 gap-x-10 gap-y-3 sm:grid-cols-2 xl:grid-cols-3">
+              {block.bullets.map((bullet) => (
+                <li key={bullet} className="flex items-start gap-3 text-[15px] leading-relaxed text-white/80">
+                  <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <ul className={`mt-14 grid grid-cols-1 gap-6 ${grid.list} ${block.items.length === 0 ? "hidden" : ""}`}>
           {block.items.map((item, index) => {
             const [first, ...rest] = item.description.split("\n\n");
             return (
@@ -109,10 +128,67 @@ export default function FeatureSection({ block, tinted = false }: FeatureSection
                     {paragraph}
                   </p>
                 ))}
+                {item.bullets && item.bullets.length > 0 && (
+                  <div className="relative mt-6">
+                    {item.bulletsLabel && (
+                      <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-accent/85">
+                        {item.bulletsLabel}
+                      </p>
+                    )}
+                    <ul className="space-y-2.5">
+                      {item.bullets.map((bullet) => (
+                        <li key={bullet} className="flex items-start gap-3 text-sm text-white/70">
+                          <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent/70" />
+                          <span className="leading-relaxed">{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {item.closing &&
+                  item.closing.split("\n\n").map((paragraph) => (
+                    <p
+                      key={paragraph}
+                      className="relative mt-5 text-[15px] leading-relaxed text-white/60 sm:text-base"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                {item.link && (
+                  <Link
+                    href={item.link.href}
+                    className="relative mt-6 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.16em] text-accent transition-colors hover:text-white"
+                  >
+                    {item.link.label}
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                )}
+                {item.href && (
+                  <Link
+                    href={item.href}
+                    className="mt-6 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.16em] text-accent after:absolute after:inset-0 after:z-10 after:content-['']"
+                  >
+                    Explore <span aria-hidden="true">→</span>
+                  </Link>
+                )}
               </motion.li>
             );
           })}
         </ul>
+
+        {block.link && (
+          <div className="mt-10">
+            <Link
+              href={block.link.href}
+              className="group inline-flex items-center gap-4 text-[13px] font-bold uppercase tracking-[0.2em] text-white"
+            >
+              {block.link.label}
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-black">
+                →
+              </span>
+            </Link>
+          </div>
+        )}
 
         {block.closing ? (
           <motion.div

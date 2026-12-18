@@ -311,7 +311,7 @@ export const RE_CORPORATE_GCC = {
     "For international organisations establishing Global Capability Centres, our Real Estate Solutions practice supports the physical infrastructure component of the wider GCC establishment mandate.",
     "Comprehensive GCC mandates integrate real estate, organisational development, technology, cultural integration and operational management.",
   ],
-  link: { label: "Explore GCC Solutions", href: "/solutions/gcc" },
+  link: { label: "Explore Market Entry & GCC Solutions", href: "/solutions/gcc" },
 };
 
 export const RE_INVESTMENT = {
@@ -456,7 +456,7 @@ export const RE_INTEGRATED = {
       href: "/solutions/software-ai",
     },
     {
-      title: "GCC Solutions",
+      title: "Market Entry & GCC Solutions",
       description:
         "Commercial infrastructure, workspace establishment and real estate support for Global Capability Centres in India.",
       href: "/solutions/gcc",

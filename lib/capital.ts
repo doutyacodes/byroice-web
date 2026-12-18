@@ -476,9 +476,9 @@ export const CAP_GCC = {
   ],
   closing: [
     "ByRoice evaluates dedicated GCC structures for individual portfolio companies as well as shared capability models across multiple businesses where commercially, legally and operationally appropriate.",
-    "Our GCC Solutions practice integrates commercial feasibility, real estate, organisational development, technology, cultural integration, establishment and management.",
+    "Our Market Entry & GCC Solutions practice integrates commercial feasibility, real estate, organisational development, technology, cultural integration, establishment and management.",
   ],
-  link: { label: "Explore GCC Solutions", href: "/solutions/gcc" },
+  link: { label: "Explore Market Entry & GCC Solutions", href: "/solutions/gcc" },
 };
 
 export const CAP_RESEARCH = {
@@ -620,7 +620,7 @@ export const CAP_INTEGRATED = {
       href: "/solutions/software-ai",
     },
     {
-      title: "GCC Solutions",
+      title: "Market Entry & GCC Solutions",
       description:
         "Establishment, management and scaling of India-based capabilities for investment organisations and portfolio companies.",
       href: "/solutions/gcc",

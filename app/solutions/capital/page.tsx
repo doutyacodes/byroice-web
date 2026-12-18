@@ -284,7 +284,7 @@ export default function CapitalSolutionsPage() {
                   ))}
                 </div>
               </div>
-              <Reveal delay={0.1} className="lg:col-span-5 lg:self-end">
+              <Reveal delay={0.1} className="lg:col-span-5">
                 <ParallaxImage
                   src={CAP_GCC.image}
                   alt={CAP_GCC.imageAlt}

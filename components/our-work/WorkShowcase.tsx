@@ -22,33 +22,38 @@ function LogoSlot({ project }: { project: NumberedProject }) {
 
     return (
       <div
-        className={`relative flex h-16 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl border p-2.5 sm:w-32 ${surfaceClass}`}
+        className={`relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border p-2 ${surfaceClass}`}
       >
         <Image
           src={project.logo}
           alt={`${project.title} logo`}
-          width={160}
+          width={64}
           height={64}
-          className="h-full w-auto object-contain"
+          className="h-full w-full object-contain"
         />
       </div>
     );
   }
 
+  // No logo: a tile with the project's initials, so every card keeps the same header.
+  const initials = project.title
+    .split(/\s+/)
+    .filter((word) => /[A-Za-z0-9]/.test(word) && !/^(and|of|the|for)$/i.test(word))
+    .slice(0, 2)
+    .map((word) => word.replace(/[^A-Za-z0-9]/g, "").charAt(0).toUpperCase())
+    .join("");
+
   return (
-    <div className="flex h-16 w-20 shrink-0 flex-col items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] px-2 text-center">
-      <span className="truncate text-[11px] font-semibold tracking-wide text-white">
-        {project.title}
-      </span>
-      <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-white/45">
-        Logo space
-      </span>
+    <div
+      aria-hidden="true"
+      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-xl font-light tracking-wide text-white/70"
+    >
+      {initials}
     </div>
   );
 }
 
 function ProjectCard({ project }: { project: NumberedProject }) {
-  const showLogo = Boolean(project.logo || project.hasLogoSlot);
   const statusText = project.ongoing
     ? "Ongoing"
     : project.completed
@@ -63,7 +68,7 @@ function ProjectCard({ project }: { project: NumberedProject }) {
         {/* Card Header: Logo (when named + designed) + Title + Category */}
         <div className="flex items-start justify-between gap-4 border-b border-white/15 pb-6">
           <div className="flex min-w-0 items-center gap-4">
-            {showLogo && <LogoSlot project={project} />}
+            <LogoSlot project={project} />
             <div className="min-w-0">
               <h3 className="text-xl font-light tracking-[0.02em] text-white sm:text-2xl">
                 {project.title}
@@ -83,7 +88,7 @@ function ProjectCard({ project }: { project: NumberedProject }) {
         <div className="mt-6 space-y-5">
           <div>
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
-              Description
+              About
             </p>
             <p className="mt-2 text-[15px] leading-relaxed text-white/75">
               {project.description}

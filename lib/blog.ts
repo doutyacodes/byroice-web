@@ -44,7 +44,7 @@ const u = (id: string) => `https://images.unsplash.com/photo-${id}`;
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "gcc-solutions-launch",
-    title: "Introducing GCC Solutions for Global Capability Centres in India",
+    title: "Introducing Market Entry & GCC Solutions for International Businesses in India",
     excerpt:
       "A dedicated practice supporting Global Capability Centres from city selection and workspace establishment to cultural integration.",
     category: "Launch",
@@ -62,7 +62,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: "h2", text: "Why a dedicated practice" },
       {
         type: "p",
-        text: "ByRoice GCC Solutions brings real estate, capital, technology and organisational capability into a single engagement, so that a centre is not assembled from disconnected advisers.",
+        text: "ByRoice Market Entry & GCC Solutions brings real estate, capital, technology and organisational capability into a single engagement, so that a centre is not assembled from disconnected advisers.",
       },
       {
         type: "list",
