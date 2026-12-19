@@ -79,6 +79,9 @@ export const OUR_WORK = {
           "A luxury watch brand centred on distinctive timepiece design, premium positioning and brand exclusivity.",
         mandate:
           "Creation of a luxury watch brand, encompassing brand identity, design direction, product positioning and development of its commercial strategy.",
+        logo: "/assets/logos/ecior.jpg",
+        logoTheme: "dark",
+        logoBg: "#055228",
         website: "https://www.eciorwatches.com",
         ongoing: true,
       },
@@ -271,6 +274,9 @@ export const OUR_WORK = {
           "A restaurant business developed for the Kerala hospitality market under the Ghats brand.",
         mandate:
           "End-to-end establishment of the restaurant business, from commercial feasibility and concept development to brand creation, business modelling and launch.",
+        logo: "/assets/logos/ghats.jpg",
+        logoTheme: "dark",
+        logoBg: "#000000",
         website: "https://www.theghatsrestaurant.com",
         completed: true,
       },
