@@ -9,6 +9,8 @@ export interface WorkProject {
   /** Optional PNG logo path in `/public/assets/logos/` and surface tone it expects. */
   logo?: string;
   logoTheme?: "dark" | "light";
+  /** Optional custom tile background colour (overrides the logoTheme surface). */
+  logoBg?: string;
   /** True when this project displays a named logo slot even without a raster logo file yet. */
   hasLogoSlot?: boolean;
   ongoing?: boolean;
@@ -22,7 +24,7 @@ export const OUR_WORK = {
   anchor: "portfolio",
   heading: "Our Work",
   intro:
-    "A selection of mandates undertaken by ByRoice across industries and markets, encompassing the creation, transformation and revival of businesses, brands, products and commercial assets.",
+    "A selection of mandates undertaken by ByRoice across industries and markets, spanning assessment, strategy and execution.",
   /** Shown under the introduction. */
   note: "Certain project identities remain undisclosed due to commercial confidentiality.",
   hero: {
@@ -32,323 +34,349 @@ export const OUR_WORK = {
   /** Alphabetical by title. A project with a logo shows it on its card; one without shows a text-only header. */
   projects: [
       {
-        title: "Zuppgate",
-        category: "Real Estate | Create | India",
+        title: "AI-Enabled Energy Management System",
+        category: "Market Entry & GCC | Create | United Kingdom",
         description:
-          "A digital access and visitor management platform designed for residential communities and commercial establishments.",
+          "An AI-enabled energy management platform initiated by a London-based entrepreneur to help businesses monitor, manage and optimise energy consumption.",
         mandate:
-          "Proprietary venture origination, product architecture, brand identity and software platform development.",
-        logo: "/assets/logos/zuppgate.png",
-        logoTheme: "dark",
-        website: "https://www.zuppgate.com/",
-        completed: true,
-      },
-      {
-        title: "Zuppdate",
-        category: "Software & AI | Create | India",
-        description:
-          "A digital platform designed for discovering and sharing structured updates, announcements and real-time information.",
-        mandate:
-          "Independent venture creation encompassing concept architecture, brand identity and digital platform development.",
-        logo: "/assets/logos/zuppdate.png",
-        logoTheme: "dark",
-        website: "https://www.zuppdate.com/",
-        completed: true,
-      },
-      {
-        title: "Xortlist",
-        category: "Software & AI | Create | India",
-        description:
-          "A digital platform built for structured listing, discovery and organisation of information.",
-        mandate:
-          "Proprietary origination, product architecture, brand identity and platform development.",
-        logo: "/assets/logos/xortlist.png",
-        logoTheme: "dark",
-        website: "https://www.xortlist.com/",
-        completed: true,
-      },
-      {
-        title: "Keekkoo",
-        category: "Sports, Media & Entertainment | Create | India",
-        description:
-          "An educational and competitive engagement platform for children featuring knowledge-based competitions, spelling championships and quiz formats.",
-        mandate:
-          "Proprietary venture architecture covering competition formats, brand identity and multi-format engagement development.",
-        logo: "/assets/logos/keekkoo.png",
-        logoTheme: "dark",
-        website: "https://www.keekkoo.com/",
-        completed: true,
-      },
-      {
-        title: "Zamachar",
-        category: "Sports, Media & Entertainment | Create | India",
-        description:
-          "A map-based news platform that lets readers discover local and global stories by location, with language, country and world views.",
-        mandate:
-          "Proprietary venture origination, brand identity and map-based news platform development.",
-        logo: "/assets/logos/zamachar.png",
-        logoTheme: "dark",
-        website: "https://www.zamachar.com",
-        completed: true,
-      },
-      {
-        title: "Qatha",
-        category: "Sports, Media & Entertainment | Create | India",
-        description:
-          "An interactive storytelling platform where stories go beyond text, combining chats, images, audio, video, games, quizzes and real-world challenges for creators and audiences alike.",
-        mandate:
-          "Proprietary venture origination, product architecture, brand identity and platform development.",
-        logo: "/assets/logos/qatha.png",
-        logoTheme: "dark",
-        completed: true,
+          "End-to-end product development and establishment of development capabilities in India, encompassing software development, commercial strategy, talent acquisition and workspace identification.",
+        ongoing: true,
       },
       {
         title: "AssetMap",
         category: "Real Estate | Create | India",
         description:
-          "A live, map-based dashboard enabling businesses to track physical assets and monitor their condition in real time from a single visual interface.",
+          "A map-based asset management platform that enables organisations to locate, monitor and manage their physical assets through a unified visual interface.",
         mandate:
-          "Independent venture creation encompassing product architecture, geospatial dashboard design and platform development.",
+          "Development of a digital asset management system, combining geographical asset mapping, monitoring workflows and management dashboards to simplify the oversight of distributed physical assets.",
         logo: "/assets/logos/assetmap.webp",
         logoTheme: "light",
-        website: "https://asset-map.vercel.app/",
-        completed: true,
-      },
-      {
-        title: "OpsMap",
-        category: "Software & AI | Create | India",
-        description:
-          "A live, map-based dashboard showing businesses where their staff and operational issues are at any given moment, turning scattered field operations into one clear visual picture.",
-        mandate:
-          "Independent venture creation encompassing product architecture, geospatial dashboard design and platform development.",
-        logo: "/assets/logos/opsmap.webp",
-        logoTheme: "light",
-        website: "https://opsmap-six.vercel.app/",
-        completed: true,
-      },
-      {
-        title: "AI-Enabled Energy Management System",
-        category: "Market Entry & GCC | Create | United Kingdom",
-        description:
-          "An AI-enabled energy management platform initiative originated for a London-based entrepreneur.",
-        mandate:
-          "End-to-end product development encompassing software architecture, platform development, commercial strategy, talent acquisition and establishment of development capabilities in India, including workspace identification.",
-        ongoing: true,
-      },
-      {
-        title: "Apartment and Housing Society Management",
-        category: "Real Estate | Create | India",
-        description:
-          "A residential apartment and housing society management application integrating community administration, resident approvals and app-based access management.",
-        mandate:
-          "Product architecture, community workflow design, interface development planning and commercial positioning.",
+        website: "https://asset-map.vercel.app",
         completed: true,
       },
       {
         title: "Bespoke Footwear",
-        category: "Other Sectors | Create | India",
+        category: "Other Sectors | Advisory | India",
         description:
-          "A made-to-order footwear label for women and men engineered around individual sizing, personal styling and direct-to-consumer fulfilment rather than mass production.",
+          "A proposed luxury footwear brand specialising in bespoke, individually crafted shoes.",
         mandate:
-          "Brand architecture, bespoke ordering workflow design, product positioning and direct-to-consumer commercial strategy.",
+          "Advisory to an aspiring entrepreneur on establishing a bespoke luxury footwear business, covering business model, market positioning, product strategy and commercial considerations.",
         completed: true,
       },
       {
         title: "Bespoke Men's Formal Wear",
         category: "Other Sectors | Create | India",
         description:
-          "A web-based custom formal wear proposition enabling made-to-measure tailoring across fabric selection and fit with direct doorstep delivery.",
+          "An online made-to-measure menswear concept offering customised formal clothing through fabric selection, personalised measurements and doorstep delivery.",
         mandate:
-          "Digital service blueprint, measurement and ordering workflow design, brand development and market-entry strategy.",
+          "Development of a direct-to-consumer bespoke menswear business model, including digital ordering, customer measurement workflows, brand identity and the personalised purchasing experience.",
         completed: true,
       },
       {
-        title: "Herbal Steam Inhalation Concentrate",
+        title: "ECIOR",
         category: "Other Sectors | Create | India",
         description:
-          "An herbal steam inhalation concentrate derived from the Coleus barbatus plant, rooted in traditional remedies for everyday congestion and common cold relief.",
+          "A luxury watch brand centred on distinctive timepiece design, premium positioning and brand exclusivity.",
         mandate:
-          "Product conceptualisation, formulation positioning, packaging identity and consumer health channel strategy.",
+          "Creation of a luxury watch brand, encompassing brand identity, design direction, product positioning and development of its commercial strategy.",
+        website: "https://www.eciorwatches.com",
+        ongoing: true,
+      },
+      {
+        title: "Herbal Steam Inhalation Concentrate",
+        category: "Other Sectors | Advisory | India",
+        description:
+          "A botanical steam inhalation product based on Coleus barbatus, drawing on traditional herbal wellness practices.",
+        mandate:
+          "Advisory on developing a commercially viable consumer product around the botanical ingredient, including product positioning, packaging identity and potential market opportunities.",
         completed: true,
       },
       {
         title: "Herbal Topical Concentrate for Wound Care",
-        category: "Other Sectors | Create | India",
+        category: "Other Sectors | Advisory | India",
         description:
-          "An herbal topical concentrate derived from the Strobilanthes alternata plant, developed around traditional botanical practices supporting natural wound care.",
+          "A botanical topical product based on Strobilanthes alternata, drawing on traditional herbal wound-care practices.",
         mandate:
-          "Formulation positioning, brand identity, packaging strategy and consumer wellness commercialisation planning.",
+          "Advisory on translating the traditional botanical preparation into a consumer product concept, covering brand identity, packaging strategy and positioning within the wellness market.",
         completed: true,
       },
       {
         title: "Heritage Audio Brand",
         category: "Other Sectors | Revive | United Kingdom",
         description:
-          "The strategic repositioning of a heritage Anglo-German audio business into an independent premium audio brand, carrying forward its established legacy while defining a distinct identity for the contemporary market.",
+          "A heritage audio brand originating from an Anglo-German business with an established legacy in precision engineering and audio products.",
         mandate:
-          "Brand separation strategy, heritage research, brand architecture, identity development and premium market positioning.",
+          "Revival of the dormant audio brand as a distinct premium consumer electronics business, encompassing brand separation, heritage research, identity redevelopment and positioning within the contemporary luxury audio market.",
+        ongoing: true,
+      },
+      {
+        title: "Heritage Coffee Brand",
+        category: "Food & Beverage | Revive | India",
+        description:
+          "A historic coffee brand from Kerala that ceased operations in the 1970s.",
+        mandate:
+          "Revival of the dormant brand through its historical identity, repositioning it for the contemporary premium coffee market and developing a commercial strategy for its return.",
         completed: true,
       },
       {
         title: "Heritage Industrial Engineering Brand",
         category: "Other Sectors | Revive | Germany",
         description:
-          "The strategic transition of a legacy Anglo-German industrial engineering business into an independent company, establishing a distinct corporate identity while preserving its industrial heritage and engineering legacy.",
+          "A legacy industrial engineering brand with Anglo-German origins and a historical association with precision instruments and engineering products.",
         mandate:
-          "Corporate brand separation, heritage positioning, brand architecture, identity development and independent market positioning.",
-        completed: true,
-      },
-      {
-        title: "Heritage Coffee Brand",
-        category: "Food & Beverage | Revive | India",
-        description:
-          "A historic Kerala coffee brand that ceased operations in the 1970s.",
-        mandate:
-          "Revival through heritage-led brand redevelopment, premium product positioning and a contemporary commercial strategy.",
-        completed: true,
+          "Revival of the industrial engineering brand as an independent business, establishing a distinct corporate identity, preserving its engineering heritage and defining its relevance within contemporary industrial markets.",
+        ongoing: true,
       },
       {
         title: "Home Delivery Platform",
         category: "Food & Beverage | Create | India",
         description:
-          "A dedicated in-house delivery logistics platform engineered for hotels and restaurants to manage fulfilment independently of third-party aggregators.",
+          "A dedicated food delivery management platform designed to help restaurants and hotels manage their own delivery operations without relying entirely on third-party aggregators.",
         mandate:
-          "Logistics platform architecture, hospitality partner workflow design, brand identity and commercial positioning.",
+          "Development of a dedicated food delivery business model, including restaurant onboarding, delivery management workflows, logistics systems, brand identity and commercial positioning.",
         completed: true,
+      },
+      {
+        title: "Hourloom",
+        category: "Other Sectors | Create | India",
+        description:
+          "A bespoke watch brand offering personalised timepieces designed around individual customer preferences.",
+        mandate:
+          "Creation of a customised watch business model centred on individual product personalisation, customer ordering experience, brand development and commercial strategy.",
+        website: "https://www.hourloomwatches.com",
+        ongoing: true,
       },
       {
         title: "Infused Botanicals",
         category: "Food & Beverage | Create | India",
         description:
-          "A portfolio of non-alcoholic, botanically infused beverages formulated to offer structured complexity and social ritual without alcohol.",
+          "A range of non-alcoholic botanical beverages offering distinctive flavour combinations and an alternative to conventional alcoholic and soft drinks.",
         mandate:
-          "Beverage concept development, flavour and botanical positioning, brand architecture and commercial strategy.",
-        completed: true,
+          "Development of the beverage range, encompassing product concepts, botanical and flavour direction, brand identity, market positioning and commercialisation strategy.",
+        ongoing: true,
       },
       {
         title: "Institutional Modernisation",
         category: "Software & AI | Transform | India",
         description:
-          "A longstanding religious institution in Kerala with an established community, rich cultural heritage and an extensive institutional network.",
+          "A longstanding religious institution in Kerala with a global community of approximately one million members, an extensive institutional network and a rich cultural heritage.",
         mandate:
-          "Modernisation of the institution's brand identity, digital infrastructure and community engagement mechanisms while preserving its heritage, traditions and institutional identity.",
+          "Modernisation of the institution's brand identity, digital infrastructure and community engagement systems, enabling greater accessibility and relevance across generations while preserving its traditions and institutional character.",
+        ongoing: true,
+      },
+      {
+        title: "Keekkoo",
+        category: "Sports, Media & Entertainment | Create | India",
+        description:
+          "A children's educational competition platform featuring quizzes, spelling championships and knowledge-based competitive experiences.",
+        mandate:
+          "Creation of an educational competition brand, encompassing the development of multiple competition formats, participation structures and an integrated platform for engaging children and educational institutions.",
+        logo: "/assets/logos/keekkoo.png",
+        logoTheme: "light",
+        logoBg: "#FFFFFF",
+        website: "https://www.keekkoo.com",
         completed: true,
       },
       {
         title: "Legal",
         category: "Software & AI | Create | India",
         description:
-          "An AI-enabled legal companion platform enabling individuals to submit legal issues and receive structured strategy guidance and procedural next steps.",
+          "An AI-enabled legal companion designed to help individuals understand legal issues, explore available options and identify potential next steps.",
         mandate:
-          "Product architecture, conversational legal-triage design, brand identity and consumer positioning.",
+          "Development of an accessible legal information platform, including AI-assisted enquiry workflows, conversational user experience, product structure and consumer positioning.",
         completed: true,
       },
       {
         title: "Medical Equipment Business",
-        category: "Other Sectors | Transform | Oman",
+        category: "Other Sectors | Advisory | Oman",
         description:
-          "An established medical equipment trading business operating in Oman seeking strategic transformation.",
+          "An established medical equipment trading business serving the healthcare market in Oman.",
         mandate:
-          "Strategic transformation through product portfolio assessment, international sourcing, supplier identification and supply-chain development.",
+          "Advisory on business expansion and commercial improvement through product portfolio assessment, identification of international suppliers, alternative sourcing opportunities and supply-chain strategy.",
+        completed: true,
+      },
+      {
+        title: "OpsMap",
+        category: "Software & AI | Create | India",
+        description:
+          "A map-based operations management platform that enables organisations to monitor field personnel, operational activities and reported issues through a single visual interface.",
+        mandate:
+          "Development of an enterprise operations monitoring system, combining location-based activity tracking, operational reporting, management dashboards and centralised visibility of field operations.",
+        logo: "/assets/logos/opsmap.webp",
+        logoTheme: "light",
+        website: "https://opsmap-six.vercel.app",
         completed: true,
       },
       {
         title: "Packaged Herbal Tea",
-        category: "Food & Beverage | Create | India",
+        category: "Food & Beverage | Advisory | India",
         description:
-          "A packaged herbal tea consumer proposition developed for retail and consumer distribution.",
+          "A packaged herbal tea product intended for the consumer retail market.",
         mandate:
-          "Product selection, brand development, packaging architecture and market positioning.",
+          "Advisory on developing and positioning the herbal tea offering for commercial retail, including product selection, brand identity, packaging design and market positioning.",
         completed: true,
       },
       {
         title: "Personality Analytics Platform",
         category: "Software & AI | Create | India",
         description:
-          "A unified personality analytics platform consolidating established global assessment frameworks across personal discovery, organisational evaluation and clinical practice.",
+          "A unified personality assessment platform bringing multiple established assessment frameworks into a single digital environment for individuals and organisations.",
         mandate:
-          "Multi-framework psychometric integration, platform architecture, institutional UX and market-entry positioning.",
+          "Development of a consolidated personality assessment platform, encompassing the integration of multiple assessment frameworks, assessment workflows, user experience and commercial positioning.",
         completed: true,
       },
       {
         title: "Plant-Based Chicken Alternative",
-        category: "Food & Beverage | Create | India",
+        category: "Food & Beverage | Advisory | India",
         description:
-          "A plant-based chicken alternative concept developed around breadfruit as a primary culinary base.",
+          "A proposed plant-based chicken alternative using breadfruit as its primary ingredient.",
         mandate:
-          "Product formulation exploration, consumer positioning, commercial feasibility assessment and evaluation of market opportunities.",
+          "Advisory on the commercial potential of breadfruit as a plant-based meat alternative, covering product feasibility, consumer positioning and potential market opportunities.",
         completed: true,
       },
       {
         title: "Private Retreat to Hospitality Asset",
-        category: "Real Estate | Transform | India",
+        category: "Real Estate | Advisory | India",
         description:
-          "A privately maintained getaway property in Kerala evaluated for commercial conversion.",
+          "A privately maintained retreat in Kerala with the potential to generate revenue as a hospitality property.",
         mandate:
-          "Transformation into a commercially viable hospitality asset through repositioning, experience development and commercial strategy.",
+          "Assessment of the property's commercial potential and advisory on its conversion into a revenue-generating hospitality asset, including hospitality positioning, guest experience concepts and potential revenue models.",
         completed: true,
       },
       {
         title: "Probiotic Beverage",
-        category: "Food & Beverage | Create | India",
+        category: "Food & Beverage | Advisory | India",
         description:
-          "A fermented, tepache-inspired probiotic beverage proposition designed for the contemporary functional beverage market.",
+          "A fermented beverage concept inspired by tepache, intended for the emerging functional beverage market.",
         mandate:
-          "Product conceptualisation and commercial positioning aligned with contemporary consumer channels.",
+          "Advisory on the development and commercialisation of the fermented beverage concept, encompassing product identity, consumer positioning and potential routes to market.",
+        completed: true,
+      },
+      {
+        title: "Qatha",
+        category: "Sports, Media & Entertainment | Create | India",
+        description:
+          "An interactive storytelling platform combining written narratives with conversations, images, audio, video, games, quizzes and real-world challenges.",
+        mandate:
+          "Creation of a multimedia storytelling platform that extends conventional narratives into interactive experiences, encompassing content formats, creator and audience interfaces, brand identity and software development.",
+        logo: "/assets/logos/qatha.png",
+        logoTheme: "dark",
+        website: "https://www.qatha.com",
         completed: true,
       },
       {
         title: "Restaurant Development",
         category: "Food & Beverage | Create | India",
         description:
-          "A new restaurant business initiative established for the hospitality market in Kerala, India.",
+          "A restaurant business developed for the Kerala hospitality market under the Ghats brand.",
         mandate:
-          "Development of the restaurant proposition encompassing commercial feasibility, concept development, positioning, brand development, business modelling and launch planning.",
+          "End-to-end establishment of the restaurant business, from commercial feasibility and concept development to brand creation, business modelling and launch.",
+        website: "https://www.theghatsrestaurant.com",
         completed: true,
       },
       {
         title: "Rowing Competition",
         category: "Sports, Media & Entertainment | Create | India",
         description:
-          "An original competitive boat-based sport formulated from the ground up to bring structured competition formats and spectator appeal to water sports.",
+          "A competitive water sports format designed to introduce structured team-based competition and greater spectator engagement to rowing.",
         mandate:
-          "Sporting format design, competition ruleset architecture, brand creation and commercial property strategy.",
+          "Creation of a sporting property built around a distinctive rowing competition format, including competition rules, tournament structure, participation models, brand identity and commercial framework.",
         completed: true,
+      },
+      {
+        title: "School Basketball League",
+        category: "Sports, Media & Entertainment | Revive | India",
+        description:
+          "A statewide school basketball league originally introduced in Kerala in 2011 in association with the Kerala Basketball Association. The original format was structured around 64 school teams, eight regional centres and 78 scheduled matches, supported by a proposed online player statistics system.",
+        mandate:
+          "Original creation and introduction of the league in 2011, followed by its current revival after a period of inactivity. The revival encompasses redevelopment of the competition structure, school participation model, digital infrastructure and commercial framework.",
+        ongoing: true,
       },
       {
         title: "Spelling Bee",
         category: "Sports, Media & Entertainment | Create | India",
         description:
-          "An institutional spelling competition platform designed for schools to organise, administer and run structured academic spelling programmes.",
+          "A structured spelling competition platform designed to enable educational institutions to organise and administer spelling championships.",
         mandate:
-          "Competition management system design, school onboarding framework, programme structure and positioning.",
+          "Development of a scalable institutional competition model, including competition rules, school onboarding, participant administration and programme delivery structures.",
         completed: true,
       },
       {
         title: "Track and Field Competition",
         category: "Sports, Media & Entertainment | Create | India",
         description:
-          "A reimagined track and field competition proposition formulated to introduce updated event formats and heightened spectator engagement to traditional athletics.",
+          "A reimagined athletics competition designed to introduce alternative competitive formats and greater spectator engagement to traditional track and field events.",
         mandate:
-          "Competition format architecture, brand positioning, event proposition design and stakeholder engagement strategy.",
+          "Creation of an alternative athletics competition format, encompassing event structures, participation models, competition identity and commercial framework.",
         completed: true,
       },
       {
         title: "Water Purification & Commercialisation",
         category: "Real Estate | Advisory | India",
         description:
-          "A low-lying real estate property in Kerala possessing abundant water resources that was unsuitable for conventional real estate development.",
+          "A low-lying property in Kerala with abundant water resources but limited suitability for conventional real estate development.",
         mandate:
-          "Identification of an alternative commercial use through evaluation of water resources and development of a water purification and commercial distribution business proposition.",
+          "Identification of alternative commercial uses for the property and advisory on the feasibility of establishing a water purification and distribution business, unlocking potential value from an otherwise underutilised physical asset.",
         completed: true,
       },
       {
-        title: "Women Safety",
+        title: "Women's Safety Platform",
         category: "Software & AI | Create | India",
         description:
-          "A scheduled check-in safety application for women, children and individual users featuring dual safe and silent distress PIN verification during timed check-ins.",
+          "A personal safety application using scheduled check-ins and separate safety and distress PINs to help users communicate their safety status discreetly.",
         mandate:
-          "Safety check-in workflow architecture, dual-PIN escalation logic, mobile experience design and brand positioning.",
+          "Development of a personal safety system centred on timed check-ins, dual-PIN verification, discreet distress communication, escalation logic and mobile user experience.",
+        completed: true,
+      },
+      {
+        title: "Xortlist",
+        category: "Software & AI | Create | India",
+        description:
+          "A digital platform for creating, organising, discovering and sharing structured lists of information.",
+        mandate:
+          "Creation of a structured information platform, encompassing its information organisation model, list creation and discovery workflows, brand identity and software development.",
+        logo: "/assets/logos/xortlist.png",
+        logoTheme: "dark",
+        logoBg: "#3a1b41",
+        website: "https://www.xortlist.com",
+        completed: true,
+      },
+      {
+        title: "Zamachar",
+        category: "Sports, Media & Entertainment | Create | India",
+        description:
+          "A location-based news platform enabling readers to discover news geographically across countries, regions and languages.",
+        mandate:
+          "Development of an alternative approach to digital news discovery, centred on geographical navigation, location-based content organisation, brand identity and media platform development.",
+        logo: "/assets/logos/zamachar.png",
+        logoTheme: "dark",
+        logoBg: "#800000",
+        website: "https://www.zamachar.com",
+        completed: true,
+      },
+      {
+        title: "Zuppdate",
+        category: "Software & AI | Create | India",
+        description:
+          "A digital platform for publishing, discovering and sharing updates, announcements and timely information.",
+        mandate:
+          "Creation of a structured information-sharing platform, including publishing and discovery workflows, information categorisation, brand identity and software development.",
+        logo: "/assets/logos/zuppdate.png",
+        logoTheme: "dark",
+        logoBg: "#166534",
+        website: "https://www.zuppdate.com",
+        completed: true,
+      },
+      {
+        title: "Zuppgate",
+        category: "Real Estate | Create | India",
+        description:
+          "A digital visitor and access management platform designed for residential communities and commercial properties.",
+        mandate:
+          "Development of a property access management system, encompassing visitor registration, access approval workflows, digital record management, brand identity and software development.",
+        logo: "/assets/logos/zuppgate.png",
+        logoTheme: "dark",
+        website: "https://www.zuppgate.com",
         completed: true,
       },
   ].sort((a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base" })) as WorkProject[],

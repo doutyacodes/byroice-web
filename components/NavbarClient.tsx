@@ -67,15 +67,24 @@ function MegaPanel({ section, onNavigate }: { section: NavSection; onNavigate: (
       exit={{ opacity: 0 }}
       transition={{ duration: 0.15, ease: "easeOut" }}
     >
-      <div className="mx-auto grid max-w-[1600px] grid-cols-12 gap-8 border-t border-black/10 px-24 pb-16 pt-10">
-        {/* A long list needs the whole width, so the outline wordmark steps aside. */}
-        {!many && (
+      <div className="relative mx-auto grid max-w-[1600px] grid-cols-12 gap-8 border-t border-black/10 px-24 pb-16 pt-10">
+        {many ? (
+          // A long list needs the whole width, so the wordmark sits behind it, in the same place.
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 mx-auto grid max-w-[1600px] grid-cols-12 gap-8 px-24 pb-16 pt-10"
+          >
+            <div className="col-span-4 flex items-end">
+              <OutlineWordmark className="text-[76px] xl:text-[120px]" />
+            </div>
+          </div>
+        ) : (
           <div className="col-span-4 flex items-end">
             <OutlineWordmark className="text-[76px] xl:text-[120px]" />
           </div>
         )}
 
-        <div className={many ? "col-span-12" : "col-span-8"}>
+        <div className={many ? "relative col-span-12" : "col-span-8"}>
           {section.groups ? (
             <div className="flex flex-wrap items-start gap-x-10 gap-y-6 xl:gap-x-12">
               {section.groups.map((group) => (

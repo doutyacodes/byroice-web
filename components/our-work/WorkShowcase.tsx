@@ -22,6 +22,7 @@ function LogoSlot({ project }: { project: NumberedProject }) {
 
     return (
       <div
+        style={project.logoBg ? { backgroundColor: project.logoBg } : undefined}
         className={`relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border p-2 ${surfaceClass}`}
       >
         <Image
