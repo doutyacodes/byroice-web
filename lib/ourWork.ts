@@ -146,6 +146,9 @@ export const OUR_WORK = {
           "A bespoke watch brand offering personalised timepieces designed around individual customer preferences.",
         mandate:
           "Creation of a customised watch business model centred on individual product personalisation, customer ordering experience, brand development and commercial strategy.",
+        logo: "/assets/logos/hourloom.png",
+        logoTheme: "light",
+        logoBg: "#FFFFFF",
         website: "https://www.hourloomwatches.com",
         ongoing: true,
       },
