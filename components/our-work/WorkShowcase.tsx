@@ -165,6 +165,9 @@ export default function WorkShowcase() {
             text={section.intro}
             className="mt-8 max-w-6xl font-extralight leading-[1.2] text-white text-[clamp(1.6rem,3.3vw,3rem)]"
           />
+          <Reveal>
+            <p className="mt-10 max-w-3xl text-base leading-relaxed text-white/70 lg:text-lg">{section.note}</p>
+          </Reveal>
         </div>
       </section>
 

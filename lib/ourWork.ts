@@ -22,7 +22,9 @@ export const OUR_WORK = {
   anchor: "portfolio",
   heading: "Our Work",
   intro:
-    "A selection of client-commissioned mandates undertaken by ByRoice across industries. Certain project identities remain undisclosed due to commercial confidentiality.",
+    "A selection of mandates undertaken by ByRoice across industries and markets, encompassing the creation, transformation and revival of businesses, brands, products and commercial assets.",
+  /** Shown under the introduction. */
+  note: "Certain project identities remain undisclosed due to commercial confidentiality.",
   hero: {
     image: "https://images.unsplash.com/photo-1652081575943-873df8195c1c",
     imageAlt: "Contemporary steel and glass architectural development representing the work of ByRoice",
@@ -130,7 +132,7 @@ export const OUR_WORK = {
         description:
           "An AI-enabled energy management platform initiative originated for a London-based entrepreneur.",
         mandate:
-          "End-to-end development mandate encompassing product architecture, software development and commercial strategy.",
+          "End-to-end product development encompassing software architecture, platform development, commercial strategy, talent acquisition and establishment of development capabilities in India, including workspace identification.",
         ongoing: true,
       },
       {

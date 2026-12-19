@@ -25,6 +25,8 @@ export interface NavSection {
   groups?: NavGroup[];
   /** Number of rows per column inside the flat desktop grid dropdown. */
   gridRows?: 2 | 3;
+  /** For a long list: three rows across the full panel width, without the outline wordmark. */
+  wide?: boolean;
   /** Optional "see everything" link shown at the bottom of a dropdown. */
   overview?: { label: string; href: string };
   /** Kept in the structure but left out of the navbar and footer for now. */
@@ -57,11 +59,15 @@ const ALL_SECTIONS: NavSection[] = [
   {
     label: "Solutions",
     gridRows: 2,
+    wide: true,
     children: [
       { label: "Real Estate Solutions", href: "/solutions/real-estate" },
       { label: "Private Capital Solutions", href: "/solutions/capital" },
       { label: "Software & AI Solutions", href: "/solutions/software-ai" },
       { label: "Market Entry & GCC Solutions", href: "/solutions/gcc" },
+      { label: "Food & Beverage Solutions", href: "/sectors/food-beverage" },
+      { label: "Sports, Media & Entertainment Solutions", href: "/sectors/sports-events" },
+      { label: "Tourism & Hospitality Solutions", href: "/sectors/tourism" },
     ],
   },
   {

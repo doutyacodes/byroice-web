@@ -127,14 +127,16 @@ export default function SolutionsSplitHero({
             </span>
           </h1>
 
-          <motion.p
+          <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.55 }}
-            className="mt-7 max-w-xl text-base font-light leading-relaxed text-white/80 sm:text-lg lg:text-xl"
+            className="mt-7 max-w-xl space-y-4 text-base font-light leading-relaxed text-white/80 sm:text-lg lg:text-xl"
           >
-            {subtitle}
-          </motion.p>
+            {subtitle.split("\n\n").map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </motion.div>
 
           {actions && actions.length > 0 && (
             <motion.div

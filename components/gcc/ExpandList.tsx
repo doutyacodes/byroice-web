@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -11,6 +12,7 @@ export interface ExpandListItem {
   bulletsLabel?: string;
   bullets?: string[];
   closing?: string;
+  link?: { label: string; href: string };
 }
 
 /**
@@ -114,6 +116,16 @@ export default function ExpandList({
                         <p className="mt-6 max-w-3xl border-t border-white/10 pt-5 text-sm leading-relaxed text-white/60 lg:text-base">
                           {item.closing}
                         </p>
+                      )}
+
+                      {item.link && (
+                        <Link
+                          href={item.link.href}
+                          className="mt-6 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.16em] text-accent transition-colors hover:text-white"
+                        >
+                          {item.link.label}
+                          <span aria-hidden="true">→</span>
+                        </Link>
                       )}
                     </div>
                   </motion.div>

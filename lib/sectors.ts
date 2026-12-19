@@ -83,6 +83,9 @@ export interface SectorFeatureBlock {
 export interface SectorPage {
   slug: string;
   name: string;
+  /** Hero photograph (Unsplash). */
+  image: string;
+  imageAlt: string;
   metaDescription: string;
   hero: {
     subtitle: string;
@@ -141,6 +144,8 @@ export const SECTOR_PAGES: SectorPage[] = [
   {
     slug: "real-estate-hospitality",
     name: "Real Estate & Hospitality",
+    image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6",
+    imageAlt: "Villa with a pool in a tropical setting representing real estate and hospitality",
     metaDescription:
       "From development and commercialisation to transformation and management. ByRoice works with property owners, developers, investors and hospitality businesses.",
     hero: {
@@ -351,6 +356,8 @@ export const SECTOR_PAGES: SectorPage[] = [
   {
     slug: "food-beverage",
     name: "Food & Beverage Solutions",
+    image: "https://images.unsplash.com/photo-1559339352-11d035aa65de",
+    imageAlt: "Waterfront restaurant terrace representing food and beverage",
     metaDescription:
       "Creating, transforming and reviving food and beverage businesses, brands and commercial assets. ByRoice works with entrepreneurs, food and beverage companies, restaurant owners, investors and international brands.",
     hero: {
@@ -856,6 +863,8 @@ export const SECTOR_PAGES: SectorPage[] = [
   {
     slug: "software-ai",
     name: "Software & AI",
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475",
+    imageAlt: "Close view of a circuit board representing software and AI",
     metaDescription:
       "Build new technology businesses. Transform existing operations. Prepare for an AI-driven future. ByRoice develops software products, implements AI and automates business operations.",
     hero: {
@@ -1197,6 +1206,8 @@ export const SECTOR_PAGES: SectorPage[] = [
   {
     slug: "sports-events",
     name: "Sports, Media & Entertainment Solutions",
+    image: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e",
+    imageAlt: "Floodlit cricket stadium representing sports, media and entertainment",
     metaDescription:
       "Creating, transforming and commercialising sports, media, entertainment and experiential properties. ByRoice works with sports organisations, media companies, rights holders, brands, entrepreneurs and investors.",
     hero: {
@@ -2028,6 +2039,8 @@ export const SECTOR_PAGES: SectorPage[] = [
   {
     slug: "luxury-goods",
     name: "Luxury Goods",
+    image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49",
+    imageAlt: "Chronograph wristwatch representing luxury goods",
     metaDescription:
       "From original product concepts to distinctive brands and commercially viable businesses. ByRoice conceptualises, develops, launches and expands businesses in selected premium and luxury categories.",
     hero: {
@@ -2366,6 +2379,8 @@ export const SECTOR_PAGES: SectorPage[] = [
   {
     slug: "tourism",
     name: "Tourism",
+    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+    imageAlt: "Beach at sunrise representing tourism and destinations",
     metaDescription:
       "Develop destinations. Create experiences. Unlock tourism potential. ByRoice develops, activates, transforms and commercialises tourism destinations, attractions, experiences and businesses.",
     hero: {

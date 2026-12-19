@@ -17,7 +17,7 @@ export default function OurWorkPage() {
       <main>
         <SolutionsSplitHero
           title={OUR_WORK.heading}
-          subtitle={OUR_WORK.intro}
+          subtitle={`${OUR_WORK.intro}\n\n${OUR_WORK.note}`}
           image={OUR_WORK.hero.image}
           imageAlt={OUR_WORK.hero.imageAlt}
         />

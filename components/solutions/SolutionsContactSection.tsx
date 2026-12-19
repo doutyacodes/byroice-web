@@ -12,12 +12,14 @@ export default function SolutionsContactSection({
   description,
   buttonLabel,
   buttonHref,
+  tagline,
 }: {
   label: string;
   heading: string;
   description: string;
   buttonLabel: string;
   buttonHref: string;
+  tagline?: string;
 }) {
   return (
     <section className="relative overflow-hidden border-t border-white/10 px-6 py-28 sm:px-10 lg:px-24 lg:py-40">
@@ -72,6 +74,7 @@ export default function SolutionsContactSection({
                 </span>
               </Link>
             </div>
+            {tagline && <p className="mt-8 font-semibold text-black/80">{tagline}</p>}
           </div>
         </Reveal>
       </div>

@@ -52,7 +52,9 @@ function PanelItem({ item, onNavigate }: { item: NavItem; onNavigate: () => void
 }
 
 function MegaPanel({ section, onNavigate }: { section: NavSection; onNavigate: () => void }) {
-  const rowClass = section.gridRows === 2 ? "grid-rows-2" : "grid-rows-3";
+  // A long list (the Solutions menu) gets three rows, a tighter gap and the full width.
+  const many = Boolean(section.wide);
+  const rowClass = many || section.gridRows !== 2 ? "grid-rows-3" : "grid-rows-2";
 
   return (
     <motion.div
@@ -66,11 +68,14 @@ function MegaPanel({ section, onNavigate }: { section: NavSection; onNavigate: (
       transition={{ duration: 0.15, ease: "easeOut" }}
     >
       <div className="mx-auto grid max-w-[1600px] grid-cols-12 gap-8 border-t border-black/10 px-24 pb-16 pt-10">
-        <div className="col-span-4 flex items-end">
-          <OutlineWordmark className="text-[76px] xl:text-[120px]" />
-        </div>
+        {/* A long list needs the whole width, so the outline wordmark steps aside. */}
+        {!many && (
+          <div className="col-span-4 flex items-end">
+            <OutlineWordmark className="text-[76px] xl:text-[120px]" />
+          </div>
+        )}
 
-        <div className="col-span-8">
+        <div className={many ? "col-span-12" : "col-span-8"}>
           {section.groups ? (
             <div className="flex flex-wrap items-start gap-x-10 gap-y-6 xl:gap-x-12">
               {section.groups.map((group) => (
@@ -100,7 +105,9 @@ function MegaPanel({ section, onNavigate }: { section: NavSection; onNavigate: (
                 {section.label}
               </p>
               {/* Each column holds sub-links top to bottom; overflow starts the next column. */}
-              <ul className={`mt-6 grid grid-flow-col ${rowClass} auto-cols-max gap-x-10 gap-y-5 xl:gap-x-20`}>
+              <ul
+                className={`mt-6 grid grid-flow-col ${rowClass} gap-y-5 ${many ? "auto-cols-auto gap-x-6" : "auto-cols-max gap-x-10 xl:gap-x-20"}`}
+              >
                 {section.children?.map((item) => (
                   <li key={item.label}>
                     <PanelItem item={item} onNavigate={onNavigate} />
