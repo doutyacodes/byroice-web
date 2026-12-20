@@ -76,9 +76,9 @@ export const OUR_WORK = {
         title: "ECIOR",
         category: "Other Sectors | Create | India",
         description:
-          "A luxury watch brand centred on distinctive timepiece design, premium positioning and brand exclusivity.",
+          "An Indian luxury watch house distinguished by original timepiece designs, unconventional dial architecture and understated luxury.",
         mandate:
-          "Creation of a luxury watch brand, encompassing brand identity, design direction, product positioning and development of its commercial strategy.",
+          "End-to-end business creation, encompassing brand identity, timepiece design, collection development, commercial strategy and digital experience.",
         logo: "/assets/logos/ecior.jpg",
         logoTheme: "dark",
         logoBg: "#055228",
@@ -143,9 +143,9 @@ export const OUR_WORK = {
         title: "Hourloom",
         category: "Other Sectors | Create | India",
         description:
-          "A bespoke watch brand offering personalised timepieces designed around individual customer preferences.",
+          "A custom watch house offering personalised timepieces through modular design, digital configuration and a creator marketplace.",
         mandate:
-          "Creation of a customised watch business model centred on individual product personalisation, customer ordering experience, brand development and commercial strategy.",
+          "End-to-end business creation, encompassing brand development, modular product design, digital configuration and commercial strategy.",
         logo: "/assets/logos/hourloom.png",
         logoTheme: "light",
         logoBg: "#FFFFFF",
@@ -174,9 +174,9 @@ export const OUR_WORK = {
         title: "Keekkoo",
         category: "Sports, Media & Entertainment | Create | India",
         description:
-          "A children's educational competition platform featuring quizzes, spelling championships and knowledge-based competitive experiences.",
+          "A children's media and experiences platform for ages 3–12, offering interactive stories, age-specific news, curated experiences, challenges and competitions.",
         mandate:
-          "Creation of an educational competition brand, encompassing the development of multiple competition formats, participation structures and an integrated platform for engaging children and educational institutions.",
+          "End-to-end business creation, encompassing concept development, brand identity, product strategy and digital platform development, with particular attention to age appropriateness and child safety.",
         logo: "/assets/logos/keekkoo.png",
         logoTheme: "light",
         logoBg: "#FFFFFF",

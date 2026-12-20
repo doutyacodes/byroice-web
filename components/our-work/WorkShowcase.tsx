@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Reveal, ScrollRevealText, SectionLabel } from "@/components/gcc/Reveal";
+import Link from "next/link";
+import { Reveal, SectionLabel } from "@/components/gcc/Reveal";
 import { OUR_WORK, type WorkProject } from "@/lib/ourWork";
+import { FEATURED_CASE_STUDY as FEATURED } from "@/lib/caseStudies";
 
 const SECTION = "px-6 sm:px-10 lg:px-24";
 const WARM = "bg-[linear-gradient(230deg,#CCC7C5_37%,#9C9795)] text-black";
@@ -244,22 +246,6 @@ export default function WorkShowcase() {
 
   return (
     <>
-      {/* Introduction (Black) */}
-      <section id="mandates" className={`${SECTION} scroll-mt-24 py-24 lg:py-32`}>
-        <div className="mx-auto max-w-[1600px]">
-          <Reveal>
-            <SectionLabel>Client Mandates Portfolio</SectionLabel>
-          </Reveal>
-          <ScrollRevealText
-            text={section.intro}
-            className="mt-8 max-w-6xl font-extralight leading-[1.2] text-white text-[clamp(1.6rem,3.3vw,3rem)]"
-          />
-          <Reveal>
-            <p className="mt-10 max-w-3xl text-base leading-relaxed text-white/70 lg:text-lg">{section.note}</p>
-          </Reveal>
-        </div>
-      </section>
-
       {/* The mandates (Warm Grey) */}
       <section
         id={section.anchor}
@@ -276,6 +262,35 @@ export default function WorkShowcase() {
               <h2 className={`${H2} mt-5 text-black`}>Selected Mandates</h2>
             </Reveal>
           </div>
+
+          <Reveal className="mb-14">
+            <Link
+              href={`/our-work/${FEATURED.slug}`}
+              className="group block rounded-[24px] rounded-tr-[52px] border border-white/12 bg-black p-8 text-white shadow-xl shadow-black/20 transition-colors hover:border-accent/60 sm:p-10 lg:p-12"
+            >
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-accent">Featured Case Study</p>
+              <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+                <div className="flex items-center gap-5 lg:col-span-4">
+                  <div
+                    style={{ backgroundColor: "#FFFFFF" }}
+                    className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl p-2"
+                  >
+                    <Image src={FEATURED.logo} alt="" width={64} height={64} className="h-full w-full object-contain" />
+                  </div>
+                  <h3 className="text-3xl font-light tracking-[0.02em] sm:text-4xl">{FEATURED.title}</h3>
+                </div>
+                <div className="lg:col-span-8">
+                  <p className="text-xl font-light leading-snug text-white sm:text-2xl">{FEATURED.tagline}</p>
+                  <p className="mt-5 text-[15px] leading-relaxed text-white/75 lg:text-base">{FEATURED.summary}</p>
+                  <p className="mt-5 font-mono text-xs uppercase tracking-[0.14em] text-white/55">{FEATURED.category}</p>
+                  <span className="mt-8 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors group-hover:text-accent">
+                    Read Case Study
+                    <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  </span>
+                </div>
+              </div>
+            </Link>
+          </Reveal>
 
           <div className="mb-12 space-y-5">
             <FilterGroup label="Service" options={present(SERVICE_ORDER, serviceOf)} value={service} onChange={setService} counts={countBy(serviceOf, "service")} />
@@ -305,19 +320,22 @@ export default function WorkShowcase() {
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {projects.map((project, index) => {
-              const isLastOdd = index === projects.length - 1 && projects.length % 2 === 1;
 
               return (
                 <Reveal
                   key={project.numberLabel}
                   delay={Math.min(index * 0.04, 0.2)}
-                  className={`h-full ${isLastOdd ? "lg:col-span-2" : ""}`}
+                  className="h-full"
                 >
                   <ProjectCard project={project} />
                 </Reveal>
               );
             })}
           </div>
+
+          <p className="mt-12 max-w-4xl border-t border-black/15 pt-6 text-sm leading-relaxed text-black/70">
+            <span className="font-bold text-black">Status Disclaimer</span> — Project status refers to the progress of ByRoice’s defined mandate and does not necessarily reflect the current operational or commercial status of the business, brand or product. {section.note}
+          </p>
         </div>
       </section>
     </>

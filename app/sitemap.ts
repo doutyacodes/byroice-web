@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/seo";
 import { BLOG_POSTS } from "@/lib/blog";
+import { CASE_STUDIES } from "@/lib/caseStudies";
 import { MANDATE_PAGES } from "@/lib/mandates";
 import { SECTOR_PAGES } from "@/lib/sectors";
 import { BUSINESSES } from "@/lib/businesses";
@@ -37,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...STATIC_PATHS.map((path) => entry(path)),
+    ...CASE_STUDIES.map((c) => entry(`/our-work/${c.slug}`)),
     ...MANDATE_PAGES.map((page) => entry(`/services/${page.slug}`)),
     ...SECTOR_PAGES.map((sector) => entry(`/sectors/${sector.slug}`)),
     ...BUSINESSES.map((business) => entry(`/business/${business.id}`)),

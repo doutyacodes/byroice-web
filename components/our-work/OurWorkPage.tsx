@@ -26,8 +26,8 @@ export default function OurWorkPage() {
 
         <SolutionsContactSection
           label="Commission a Mandate"
-          heading="Have an asset, venture, or transformation requirement?"
-          description="Whether commissioning a confidential Client Mandate or exploring collaboration around an Independent Mandate — connect directly with ByRoice."
+          heading="Have a business, asset or commercial opportunity?"
+          description="Discuss your requirements directly with ByRoice."
           buttonLabel="Start a Conversation"
           buttonHref="/contact"
         />
