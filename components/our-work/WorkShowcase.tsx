@@ -252,17 +252,6 @@ export default function WorkShowcase() {
         className={`scroll-mt-24 overflow-hidden py-24 lg:scroll-mt-28 lg:py-32 ${WARM} ${WARM_CORNERS}`}
       >
         <div className={`${SECTION} mx-auto max-w-[1600px]`}>
-          <div className="mb-14 flex flex-col justify-between gap-6 border-b border-current/15 pb-8 lg:flex-row lg:items-end">
-            <Reveal>
-              <SectionLabel tone="dark">
-                {filtered
-                  ? `${projects.length} of ${all.length} Mandates`
-                  : `${String(all.length).padStart(2, "0")} Mandates`}
-              </SectionLabel>
-              <h2 className={`${H2} mt-5 text-black`}>Selected Mandates</h2>
-            </Reveal>
-          </div>
-
           <Reveal className="mb-14">
             <Link
               href={`/our-work/${FEATURED.slug}`}
@@ -291,6 +280,17 @@ export default function WorkShowcase() {
               </div>
             </Link>
           </Reveal>
+
+          <div className="mb-14 flex flex-col justify-between gap-6 border-b border-current/15 pb-8 lg:flex-row lg:items-end">
+            <Reveal>
+              <SectionLabel tone="dark">
+                {filtered
+                  ? `${projects.length} of ${all.length} Mandates`
+                  : `${String(all.length).padStart(2, "0")} Mandates`}
+              </SectionLabel>
+              <h2 className={`${H2} mt-5 text-black`}>Selected Mandates</h2>
+            </Reveal>
+          </div>
 
           <div className="mb-12 space-y-5">
             <FilterGroup label="Service" options={present(SERVICE_ORDER, serviceOf)} value={service} onChange={setService} counts={countBy(serviceOf, "service")} />
