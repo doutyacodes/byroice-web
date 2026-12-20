@@ -51,7 +51,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
       <main>
         {/* Hero */}
-        <section className={`${SECTION} relative overflow-hidden pb-20 pt-40 lg:pb-28 lg:pt-52`}>
+        <section className={`${SECTION} relative overflow-hidden pb-16 pt-10 sm:pt-20 lg:pb-28 lg:pt-40`}>
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -right-6 bottom-0 select-none font-extrabold uppercase leading-none tracking-tight text-transparent text-[clamp(8rem,24vw,22rem)] [-webkit-text-stroke:1px_rgba(255,255,255,0.07)]"
